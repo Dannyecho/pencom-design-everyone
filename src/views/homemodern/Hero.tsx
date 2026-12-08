@@ -159,6 +159,7 @@ function AudiencePicker() {
                 tabIndex={on ? 0 : -1}
                 onClick={() => setActive(x.id)}
                 onKeyDown={(e) => onKey(e, i)}
+                onPointerEnter={() => void (new Image().src = `${x.photo.base}-480.webp`)}
                 className={cn("relative isolate inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[0.95rem] font-semibold transition-colors", on ? "text-white" : "bg-white text-[#1C4226] ring-1 ring-black/10 hover:ring-[#14892A]", focus)}
               >
                 {on && <motion.span layoutId="iam-pill" className="absolute inset-0 -z-10 rounded-full bg-[#3D403D] shadow-[0_10px_24px_-10px_rgba(16,93,29,0.7)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
@@ -172,7 +173,23 @@ function AudiencePicker() {
 
       <div id="iam-panel" role="tabpanel" aria-labelledby={`iam-tab-${a.id}`} className="mt-4 overflow-hidden rounded-3xl bg-white/90 p-2 shadow-[0_24px_60px_-34px_rgba(22,77,32,0.45)] ring-1 ring-black/5 backdrop-blur">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.ul key={a.id} initial={{ opacity: 0, y: reduce ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : -6 }} transition={{ duration: 0.25 }} className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+          <motion.div key={a.id} initial={{ opacity: 0, y: reduce ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : -6 }} transition={{ duration: 0.25 }}>
+          {/* Who this is for: a photo of people like the reader (sample photo, replace before launch) and the one-line blurb. */}
+          <div className="flex items-center gap-4 rounded-2xl bg-[#EEF6EE] p-2 pr-4">
+            <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl sm:h-[4.5rem] sm:w-24">
+              <img
+                src={`${a.photo.base}-480.webp`}
+                alt={a.photo.alt}
+                width={96}
+                height={72}
+                decoding="async"
+                style={a.photo.position ? { objectPosition: a.photo.position } : undefined}
+                className="h-full w-full object-cover"
+              />
+            </span>
+            <p className="text-[0.95rem] leading-snug text-[#1C4226]">{t(a.blurb)}</p>
+          </div>
+          <ul className="mt-1 grid grid-cols-1 gap-1 sm:grid-cols-2">
             {a.tasks.slice(0, 4).map((tk) => (
               <li key={tk.label}>
                 <button
@@ -190,7 +207,8 @@ function AudiencePicker() {
                 </button>
               </li>
             ))}
-          </motion.ul>
+          </ul>
+          </motion.div>
         </AnimatePresence>
       </div>
     </div>

@@ -1920,6 +1920,26 @@ const ig: Record<string, string> = {
   "Question-and-answer booklets": "Obere akwụkwọ ajụjụ na azịza",
   "Publication": "Akwụkwọ e bipụtara",
   "English": "Bekee",
+
+  /* Local imagery: photo descriptions and About caption (E9, drafts) */
+  "Workers, retirees, employers, traders and their families": "Ndị ọrụ, ndị lara ezumike nka, ndị were mmadụ n'ọrụ, ndị ahịa na ezinụlọ ha",
+  "Three colleagues in a Lagos office looking at a laptop together": "Ndị otu ọrụ atọ n'ọfịs dị na Legọs na-ele laptọọpụ ọnụ",
+  "An older Nigerian man in a gold embroidered cap and kaftan": "Agadi nwoke onye Naịjirịa yi okpu nwere ọla edo na kaftan",
+  "A business owner meeting his staff around a table in a Lagos office": "Onye nwe azụmahịa na ndị ọrụ ya na-enwe nzukọ gburugburu tebụl n'ọfịs dị na Legọs",
+  "A smiling trader at her banana stall in an Abuja market": "Nwanyị na-ere ahịa na-amụmụ ọnụ ọchị n'ebe o na-ere unere n'ahịa dị n'Abuja",
+  "A man at an office desk listening to a client": "Nwoke nọ na tebụl ọfịs na-ege onye ahịa ntị",
+  "A young shoemaker at work in his workshop in Kano": "Nwa okorobịa na-akpụ akpụkpọ ụkwụ na-arụ ọrụ n'ụlọ ọrụ ya na Kano",
+  "A smiling tailor at his sewing machine, with Ankara fabrics behind him": "Onye na-akwa akwa na-amụmụ ọnụ ọchị n'igwe ịkwa akwa ya, akwa Ankara dị n'azụ ya",
+  "A Nigerian family in matching attire: a father holding a newborn, a mother and a little girl": "Ezinụlọ Naịjirịa yi otu ụdị uwe: nna ji nwa ọhụrụ, nne na obere nwa agbọghọ",
+  "Colleagues meeting around a table in a Lagos office": "Ndị otu ọrụ na-enwe nzukọ gburugburu tebụl n'ọfịs dị na Legọs",
+  "Office workers in Lagos": "Ndị ọrụ ọfịs na Legọs",
+  "An older man in a gold cap": "Agadi nwoke yi okpu ọla edo",
+  "A business owner with his staff": "Onye nwe azụmahịa na ndị ọrụ ya",
+  "A market trader in Abuja": "Onye na-ere ahịa n'Abuja",
+  "A young family": "Ezinụlọ ndị na-eto eto",
+  "Health workers check an older man at a community health outreach in Kaduna": "Ndị ọrụ ahụike na-enyocha agadi nwoke na mmemme ahụike obodo na Kaduna",
+  "Lagos from the air: office towers, a bridge and the lagoon": "Legọs site n'elu: ụlọ ọfịs ndị dị elu, akwa mmiri na ọdọ mmiri",
+  "A young woman in Lagos smiling at her phone": "Nwa agbọghọ nọ na Legọs na-amụmụ ọnụ ọchị na ekwentị ya",
 };
 
 export default ig;

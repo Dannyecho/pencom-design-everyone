@@ -149,10 +149,10 @@ function Hero() {
           <div aria-hidden="true" className="absolute -inset-3 -z-10 translate-x-3 translate-y-3 rounded-[2.2rem] bg-[#3D403D]" />
           <div className="relative h-[28rem] overflow-hidden rounded-[2rem] bg-[#1C4226] shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:h-[32rem]">
             <img
-              src="/images/site/board-meeting-1920.webp"
-              srcSet="/images/site/board-meeting-960.webp 960w, /images/site/board-meeting-1920.webp 1920w"
+              src="/images/site/lagos-meeting-1920.webp"
+              srcSet="/images/site/lagos-meeting-480.webp 480w, /images/site/lagos-meeting-960.webp 960w, /images/site/lagos-meeting-1920.webp 1920w"
               sizes="(min-width: 1024px) 45vw, 100vw"
-              alt="Colleagues reviewing figures around a boardroom table"
+              alt="Colleagues meeting around a table in a Lagos office"
               className="absolute inset-0 h-full w-full object-cover"
               fetchPriority="high"
             />

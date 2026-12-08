@@ -124,8 +124,8 @@ export type Group = {
   short: string;
   icon: string;
   intro: string;
-  /** Placeholder photo until E9 adds local imagery (credits in public/images/site/CREDITS.md). */
-  photo: { base: string; alt: string; sizes?: number[] };
+  /** Free-licence photo of Nigerians (Pexels), to be replaced before launch; credits in public/images/site/CREDITS.md. */
+  photo: { base: string; alt: string; sizes?: number[]; /** CSS object-position, for portrait photos in a wide slot */ position?: string };
   /** Related content; links go only to pages that exist. */
   links: { label: string; to: string; kind: "checklist" | "law" | "faq" | "directory" | "circular" }[];
 };
@@ -137,7 +137,7 @@ export const groups: Group[] = [
     short: "Employees",
     icon: "briefcase",
     intro: "You work for an employer and pay into your Retirement Savings Account every month. Open your account, move it to another PFA, or get help if something is wrong.",
-    photo: { base: "/images/site/woman-phone", alt: "A young woman in an Ankara print top on a video call on her phone" },
+    photo: { base: "/images/site/lagos-team", alt: "Three colleagues in a Lagos office looking at a laptop together" },
     links: [
       { label: "Checklists for contributors", to: "/resources/forms-and-checklists?who=Contributors", kind: "checklist" },
       { label: "Rules that apply to contributors", to: "/regulations?who=Contributors#library", kind: "law" },
@@ -150,7 +150,7 @@ export const groups: Group[] = [
     short: "Retirees",
     icon: "retiree",
     intro: "You have retired, are about to, or are claiming for a family member who has died. Get your benefits, join Pencare, and know what to bring.",
-    photo: { base: "/images/opt/pencom-retiree", alt: "An older Nigerian man in traditional attire", sizes: [640, 1080] },
+    photo: { base: "/images/site/elder-kufi", alt: "An older Nigerian man in a gold embroidered cap and kaftan", position: "50% 22%" },
     links: [
       { label: "Checklists for retirees", to: "/resources/forms-and-checklists?who=Retirees", kind: "checklist" },
       { label: "Checklists for families (death benefits)", to: "/resources/forms-and-checklists?who=Families", kind: "checklist" },
@@ -164,7 +164,7 @@ export const groups: Group[] = [
     short: "Employers",
     icon: "building",
     intro: "You employ three or more people, or you work in the public service. Enrol your staff, remit every month, and get the certificate you need for government contracts.",
-    photo: { base: "/images/site/signing-document", alt: "Hands filling in a form with a pen" },
+    photo: { base: "/images/site/lagos-meeting", alt: "A business owner meeting his staff around a table in a Lagos office" },
     links: [
       { label: "Checklists for employers", to: "/resources/forms-and-checklists?who=Employers", kind: "checklist" },
       { label: "Rules that apply to employers", to: "/regulations?who=Employers#library", kind: "law" },
@@ -177,7 +177,7 @@ export const groups: Group[] = [
     short: "Self-employed",
     icon: "store",
     intro: "You run your own business, trade, farm or work with your hands, or your employer has fewer than three staff. You can still save for retirement in your own RSA.",
-    photo: { base: "/images/site/market-street", alt: "A busy street market with traders and shoppers" },
+    photo: { base: "/images/site/abuja-trader", alt: "A smiling trader at her banana stall in an Abuja market", position: "50% 30%" },
     links: [
       { label: "Rules for the informal sector", to: "/regulations?who=Informal%20sector#library", kind: "law" },
       { label: "Questions from self-employed people", to: "/resources/faq?cat=Self-employed", kind: "faq" },
@@ -190,7 +190,7 @@ export const groups: Group[] = [
     short: "Operators",
     icon: "landmark",
     intro: "You work for a licensed Pension Fund Administrator, Custodian or Closed Pension Fund Administrator. Find the rules, circulars and the operator directory in one place.",
-    photo: { base: "/images/site/board-meeting", alt: "A team meeting around a long table with laptops" },
+    photo: { base: "/images/site/lagos-adviser", alt: "A man at an office desk listening to a client" },
     links: [
       { label: "Regulations and guidelines for PFAs", to: "/regulations?who=PFAs#library", kind: "law" },
       { label: "Regulations and guidelines for PFCs", to: "/regulations?who=PFCs#library", kind: "law" },

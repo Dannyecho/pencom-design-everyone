@@ -158,10 +158,11 @@ function Photo({ g, className }: { g: Group; className?: string }) {
     <img
       src={`${g.photo.base}-${sizes[sizes.length - 1]}.webp`}
       srcSet={sizes.map((w) => `${g.photo.base}-${w}.webp ${w}w`).join(", ")}
-      sizes="(min-width: 1024px) 30vw, 100vw"
+      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 56px"
       alt={g.photo.alt}
       loading="lazy"
       decoding="async"
+      style={g.photo.position ? { objectPosition: g.photo.position } : undefined}
       className={cn("h-full w-full object-cover", className)}
     />
   );
@@ -180,7 +181,13 @@ function GroupBand({ g }: { g: Group }) {
         <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white">Sample photo, to be replaced</span>
       </div>
       <div className="p-6 sm:p-8">
-        <p className="inline-flex rounded-full bg-[#FFF2CC] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#7A5200]">{`For ${g.short.toLowerCase()}`}</p>
+        <div className="flex items-center gap-3">
+          {/* Phones: the group's photo as a small portrait beside the tag (the wide photo is hidden to save scrolling). */}
+          <span className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl ring-2 ring-white shadow-md md:hidden">
+            <Photo g={g} />
+          </span>
+          <p className="inline-flex rounded-full bg-[#FFF2CC] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#7A5200]">{`For ${g.short.toLowerCase()}`}</p>
+        </div>
         <h3 className="mt-3 text-2xl font-bold leading-tight sm:text-[1.75rem]">{g.label}</h3>
         <p className="mt-2 max-w-2xl leading-relaxed text-gray-700">{g.intro}</p>
         {people && (

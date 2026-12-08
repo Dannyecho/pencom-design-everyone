@@ -176,12 +176,13 @@ export function AlertsCirculars() {
 
 const portalIcons: Record<string, LucideIcon> = { ExternalLink, Heart, RefreshCw, Banknote };
 
-type Tile = { icon: LucideIcon; title: string; body: string; tag: string; links: { label: string; to: string }[] };
+/** `photo`: free-licence photo of Nigerians (Pexels), shown on the two wide tiles from `lg`; replace before launch (CREDITS.md). */
+type Tile = { icon: LucideIcon; title: string; body: string; tag: string; links: { label: string; to: string }[]; photo?: { base: string; alt: string; position?: string } };
 
 /** The core e-services PenCom review asked to see first. Each goes to the page that does the job; none invents a portal. */
 const tiles: Tile[] = [
-  { icon: MessageSquareWarning, title: "Make a complaint", body: "About your PFA, your employer or PenCom. We aim to resolve within 14 working days.", tag: "Online form", links: [{ label: "Start a complaint", to: "/connect#complaint" }] },
-  { icon: UserSearch, title: "RSA enquiries", body: "Ask about your Retirement Savings Account, or find the PFA that holds it.", tag: "Ask or look up", links: [{ label: "Ask a question", to: "/connect#contact" }, { label: "Find your PFA", to: "/operators#pfas" }] },
+  { icon: MessageSquareWarning, title: "Make a complaint", body: "About your PFA, your employer or PenCom. We aim to resolve within 14 working days.", tag: "Online form", links: [{ label: "Start a complaint", to: "/connect#complaint" }], photo: { base: "/images/site/tailor-workshop", alt: "A smiling tailor at his sewing machine, with Ankara fabrics behind him", position: "50% 35%" } },
+  { icon: UserSearch, title: "RSA enquiries", body: "Ask about your Retirement Savings Account, or find the PFA that holds it.", tag: "Ask or look up", links: [{ label: "Ask a question", to: "/connect#contact" }, { label: "Find your PFA", to: "/operators#pfas" }], photo: { base: "/images/site/family-portrait", alt: "A Nigerian family in matching attire: a father holding a newborn, a mother and a little girl", position: "50% 30%" } },
   { icon: BadgeCheck, title: "Pension Clearance Certificate", body: "What employers need, how to apply and how long it takes.", tag: "For employers", links: [{ label: "Get a PCC", to: "/services#pcc" }] },
   { icon: Building2, title: "Operator directory", body: "Every licensed PFA and PFC, with addresses, phone numbers and websites.", tag: "Directory", links: [{ label: "Open the directory", to: "/operators#pfas" }] },
   { icon: Calculator, title: "Pension calculator", body: "See roughly what your savings could grow to by the time you retire.", tag: "Estimate", links: [{ label: "Try the calculator", to: "/services#calculator" }] },
@@ -213,8 +214,23 @@ export function OnlineTasks() {
             return (
               <li key={tile.title} className={i < 2 ? "lg:col-span-3" : i === tiles.length - 1 ? "sm:col-span-2 lg:col-span-2" : "lg:col-span-2"}>
                 <Rise delay={i * 0.05} className="h-full">
-                  <div className="group relative flex h-full gap-4 overflow-hidden rounded-3xl bg-white p-5 ring-1 ring-black/10 transition duration-300 focus-within:ring-[#14892A] hover:-translate-y-1 hover:shadow-[0_28px_50px_-30px_rgba(16,93,29,0.6)] hover:ring-[#14892A]/40 sm:flex-col sm:gap-0 sm:p-6">
-                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#14892A] to-[#CA8D32] transition-transform duration-500 group-hover:scale-x-100" />
+                  <div className={cn("group relative flex h-full gap-4 overflow-hidden rounded-3xl bg-white p-5 ring-1 ring-black/10 transition duration-300 focus-within:ring-[#14892A] hover:-translate-y-1 hover:shadow-[0_28px_50px_-30px_rgba(16,93,29,0.6)] hover:ring-[#14892A]/40 sm:flex-col sm:gap-0 sm:p-6", tile.photo && "lg:pr-[44%]")}>
+                    {tile.photo && (
+                      <span className="absolute inset-y-0 right-0 hidden w-[40%] overflow-hidden lg:block">
+                        <img
+                          src={`${tile.photo.base}-480.webp`}
+                          srcSet={`${tile.photo.base}-480.webp 480w, ${tile.photo.base}-960.webp 960w`}
+                          sizes="(min-width: 1024px) 260px, 1px"
+                          alt={t(tile.photo.alt)}
+                          loading="lazy"
+                          decoding="async"
+                          style={tile.photo.position ? { objectPosition: tile.photo.position } : undefined}
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+                        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent" />
+                      </span>
+                    )}
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 z-10 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#14892A] to-[#CA8D32] transition-transform duration-500 group-hover:scale-x-100" />
                     <span className="flex shrink-0 items-start justify-between gap-3">
                       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF6EE] text-[#105D1D] transition group-hover:bg-[#3D403D] group-hover:text-[#F0C88A] sm:h-14 sm:w-14">
                         <I className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />

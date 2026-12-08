@@ -1920,6 +1920,26 @@ const ha: Record<string, string> = {
   "Question-and-answer booklets": "Ƙananan littattafan tambaya da amsa",
   "Publication": "Wallafa",
   "English": "Turanci",
+
+  /* Local imagery: photo descriptions and About caption (E9, drafts) */
+  "Workers, retirees, employers, traders and their families": "Ma'aikata, masu ritaya, masu ɗaukar ma'aikata, 'yan kasuwa da iyalansu",
+  "Three colleagues in a Lagos office looking at a laptop together": "Abokan aiki uku a wani ofis a Legas suna kallon kwamfuta tare",
+  "An older Nigerian man in a gold embroidered cap and kaftan": "Wani dattijo ɗan Najeriya sanye da hula mai ado na zinariya da kaftani",
+  "A business owner meeting his staff around a table in a Lagos office": "Mai kasuwanci yana taro da ma'aikatansa a kusa da tebur a wani ofis a Legas",
+  "A smiling trader at her banana stall in an Abuja market": "Wata 'yar kasuwa mai murmushi a rumfar ayabarta a wata kasuwa a Abuja",
+  "A man at an office desk listening to a client": "Wani mutum a teburin ofis yana sauraron abokin hulɗa",
+  "A young shoemaker at work in his workshop in Kano": "Wani matashin mai ɗinkin takalmi yana aiki a shagonsa a Kano",
+  "A smiling tailor at his sewing machine, with Ankara fabrics behind him": "Wani tela mai murmushi a injin ɗinkinsa, da yadudduka na Ankara a bayansa",
+  "A Nigerian family in matching attire: a father holding a newborn, a mother and a little girl": "Iyalin Najeriya sanye da kaya iri ɗaya: uba yana riƙe da jariri, uwa da wata ƙaramar yarinya",
+  "Colleagues meeting around a table in a Lagos office": "Abokan aiki suna taro a kusa da tebur a wani ofis a Legas",
+  "Office workers in Lagos": "Ma'aikatan ofis a Legas",
+  "An older man in a gold cap": "Wani dattijo sanye da hula ta zinariya",
+  "A business owner with his staff": "Mai kasuwanci tare da ma'aikatansa",
+  "A market trader in Abuja": "Wata 'yar kasuwa a Abuja",
+  "A young family": "Wani matashin iyali",
+  "Health workers check an older man at a community health outreach in Kaduna": "Ma'aikatan lafiya suna duba wani dattijo a wani shirin kiwon lafiya na al'umma a Kaduna",
+  "Lagos from the air: office towers, a bridge and the lagoon": "Legas daga sama: dogayen gine-ginen ofis, gada da tafkin",
+  "A young woman in Lagos smiling at her phone": "Wata budurwa a Legas tana murmushi ga wayarta",
 };
 
 export default ha;

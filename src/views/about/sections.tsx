@@ -75,6 +75,14 @@ export function Overview() {
 
 /* ─────────────────────────── 02 Mission, vision, values ─────────────────────────── */
 
+const servedPhotos = [
+  { base: "/images/site/lagos-team", alt: "Office workers in Lagos", position: "62% 30%" },
+  { base: "/images/site/elder-kufi", alt: "An older man in a gold cap", position: "50% 22%" },
+  { base: "/images/site/lagos-meeting", alt: "A business owner with his staff", position: "30% 40%" },
+  { base: "/images/site/abuja-trader", alt: "A market trader in Abuja", position: "50% 20%" },
+  { base: "/images/site/family-portrait", alt: "A young family", position: "50% 25%" },
+];
+
 export function MissionValues() {
   return (
     <section id="mission" aria-labelledby="mission-title" className={cn(sectionCls, "bg-[#F6F8F3]")}>
@@ -96,6 +104,26 @@ export function MissionValues() {
               Our vision
             </p>
             <p className="mt-6 text-xl font-semibold leading-snug text-[#164D20] sm:text-2xl">{vision}</p>
+            {/* The people the vision is for. Free-licence photos (Pexels), replace before launch; credits in public/images/site/CREDITS.md. */}
+            <figure className="mt-8">
+              <ul className="flex -space-x-3">
+                {servedPhotos.map((ph, i) => (
+                  <li key={ph.base} className="group/ph relative" style={{ zIndex: servedPhotos.length - i }}>
+                    <img
+                      src={`${ph.base}-480.webp`}
+                      alt={ph.alt}
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectPosition: ph.position }}
+                      className="h-14 w-14 rounded-full object-cover shadow-md ring-[3px] ring-[#FFF8E1] transition-transform duration-300 group-hover/ph:-translate-y-1.5 sm:h-16 sm:w-16"
+                    />
+                  </li>
+                ))}
+              </ul>
+              <figcaption className="mt-3 text-sm text-[#5C4A1A]">Workers, retirees, employers, traders and their families</figcaption>
+            </figure>
           </Rise>
         </div>
 

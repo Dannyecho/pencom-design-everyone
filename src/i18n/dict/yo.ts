@@ -1920,6 +1920,26 @@ const yo: Record<string, string> = {
   "Question-and-answer booklets": "Ìwé kékeré ìbéèrè àti ìdáhùn",
   "Publication": "Ìwé tí a tẹ̀ jáde",
   "English": "Gẹ̀ẹ́sì",
+
+  /* Local imagery: photo descriptions and About caption (E9, drafts) */
+  "Workers, retirees, employers, traders and their families": "Àwọn òṣìṣẹ́, àwọn tó ti fẹ̀yìntì, àwọn agbanisíṣẹ́, àwọn oníṣòwò àti ìdílé wọn",
+  "Three colleagues in a Lagos office looking at a laptop together": "Àwọn ẹlẹgbẹ́ mẹ́ta ní ọ́fíìsì kan ní Èkó tí wọ́n jọ ń wo kọ̀ǹpútà",
+  "An older Nigerian man in a gold embroidered cap and kaftan": "Àgbàlagbà ọkùnrin ọmọ Nàìjíríà tó dé fìlà oníṣẹ́ọnà wúrà, tó sì wọ kaftan",
+  "A business owner meeting his staff around a table in a Lagos office": "Oníṣòwò kan ń ṣèpàdé pẹ̀lú àwọn òṣìṣẹ́ rẹ̀ yí tábìlì ká ní ọ́fíìsì kan ní Èkó",
+  "A smiling trader at her banana stall in an Abuja market": "Oníṣòwò obìnrin tó ń rẹ́rìn-ín ní ìsọ̀ ọ̀gẹ̀dẹ̀ rẹ̀ ní ọjà kan ní Àbújá",
+  "A man at an office desk listening to a client": "Ọkùnrin kan ní tábìlì ọ́fíìsì tó ń tẹ́tí sí oníbàárà",
+  "A young shoemaker at work in his workshop in Kano": "Ọ̀dọ́ onísẹ̀ bàtà kan tó ń ṣiṣẹ́ nínú ilé iṣẹ́ rẹ̀ ní Kánò",
+  "A smiling tailor at his sewing machine, with Ankara fabrics behind him": "Telọ̀ kan tó ń rẹ́rìn-ín níbi ẹ̀rọ ìránṣọ rẹ̀, pẹ̀lú aṣọ Ankara lẹ́yìn rẹ̀",
+  "A Nigerian family in matching attire: a father holding a newborn, a mother and a little girl": "Ìdílé ọmọ Nàìjíríà tí wọ́n wọ aṣọ kan náà: bàbá tó gbé ọmọ tuntun, ìyá àti ọmọbìnrin kékeré kan",
+  "Colleagues meeting around a table in a Lagos office": "Àwọn ẹlẹgbẹ́ tí wọ́n ń ṣèpàdé yí tábìlì ká ní ọ́fíìsì kan ní Èkó",
+  "Office workers in Lagos": "Àwọn òṣìṣẹ́ ọ́fíìsì ní Èkó",
+  "An older man in a gold cap": "Àgbàlagbà ọkùnrin tó dé fìlà wúrà",
+  "A business owner with his staff": "Oníṣòwò kan pẹ̀lú àwọn òṣìṣẹ́ rẹ̀",
+  "A market trader in Abuja": "Oníṣòwò ọjà kan ní Àbújá",
+  "A young family": "Ìdílé ọ̀dọ́ kan",
+  "Health workers check an older man at a community health outreach in Kaduna": "Àwọn òṣìṣẹ́ ìlera ń yẹ àgbàlagbà ọkùnrin kan wò níbi ètò ìlera àwùjọ ní Kàdúná",
+  "Lagos from the air: office towers, a bridge and the lagoon": "Èkó láti ojú òfuurufú: àwọn ilé gogoro ọ́fíìsì, afárá àti ọ̀sà",
+  "A young woman in Lagos smiling at her phone": "Ọ̀dọ́bìnrin kan ní Èkó tó ń rẹ́rìn-ín sí fóònù rẹ̀",
 };
 
 export default yo;

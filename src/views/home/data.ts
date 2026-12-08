@@ -20,7 +20,7 @@ export type Slide = {
   ends?: string;
 };
 
-/** Licensed stock photos (Unsplash licence), see public/images/site/CREDITS.md */
+/** Free-licence stock photos (Pexels/Unsplash; replace before launch), see public/images/site/CREDITS.md */
 const stock = (n: string) => ({
   image: `/images/site/${n}-1920.webp`,
   srcSet: `/images/site/${n}-960.webp 960w, /images/site/${n}-1920.webp 1920w`,
@@ -68,9 +68,9 @@ const allSlides: Slide[] = [
     title: "Health cover that continues after you retire",
     summary: "Retirees under the Contributory Pension Scheme can join Pencare, the Commission's health insurance programme.",
     cta: { label: "Join Pencare health insurance", href: "/services#pencare" },
-    ...stock("retiree-health-check"),
-    alt: "A health worker checks an older man's blood pressure",
-    position: "62% 40%",
+    ...stock("kaduna-health-outreach"),
+    alt: "Health workers check an older man at a community health outreach in Kaduna",
+    position: "82% 40%",
   },
   {
     id: "q1-2026-report",
@@ -79,9 +79,9 @@ const allSlides: Slide[] = [
     title: "See how pension savings are performing",
     summary: "Our latest quarterly report on assets, investment returns and membership across the industry.",
     cta: { label: "Read the report", href: "/resources/reports/q1-2026" },
-    ...stock("abuja-dusk"),
-    alt: "Abuja at dusk, seen from above",
-    position: "50% 55%",
+    ...stock("lagos-skyline"),
+    alt: "Lagos from the air: office towers, a bridge and the lagoon",
+    position: "50% 60%",
   },
   {
     id: "assistant",
@@ -90,9 +90,9 @@ const allSlides: Slide[] = [
     title: "Get quick answers to your pension questions",
     summary: "Ask about RSA transfers, retirement benefits, the PCC and more. Never share your RSA PIN in a chat.",
     cta: { label: "Ask PenCom Assistant", chat: true },
-    ...stock("woman-phone"),
-    alt: "A young woman smiling at her phone",
-    position: "62% 35%",
+    ...stock("lagos-woman-phone"),
+    alt: "A young woman in Lagos smiling at her phone",
+    position: "35% 35%",
   },
 ];
 
@@ -109,7 +109,8 @@ export const popularTasks = [
 /* ─────────────────────────── "I am a…" ─────────────────────────── */
 
 export type Task = { label: string; href?: string; external?: boolean; chat?: boolean };
-export type Audience = { id: string; label: string; icon: string; blurb: string; tasks: Task[] };
+/** `photo`: free-licence photo of Nigerians (Pexels), replace before launch; credits in public/images/site/CREDITS.md. */
+export type Audience = { id: string; label: string; icon: string; blurb: string; photo: { base: string; alt: string; position?: string }; tasks: Task[] };
 
 export const audiences: Audience[] = [
   {
@@ -117,6 +118,7 @@ export const audiences: Audience[] = [
     label: "Contributor",
     icon: "user",
     blurb: "You have a Retirement Savings Account (RSA) through your job.",
+    photo: { base: "/images/site/lagos-team", alt: "Three colleagues in a Lagos office looking at a laptop together", position: "60% 30%" },
     tasks: [
       { label: "Transfer your RSA to another PFA", href: "/services#rsa-transfer" },
       { label: "Find or compare Pension Fund Administrators", href: "/operators#pfas" },
@@ -130,6 +132,7 @@ export const audiences: Audience[] = [
     label: "Retiree",
     icon: "retiree",
     blurb: "You have retired, or will soon, and want to access your benefits.",
+    photo: { base: "/images/site/elder-kufi", alt: "An older Nigerian man in a gold embroidered cap and kaftan", position: "50% 25%" },
     tasks: [
       { label: "Find out how to access your retirement benefits", href: "/services" },
       { label: "Join Pencare health insurance", href: "/services#pencare" },
@@ -142,6 +145,7 @@ export const audiences: Audience[] = [
     label: "Employer",
     icon: "building",
     blurb: "You employ staff and must enrol them and remit their contributions.",
+    photo: { base: "/images/site/lagos-meeting", alt: "A business owner meeting his staff around a table in a Lagos office", position: "55% 40%" },
     tasks: [
       { label: "Get a Pension Clearance Certificate (PCC)", href: "/services#pcc" },
       { label: "Enrol your employees", href: "/services#enrolment" },
@@ -154,6 +158,7 @@ export const audiences: Audience[] = [
     label: "Pension operator",
     icon: "briefcase",
     blurb: "You work for a licensed PFA, PFC or closed pension fund.",
+    photo: { base: "/images/site/lagos-adviser", alt: "A man at an office desk listening to a client", position: "72% 40%" },
     tasks: [
       { label: "Latest regulations and circulars", href: "/regulations" },
       { label: "Pension Reform Act 2014", href: "/regulations" },
@@ -166,6 +171,7 @@ export const audiences: Audience[] = [
     label: "Self-employed",
     icon: "store",
     blurb: "You run your own business or work in the informal sector.",
+    photo: { base: "/images/site/kano-artisan", alt: "A young shoemaker at work in his workshop in Kano", position: "50% 40%" },
     tasks: [
       { label: "Join the Personal Pension Plan", href: "/services#ppp" },
       { label: "Learn about Micro Pension", href: "/services#micro" },
