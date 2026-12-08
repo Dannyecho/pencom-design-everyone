@@ -6,8 +6,13 @@
  *   PenCom guidance already used on this site. Departments must confirm them before launch (DES-25, DES-26).
  */
 
+/** Stakeholder groups used by the Services tabs (`/services?for=`). */
+export type GroupId = "employees" | "retirees" | "employers" | "self-employed" | "operators";
+
 export type Guide = {
   id: string;
+  /** Who the guide serves, for the Services tabs. */
+  groups: GroupId[];
   icon: string;
   audience: string;
   title: string;
@@ -22,6 +27,7 @@ export type Guide = {
 export const guides: Guide[] = [
   {
     id: "open-rsa",
+    groups: ["employees", "self-employed"],
     icon: "user-plus",
     audience: "Contributors",
     title: "Open a Retirement Savings Account",
@@ -39,6 +45,7 @@ export const guides: Guide[] = [
   },
   {
     id: "transfer-rsa",
+    groups: ["employees", "self-employed"],
     icon: "transfer",
     audience: "Contributors",
     title: "Transfer your RSA to another PFA",
@@ -56,6 +63,7 @@ export const guides: Guide[] = [
   },
   {
     id: "retirement",
+    groups: ["retirees", "employees"],
     icon: "retiree",
     audience: "Retirees",
     title: "Get your retirement benefits",
@@ -73,6 +81,7 @@ export const guides: Guide[] = [
   },
   {
     id: "pcc",
+    groups: ["employers"],
     icon: "certificate",
     audience: "Employers",
     title: "Get a Pension Clearance Certificate (PCC)",
@@ -90,6 +99,7 @@ export const guides: Guide[] = [
   },
   {
     id: "ppp",
+    groups: ["self-employed"],
     icon: "store",
     audience: "Self-employed",
     title: "Join the Personal Pension Plan",
@@ -107,6 +117,7 @@ export const guides: Guide[] = [
   },
   {
     id: "complaint",
+    groups: ["employees", "retirees", "employers", "self-employed"],
     icon: "complaint",
     audience: "Everyone",
     title: "Make a complaint",

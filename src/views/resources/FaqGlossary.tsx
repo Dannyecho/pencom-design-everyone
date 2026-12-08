@@ -5,6 +5,7 @@ import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/motion";
 import { ChevronDown, MessageCircle, RotateCcw, Search, ThumbsDown, ThumbsUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLocation } from "@/lib/router";
 import { ease } from "@/views/about/primitives";
 import { SectionHeading } from "./compat";
 import { faqCats, faqs, glossary } from "./data";
@@ -17,6 +18,13 @@ export function FaqSection({ openQ, setOpenQ }: { openQ: string | null; setOpenQ
   const [cat, setCat] = useState<string>("All");
   const [q, setQ] = useState("");
   const [vote, setVote] = useState<Record<string, "up" | "down">>({});
+
+  // ?cat=Retirees (links from the /services tabs) opens that group.
+  const { search } = useLocation();
+  useEffect(() => {
+    const c = new URLSearchParams(search).get("cat");
+    if (c && faqCats.includes(c)) setCat(c);
+  }, [search]);
 
   // When opened from search, make sure its category is visible.
   useEffect(() => {

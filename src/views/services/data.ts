@@ -1,4 +1,6 @@
-import { guides, type Guide } from "@/views/resources/data";
+import { guides, type GroupId, type Guide } from "@/views/resources/data";
+
+export type { GroupId };
 
 /**
  * Services: guided journeys (brief §7 "Guided service journey"; DES-25) and the online services hub (DES-26).
@@ -66,6 +68,7 @@ export const journeys: Journey[] = [
   },
   {
     id: "enrolment",
+    groups: ["employers"],
     anchor: "enrolment",
     short: "Enrol your employees",
     icon: "user-plus",
@@ -87,6 +90,7 @@ export const journeys: Journey[] = [
   },
   {
     id: "pencare",
+    groups: ["retirees"],
     anchor: "pencare",
     short: "Pencare",
     icon: "retiree",
@@ -113,6 +117,95 @@ export const journeys: Journey[] = [
     forWho: "Anyone with a problem with their PFA, employer or a PenCom service.",
   },
 ];
+
+export type Group = {
+  id: GroupId;
+  label: string;
+  short: string;
+  icon: string;
+  intro: string;
+  /** Placeholder photo until E9 adds local imagery (credits in public/images/site/CREDITS.md). */
+  photo: { base: string; alt: string; sizes?: number[] };
+  /** Related content; links go only to pages that exist. */
+  links: { label: string; to: string; kind: "checklist" | "law" | "faq" | "directory" | "circular" }[];
+};
+
+export const groups: Group[] = [
+  {
+    id: "employees",
+    label: "Employees and contributors",
+    short: "Employees",
+    icon: "briefcase",
+    intro: "You work for an employer and pay into your Retirement Savings Account every month. Open your account, move it to another PFA, or get help if something is wrong.",
+    photo: { base: "/images/site/woman-phone", alt: "A young woman in an Ankara print top on a video call on her phone" },
+    links: [
+      { label: "Checklists for contributors", to: "/resources/forms-and-checklists?who=Contributors", kind: "checklist" },
+      { label: "Rules that apply to contributors", to: "/regulations?who=Contributors#library", kind: "law" },
+      { label: "Questions from contributors", to: "/resources/faq?cat=Contributors", kind: "faq" },
+    ],
+  },
+  {
+    id: "retirees",
+    label: "Retirees and beneficiaries",
+    short: "Retirees",
+    icon: "retiree",
+    intro: "You have retired, are about to, or are claiming for a family member who has died. Get your benefits, join Pencare, and know what to bring.",
+    photo: { base: "/images/opt/pencom-retiree", alt: "An older Nigerian man in traditional attire", sizes: [640, 1080] },
+    links: [
+      { label: "Checklists for retirees", to: "/resources/forms-and-checklists?who=Retirees", kind: "checklist" },
+      { label: "Checklists for families (death benefits)", to: "/resources/forms-and-checklists?who=Families", kind: "checklist" },
+      { label: "Rules that apply to retirees", to: "/regulations?who=Retirees#library", kind: "law" },
+      { label: "Questions from retirees", to: "/resources/faq?cat=Retirees", kind: "faq" },
+    ],
+  },
+  {
+    id: "employers",
+    label: "Employers",
+    short: "Employers",
+    icon: "building",
+    intro: "You employ three or more people, or you work in the public service. Enrol your staff, remit every month, and get the certificate you need for government contracts.",
+    photo: { base: "/images/site/signing-document", alt: "Hands filling in a form with a pen" },
+    links: [
+      { label: "Checklists for employers", to: "/resources/forms-and-checklists?who=Employers", kind: "checklist" },
+      { label: "Rules that apply to employers", to: "/regulations?who=Employers#library", kind: "law" },
+      { label: "Questions from employers", to: "/resources/faq?cat=Employers", kind: "faq" },
+    ],
+  },
+  {
+    id: "self-employed",
+    label: "Self-employed and informal sector",
+    short: "Self-employed",
+    icon: "store",
+    intro: "You run your own business, trade, farm or work with your hands, or your employer has fewer than three staff. You can still save for retirement in your own RSA.",
+    photo: { base: "/images/site/market-street", alt: "A busy street market with traders and shoppers" },
+    links: [
+      { label: "Rules for the informal sector", to: "/regulations?who=Informal%20sector#library", kind: "law" },
+      { label: "Questions from self-employed people", to: "/resources/faq?cat=Self-employed", kind: "faq" },
+      { label: "Find a PFA near you", to: "/operators#pfas", kind: "directory" },
+    ],
+  },
+  {
+    id: "operators",
+    label: "Pension operators (PFAs, PFCs)",
+    short: "Operators",
+    icon: "landmark",
+    intro: "You work for a licensed Pension Fund Administrator, Custodian or Closed Pension Fund Administrator. Find the rules, circulars and the operator directory in one place.",
+    photo: { base: "/images/site/board-meeting", alt: "A team meeting around a long table with laptops" },
+    links: [
+      { label: "Regulations and guidelines for PFAs", to: "/regulations?who=PFAs#library", kind: "law" },
+      { label: "Regulations and guidelines for PFCs", to: "/regulations?who=PFCs#library", kind: "law" },
+      { label: "Circulars for PFAs", to: "/regulations?type=Circular&who=PFAs#library", kind: "circular" },
+      { label: "Rules for all operators", to: "/regulations?who=All%20operators#library", kind: "law" },
+      { label: "Directory of PFAs", to: "/operators#pfas", kind: "directory" },
+      { label: "Directory of PFCs", to: "/operators#pfcs", kind: "directory" },
+    ],
+  },
+];
+
+export const groupIds = groups.map((x) => x.id);
+export const journeysFor = (id: GroupId) => journeys.filter((j) => j.groups.includes(id));
+/** The first group that offers a journey, for old links like /services#pcc. */
+export const groupOf = (anchor: string): GroupId => journeys.find((j) => j.anchor === anchor)?.groups[0] ?? "employees";
 
 /** Old links that should land on a journey. */
 export const anchorAlias: Record<string, string> = { micro: "ppp", "rsa-transfer": "rsa-transfer", uncredited: "complaint", remittance: "portals", pencap: "portals", ehub: "portals" };

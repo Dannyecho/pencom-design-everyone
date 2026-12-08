@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import {
-  ArrowLeftRight, ArrowRight, Award, Banknote, BadgeCheck, Check, CircleHelp, Clock, ClipboardList, ExternalLink, FileCheck,
-  HeartPulse, LogOut, MapPin, MessageCircle, MessageSquareWarning, RefreshCw, ShieldCheck, Store, UserCheck, UserPlus,
-  UserRoundCheck, Users, X, type LucideIcon,
+  ArrowRight, Banknote, Check, ClipboardList, ExternalLink, FileCheck, HeartPulse, LogOut, MessageCircle, MessageSquareWarning,
+  RefreshCw, ShieldCheck, Store, UserCheck, UserPlus, type LucideIcon,
 } from "lucide-react";
 import { Link, useLocation } from "@/lib/router";
 import { cn } from "@/lib/utils";
@@ -14,24 +13,17 @@ import { scrollToId } from "@/views/about/primitives";
 import Headline from "@/views/homemodern/Headline";
 import { FramedPanel, Modal, PageHero, Rise, SectionNav, ease, focus, sectionCls } from "@/views/theme/ui";
 import Calculator from "./Calculator";
-import { anchorAlias, journeys, portals, type Journey } from "./data";
+import { anchorAlias, groupIds, groupOf, journeys, journeysFor, portals, type GroupId } from "./data";
+import { Journeys, icons } from "./Journeys";
 
 /**
  * Services, "for everyone" theme (brief §6.2; templates "Guided service journey" and "Online services hub";
  * DES-25, DES-26). Hero with an "I want to…" picker and service tiles → step-by-step journeys (who it's
- * for, eligibility check, what you need, steps, where to go next) → pension calculator → online portals,
+ * for, eligibility check, what you need, steps, where to go next), grouped by stakeholder in tabs (`?for=`, E6) → pension calculator → online portals,
  * each with a "before you leave this site" screen → help. Old links (/services#pcc, #ppp, #rsa-transfer,
  * #micro, #ehub …) open the matching journey or section.
  */
 
-const icons: Record<string, LucideIcon> = {
-  "user-plus": UserPlus,
-  transfer: ArrowLeftRight,
-  retiree: UserRoundCheck,
-  certificate: Award,
-  store: Store,
-  complaint: MessageSquareWarning,
-};
 const portalIcons: Record<string, LucideIcon> = { ehub: FileCheck, pcrs: Banknote, cobra: UserCheck, pencap: RefreshCw, pencare: HeartPulse, ppp: Store };
 
 const verbs: Record<string, string> = {
@@ -52,16 +44,28 @@ const onThisPage = [
   { id: "help", label: "Get help" },
 ];
 
+const isGroup = (v: string | null): v is GroupId => !!v && (groupIds as string[]).includes(v);
+
 export default function ServicesPage() {
-  const { hash } = useLocation();
+  const { hash, search } = useLocation();
   const reduce = useReducedMotion();
   const [active, setActive] = useState(journeys[1].anchor);
   const [handoff, setHandoff] = useState<string | null>(null);
+  // The hash this page wrote itself (tab or rail click), so the hash effect doesn't scroll for it.
+  const own = useRef<string | null>(null);
+  const forParam = new URLSearchParams(search).get("for");
+  const group: GroupId = isGroup(forParam) ? forParam : groupOf(active);
 
-  // /services#pcc → open that journey; #calculator, #portals … → scroll to the section.
+  /** `?for=` and the journey hash in one history entry, without a navigation or scroll. */
+  const write = (g: GroupId, anchor?: string) => {
+    own.current = anchor ?? "";
+    history.replaceState(history.state, "", `${location.pathname}?for=${g}${anchor ? `#${anchor}` : ""}`);
+  };
+
+  // /services#pcc → open that journey (and its group); #calculator, #portals … → scroll to the section.
   useEffect(() => {
     const raw = hash.replace(/^#/, "");
-    if (!raw) return;
+    if (!raw || raw === own.current) return;
     const id = anchorAlias[raw] ?? raw;
     const isJourney = journeys.some((j) => j.anchor === id);
     if (isJourney) setActive(id);
@@ -73,10 +77,36 @@ export default function ServicesPage() {
     };
   }, [hash, reduce]);
 
+  // A link to /services?for=retirees (no hash) lands on the tabs.
+  const landed = useRef(false);
+  useEffect(() => {
+    if (landed.current || !search) return;
+    landed.current = true;
+    if (isGroup(forParam) && !window.location.hash) {
+      const t = window.setTimeout(() => scrollToId("journeys", !reduce), 80);
+      return () => window.clearTimeout(t);
+    }
+  }, [search, forParam, reduce]);
+
+  // A journey that is not in the chosen group (e.g. ?for=retirees#pcc) switches to its own group.
+  useEffect(() => {
+    if (isGroup(forParam) && hash && journeys.some((j) => j.anchor === active) && !journeysFor(forParam).some((j) => j.anchor === active)) {
+      const raw = hash.replace(/^#/, "");
+      if ((anchorAlias[raw] ?? raw) === active) write(groupOf(active), active);
+    }
+  }, [forParam, hash, active]);
+
   const choose = (anchor: string, scroll: boolean) => {
     setActive(anchor);
-    history.replaceState(null, "", `#${anchor}`);
+    write(journeysFor(group).some((j) => j.anchor === anchor) ? group : groupOf(anchor), anchor);
     if (scroll) scrollToId("journeys", !reduce);
+  };
+
+  const pickGroup = (g: GroupId) => {
+    const list = journeysFor(g);
+    const next = list.find((j) => j.anchor === active) ?? list[0];
+    if (next) setActive(next.anchor);
+    write(g, next?.anchor);
   };
 
   return (
@@ -84,7 +114,7 @@ export default function ServicesPage() {
       <div className="bg-[#FBFCF9] text-[#1C4226]">
         <Hero onPick={(a) => choose(a, true)} />
         <SectionNav sections={onThisPage} pillId="svc-nav-pill" />
-        <Journeys active={active} onChoose={(a) => choose(a, false)} onHandoff={setHandoff} />
+        <Journeys group={group} active={active} onGroup={pickGroup} onChoose={(a) => choose(a, false)} onHandoff={setHandoff} />
         <Calculator />
         <Portals onHandoff={setHandoff} />
         <Help />
@@ -166,212 +196,6 @@ function Hero({ onPick }: { onPick: (anchor: string) => void }) {
         </FramedPanel>
       }
     />
-  );
-}
-
-/* ─────────────────────────── 01 Journeys ─────────────────────────── */
-
-function Eligibility({ j }: { j: Journey }) {
-  const [ans, setAns] = useState<(boolean | null)[]>(j.eligibility!.questions.map(() => null));
-  const done = ans.every((a) => a !== null);
-  const ok = done && ans.every(Boolean);
-  return (
-    <div className="rounded-3xl bg-[#F6F8F3] p-5 ring-1 ring-black/5">
-      <p className="flex items-center gap-2 font-bold">
-        <CircleHelp className="h-5 w-5 text-[#117F21]" aria-hidden="true" />
-        {j.eligibility!.intro}
-      </p>
-      <ol className="mt-4 space-y-2.5">
-        {j.eligibility!.questions.map((q, i) => (
-          <li key={q}>
-            <fieldset className="flex flex-col gap-2 rounded-2xl bg-white p-3.5 ring-1 ring-black/5 sm:flex-row sm:items-center">
-              <legend className="sr-only">{q}</legend>
-              <span aria-hidden="true" className="flex-1 text-sm font-medium text-gray-800">
-                {q}
-              </span>
-              <div className="flex gap-2">
-                {[true, false].map((v) => (
-                  <label
-                    key={String(v)}
-                    className={cn(
-                      "flex min-h-10 min-w-16 cursor-pointer items-center justify-center rounded-xl px-3 text-sm font-semibold ring-1 transition has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-[#FFD84D]",
-                      ans[i] === v ? (v ? "bg-[#14892A] text-white ring-[#14892A]" : "bg-[#B52026] text-white ring-[#B52026]") : "text-gray-700 ring-black/10 hover:ring-black/30",
-                    )}
-                  >
-                    <input type="radio" name={`${j.anchor}-q${i}`} className="sr-only" checked={ans[i] === v} onChange={() => setAns((a) => a.map((x, k) => (k === i ? v : x)))} />
-                    {v ? "Yes" : "No"}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </li>
-        ))}
-      </ol>
-      <div aria-live="polite">
-        <AnimatePresence mode="wait">
-          {done && (
-            <motion.p key={String(ok)} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={cn("mt-4 flex gap-3 rounded-2xl p-4 text-sm font-medium", ok ? "bg-[#14892A] text-white" : "bg-[#FDE8E8] text-[#5C1013]")}>
-              {ok ? <BadgeCheck className="h-5 w-5 shrink-0" aria-hidden="true" /> : <X className="h-5 w-5 shrink-0" aria-hidden="true" />}
-              {ok ? j.eligibility!.yes : j.eligibility!.no}
-            </motion.p>
-          )}
-        </AnimatePresence>
-      </div>
-    </div>
-  );
-}
-
-function Panel({ j, onHandoff }: { j: Journey; onHandoff: (key: string) => void }) {
-  const reduce = useReducedMotion();
-  const Icon = icons[j.icon] ?? UserPlus;
-  const portal = portals.find((p) => p.key === j.portal);
-  return (
-    <motion.article
-      initial={{ opacity: 0, x: reduce ? 0 : 24 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: reduce ? 0 : -24 }}
-      transition={{ duration: 0.35, ease }}
-      aria-labelledby={`${j.anchor}-title`}
-      className="overflow-hidden rounded-[2rem] bg-white shadow-[0_40px_80px_-50px_rgba(16,93,29,0.55)] ring-1 ring-black/10"
-    >
-      <header className="relative flex flex-col gap-5 border-b border-black/5 bg-[#F6F8F3] p-6 sm:flex-row sm:p-8">
-        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#3D403D] text-[#F0C88A] shadow-[0_14px_30px_-14px_rgba(16,93,29,0.9)]">
-          <Icon className="h-8 w-8" aria-hidden="true" />
-        </span>
-        <div className="min-w-0">
-          <p className="inline-flex rounded-full bg-[#FFF2CC] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#7A5200]">For {j.audience.toLowerCase()}</p>
-          <h3 id={`${j.anchor}-title`} className="mt-2 text-2xl font-bold leading-tight sm:text-3xl">
-            {j.title}
-          </h3>
-          <p className="mt-2 max-w-2xl leading-relaxed text-gray-700">{j.intro}</p>
-          <div className="mt-4 flex flex-wrap gap-2 text-sm">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-medium ring-1 ring-black/5">
-              <MapPin className="h-3.5 w-3.5 text-[#117F21]" aria-hidden="true" />
-              {j.where}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-medium ring-1 ring-black/5">
-              <Clock className="h-3.5 w-3.5 text-[#117F21]" aria-hidden="true" />
-              {j.standard ?? j.time}
-            </span>
-          </div>
-        </div>
-      </header>
-
-      <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 xl:grid-cols-[1fr_1.15fr]">
-        <div className="space-y-6">
-          <div>
-            <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gray-500">
-              <Users className="h-4 w-4" aria-hidden="true" />
-              Who it’s for
-            </h4>
-            <p className="mt-2 text-gray-700">{j.forWho}</p>
-          </div>
-          {j.eligibility && <Eligibility key={j.anchor} j={j} />}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-gray-500">What you need</h4>
-            <ul className="mt-3 space-y-2">
-              {j.needs.map((n) => (
-                <li key={n} className="flex items-start gap-3 text-gray-700">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#E8F5E9] text-[#117F21]">
-                    <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
-                  </span>
-                  {n}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div>
-          <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-gray-500">Steps</h4>
-          <ol className="relative mt-4 space-y-5 pl-12">
-            <motion.span aria-hidden="true" initial={{ scaleY: reduce ? 1 : 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.8, delay: 0.2, ease }} className="absolute bottom-3 left-[19px] top-3 w-[3px] origin-top rounded-full bg-gradient-to-b from-[#14892A] to-[#CA8D32]" />
-            {j.steps.map((s, i) => (
-              <motion.li key={s.title} initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.15 + i * 0.08, ease }} className="relative">
-                <span className="absolute -left-12 flex h-10 w-10 items-center justify-center rounded-full bg-white font-mono font-bold text-[#117F21] ring-[3px] ring-[#14892A]">{i + 1}</span>
-                <p className="pt-1.5 font-bold">{s.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-gray-600">{s.body}</p>
-              </motion.li>
-            ))}
-          </ol>
-
-          <div className="mt-8 rounded-3xl bg-[#FFF8E1] p-5 ring-1 ring-[#CA8D32]/25">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#7A5604]">Where to go next</p>
-            {portal ? (
-              <>
-                <p className="mt-2 font-semibold">{portal.full}</p>
-                <p className="text-sm text-gray-700">{portal.use}</p>
-                <button type="button" onClick={() => onHandoff(portal.key)} className={cn("mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#3D403D] px-4 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}>
-                  Go to {portal.name}
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </>
-            ) : (
-              <Link to={j.link.href.startsWith("#") ? `/services${j.link.href}` : j.link.href} className={cn("group mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#3D403D] px-4 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}>
-                {j.link.label}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
-            )}
-          </div>
-        </div>
-      </div>
-    </motion.article>
-  );
-}
-
-function Journeys({ active, onChoose, onHandoff }: { active: string; onChoose: (a: string) => void; onHandoff: (key: string) => void }) {
-  const j = journeys.find((x) => x.anchor === active) ?? journeys[0];
-  return (
-    <section id="journeys" aria-labelledby="journeys-title" className={sectionCls}>
-      {/* Old links: /services#pcc, #ppp, #rsa-transfer … */}
-      {journeys.map((x) => (
-        <span key={x.anchor} id={x.anchor} className="block scroll-mt-[160px]" aria-hidden="true" />
-      ))}
-      <div className="mx-auto max-w-7xl">
-        <Headline
-          id="journeys-title"
-          n="01"
-          kicker="Step-by-step services"
-          title="Choose a service and we’ll guide you through it"
-          mark="guide you through it"
-          intro="Each guide says who it’s for, what to bring, the steps, and where to go next. Some have a quick check so you know you’re ready."
-        />
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <LayoutGroup id="svc-rail">
-            <nav aria-label="Services" className="lg:col-span-4 xl:col-span-3">
-              <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:sticky lg:top-[170px] lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
-                {journeys.map((x) => {
-                  const I = icons[x.icon] ?? UserPlus;
-                  const on = x.anchor === j.anchor;
-                  return (
-                    <li key={x.anchor} className="shrink-0">
-                      <button
-                        type="button"
-                        aria-current={on ? "true" : undefined}
-                        onClick={() => onChoose(x.anchor)}
-                        className={cn("relative isolate flex min-h-14 w-full items-center gap-3 rounded-2xl px-3 text-left text-sm font-semibold transition-colors", on ? "text-white" : "bg-white text-gray-800 ring-1 ring-black/5 hover:bg-[#F1F5EF] lg:bg-transparent lg:ring-0", focus)}
-                      >
-                        {on && <motion.span layoutId="svc-rail-pill" className="absolute inset-0 -z-10 rounded-2xl bg-[#3D403D] shadow-[0_14px_30px_-14px_rgba(16,93,29,0.9)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
-                        <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl", on ? "bg-white/10 text-[#F0C88A]" : "bg-[#E8F5E9] text-[#117F21]")}>
-                          <I className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <span className="whitespace-nowrap lg:whitespace-normal">{x.short}</span>
-                        <span className={cn("ml-auto hidden rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider lg:inline", on ? "bg-white/15 text-white/80" : "bg-gray-100 text-gray-600")}>{x.audience}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-          </LayoutGroup>
-          <div className="lg:col-span-8 xl:col-span-9">
-            <AnimatePresence mode="wait" initial={false}>
-              <Panel key={j.anchor} j={j} onHandoff={onHandoff} />
-            </AnimatePresence>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "@/lib/router";
+import { Link, useLocation } from "@/lib/router";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import { ArrowRight, Check, ClipboardCheck, Clock, Download, FileText, FileType, Printer, RotateCcw, Search } from "lucide-react";
@@ -58,6 +58,15 @@ export default function FormsPage() {
     setReady(true);
   }, []);
   const [q, setQ] = useState("");
+  // ?who=Retirees (links from /services tabs) preselects the group; E8 also writes it back to the URL.
+  const { search } = useLocation();
+  useEffect(() => {
+    const w = new URLSearchParams(search).get("who");
+    if (!w || !(WHO as string[]).includes(w)) return;
+    setWho(w as Who | "All");
+    const first = PICK.find((l) => w === "All" || l.who.includes(w as Who));
+    if (first) setSel(first.id);
+  }, [search]);
 
   useEffect(() => {
     if (!ready) return;
