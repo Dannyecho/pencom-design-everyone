@@ -7,13 +7,13 @@ import CookieConsent from "@/components/CookieConsent";
 import PromoPopup from "@/components/PromoPopup";
 import { scrollToId } from "./about/primitives";
 import Hero from "./homemodern/Hero";
-import { AlertsCirculars, Figures, HelpContact, NewsEvents, OnlineServices } from "./homemodern/Sections";
+import { AlertsCirculars, Figures, HelpContact, NewsEvents, OnlineTasks } from "./homemodern/Sections";
 
 /**
  * Home, third design: for everyone. Order follows the stakeholder answer to DES-19:
- * (1) "I am a…" quick links → (2) search and commonly used services (with a compact feature slider,
- * DES-18/19) → (3) important alerts beside (4) the latest circulars, in one split row → (5) online services →
- * (6) news and events → (7) approved industry figures with source and date (DES-21) → (8) FAQs and contact.
+ * (1) "I am a…" quick links beside a compact feature slider (DES-18/19) → (2) search → (3) "Do it online": the core
+ * e-services as large tiles (round 2, E5) → (4) important alerts beside the latest circulars → (5) news and events in
+ * tabs (#events opens that tab) → (6) approved industry figures with source and date (DES-21) → (7) FAQs and contact.
  * Other designs: /home-retirees (older readers first) and /home-classic.
  */
 export default function HomeModern() {
@@ -23,7 +23,7 @@ export default function HomeModern() {
   useEffect(() => {
     const id = hash.replace(/^#/, "");
     if (!id || id === "chat") return;
-    const t = window.setTimeout(() => scrollToId(id, !reduce), 80);
+    const t = window.setTimeout(() => scrollToId(id === "events" ? "news" : id, !reduce), 80);
     return () => window.clearTimeout(t);
   }, [hash, reduce]);
 
@@ -33,8 +33,8 @@ export default function HomeModern() {
       <PromoPopup />
       <div className="bg-[#FBFCF9] text-[#1C4226]">
         <Hero />
+        <OnlineTasks />
         <AlertsCirculars />
-        <OnlineServices />
         <NewsEvents />
         <Figures />
         <HelpContact />

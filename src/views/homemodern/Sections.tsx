@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { Link } from "@/lib/router";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Link, useLocation } from "@/lib/router";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/motion";
 import {
-  AlertTriangle, ArrowRight, ArrowUpRight, Banknote, BookOpen, Building2, ChevronDown, ExternalLink,
-  Heart, Info, Mail, MessageCircle, MessageSquareWarning, Phone, RefreshCw, Scale, ShieldAlert, type LucideIcon,
+  AlertTriangle, ArrowRight, ArrowUpRight, BadgeCheck, Banknote, BookOpen, Building2, Calculator, CalendarDays, ChevronDown, ExternalLink,
+  Heart, Info, Mail, MessageCircle, MessageSquareWarning, Phone, RefreshCw, Scale, ShieldAlert, UserSearch, type LucideIcon,
 } from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import { levelName, openUpdates, siteNotices, type NoticeLevel } from "@/lib/alerts";
@@ -55,7 +55,7 @@ export function AlertsCirculars() {
   const alerts = siteNotices.filter((n) => n.level !== "notice").slice(0, 4);
   const latest = library.filter((d) => d.type === "Circular").sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
   return (
-    <div className="px-4 pb-16 pt-24 sm:pb-20 sm:pt-28">
+    <div className="px-4 pb-14 sm:pb-16">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-12">
         <section id="alerts" aria-labelledby="alerts-title" className="scroll-mt-32 lg:col-span-5">
           <Rise className="relative isolate flex h-full flex-col overflow-hidden rounded-3xl bg-[#9D2B1F] p-6 text-white shadow-[0_40px_80px_-45px_rgba(157,43,31,0.9)] sm:p-8">
@@ -119,7 +119,7 @@ export function AlertsCirculars() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-[#105D1D]">
-                  <span className="font-mono text-sm tracking-normal text-[#8A6100]">01</span>
+                  <span className="font-mono text-sm tracking-normal text-[#8A6100]">02</span>
                   <span aria-hidden="true" className="h-[2px] w-10 rounded-full bg-[#14892A]/50" />
                   {t("Regulatory updates")}
                 </p>
@@ -172,57 +172,122 @@ export function AlertsCirculars() {
   );
 }
 
-/* ─────────────────────────── 03 Online services ─────────────────────────── */
+/* ─────────────────────────── 01 Do it online ─────────────────────────── */
 
 const portalIcons: Record<string, LucideIcon> = { ExternalLink, Heart, RefreshCw, Banknote };
 
-export function OnlineServices() {
+type Tile = { icon: LucideIcon; title: string; body: string; tag: string; links: { label: string; to: string }[] };
+
+/** The core e-services PenCom review asked to see first. Each goes to the page that does the job; none invents a portal. */
+const tiles: Tile[] = [
+  { icon: MessageSquareWarning, title: "Make a complaint", body: "About your PFA, your employer or PenCom. We aim to resolve within 14 working days.", tag: "Online form", links: [{ label: "Start a complaint", to: "/connect#complaint" }] },
+  { icon: UserSearch, title: "RSA enquiries", body: "Ask about your Retirement Savings Account, or find the PFA that holds it.", tag: "Ask or look up", links: [{ label: "Ask a question", to: "/connect#contact" }, { label: "Find your PFA", to: "/operators#pfas" }] },
+  { icon: BadgeCheck, title: "Pension Clearance Certificate", body: "What employers need, how to apply and how long it takes.", tag: "For employers", links: [{ label: "Get a PCC", to: "/services#pcc" }] },
+  { icon: Building2, title: "Operator directory", body: "Every licensed PFA and PFC, with addresses, phone numbers and websites.", tag: "Directory", links: [{ label: "Open the directory", to: "/operators#pfas" }] },
+  { icon: Calculator, title: "Pension calculator", body: "See roughly what your savings could grow to by the time you retire.", tag: "Estimate", links: [{ label: "Try the calculator", to: "/services#calculator" }] },
+];
+
+export function OnlineTasks() {
   const { t } = useI18n();
   return (
-    <section id="online" aria-labelledby="online-title" className="scroll-mt-32 px-4 py-16 sm:py-20">
+    <section id="online" aria-labelledby="online-title" className="scroll-mt-32 px-4 pb-14 pt-20 sm:pb-16 sm:pt-24">
       <div className="mx-auto max-w-7xl">
         <Headline
           id="online-title"
-          n="02"
-          kicker="Online services"
-          title="Go straight to the right portal"
-          mark="right portal"
-          intro="These PenCom services run on their own websites. Each opens in a new tab."
+          n="01"
+          kicker="Do it online"
+          title="Start the most used services here"
+          mark="most used services"
+          intro="Complaints, RSA questions, clearance certificates and the operator directory, one step away."
           action={
-            <Link to="/services#portals" className={cn("inline-flex items-center gap-1.5 font-semibold text-[#117F21] hover:underline", focus)}>
-              {t("Not sure which one? Compare the portals")}
+            <Link to="/services" className={cn("inline-flex min-h-11 items-center gap-1.5 font-semibold text-[#117F21] hover:underline", focus)}>
+              {t("All services")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           }
         />
-        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {externalPortals.map((p, i) => {
-            const I = portalIcons[p.icon] ?? ExternalLink;
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {tiles.map((tile, i) => {
+            const I = tile.icon;
+            const single = tile.links.length === 1;
             return (
-              <li key={p.name}>
-                <Rise delay={i * 0.06} className="h-full">
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn("group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-black/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_50px_-30px_rgba(16,93,29,0.6)]", focus)}
-                  >
+              <li key={tile.title} className={i < 2 ? "lg:col-span-3" : i === tiles.length - 1 ? "sm:col-span-2 lg:col-span-2" : "lg:col-span-2"}>
+                <Rise delay={i * 0.05} className="h-full">
+                  <div className="group relative flex h-full gap-4 overflow-hidden rounded-3xl bg-white p-5 ring-1 ring-black/10 transition duration-300 focus-within:ring-[#14892A] hover:-translate-y-1 hover:shadow-[0_28px_50px_-30px_rgba(16,93,29,0.6)] hover:ring-[#14892A]/40 sm:flex-col sm:gap-0 sm:p-6">
                     <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#14892A] to-[#CA8D32] transition-transform duration-500 group-hover:scale-x-100" />
-                    <span className="flex items-start justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF6EE] text-[#105D1D] transition group-hover:bg-[#3D403D] group-hover:text-[#F0C88A]">
-                        <I className="h-6 w-6" aria-hidden="true" />
+                    <span className="flex shrink-0 items-start justify-between gap-3">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF6EE] text-[#105D1D] transition group-hover:bg-[#3D403D] group-hover:text-[#F0C88A] sm:h-14 sm:w-14">
+                        <I className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
                       </span>
-                      <ArrowUpRight className="h-5 w-5 text-gray-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#117F21]" aria-hidden="true" />
+                      <span className="hidden rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600 sm:inline-flex">{t(tile.tag)}</span>
                     </span>
-                    <span className="mt-5 text-xl font-bold text-[#1C4226]">{p.name}</span>
-                    <span className="mt-1 text-gray-600">{t(p.description)}</span>
-                    <span className="mt-4 text-sm text-gray-500">{p.url.replace("https://", "")}</span>
-                    <span className="sr-only">{t("(opens in a new tab)")}</span>
-                  </a>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                    <h3 className="text-lg font-bold text-[#1C4226] sm:mt-5 sm:text-xl">{t(tile.title)}</h3>
+                    <p className="mt-1 flex-1 text-[0.95rem] text-gray-600 sm:mt-1.5 sm:text-base">{t(tile.body)}</p>
+                    <div className="mt-2 flex flex-wrap gap-2 sm:mt-5">
+                      {tile.links.map((l, j) =>
+                        single ? (
+                          <Link key={l.to} to={l.to} className={cn("inline-flex min-h-11 items-center gap-2 font-semibold text-[#117F21] after:absolute after:inset-0 after:content-['']", focus)}>
+                            {t(l.label)}
+                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                          </Link>
+                        ) : (
+                          <Link
+                            key={l.to}
+                            to={l.to}
+                            className={cn(
+                              "relative z-10 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition",
+                              j === 0 ? "bg-[#3D403D] text-white hover:bg-[#14892A]" : "text-[#1C4226] ring-1 ring-black/10 hover:ring-[#14892A]",
+                              focus,
+                            )}
+                          >
+                            {t(l.label)}
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          </Link>
+                        ),
+                      )}
+                    </div>
+                    </div>
+                  </div>
                 </Rise>
               </li>
             );
           })}
+          <li className="sm:col-span-2 lg:col-span-6">
+            <Rise delay={tiles.length * 0.05}>
+              <div className="relative isolate grid grid-cols-1 gap-5 overflow-hidden rounded-3xl bg-[#164D20] p-6 text-white lg:grid-cols-12 lg:items-center lg:gap-8 lg:p-7">
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(202,141,50,0.3),transparent_55%)]" />
+                <div className="lg:col-span-3">
+                  <h3 className="text-xl font-bold">{t("Other e-services")}</h3>
+                  <p className="mt-1 text-sm text-white/85">{t("These run on their own websites and open in a new tab.")}</p>
+                  <Link to="/services#portals" className={cn("mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#FFE7A8] hover:underline", focus)}>
+                    {t("Not sure which one? Compare the portals")}
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                </div>
+                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
+                  {externalPortals.map((p) => {
+                    const PI = portalIcons[p.icon] ?? ExternalLink;
+                    return (
+                      <li key={p.name}>
+                        <a href={p.url} target="_blank" rel="noopener noreferrer" className={cn("group/p flex h-full items-start gap-3 rounded-2xl bg-white/[0.07] p-4 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-white/[0.12]", focus)}>
+                          <PI className="mt-0.5 h-5 w-5 shrink-0 text-[#F0C88A]" aria-hidden="true" />
+                          <span className="min-w-0 flex-1">
+                            <span className="flex items-center justify-between gap-2 font-semibold">
+                              {p.name}
+                              <ArrowUpRight className="h-4 w-4 shrink-0 transition group-hover/p:-translate-y-0.5" aria-hidden="true" />
+                            </span>
+                            <span className="mt-0.5 block text-sm text-white/85">{t(p.description)}</span>
+                          </span>
+                          <span className="sr-only">{t("(opens in a new tab)")}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </Rise>
+          </li>
         </ul>
       </div>
     </section>
@@ -231,11 +296,36 @@ export function OnlineServices() {
 
 /* ─────────────────────────── 04 News and events ─────────────────────────── */
 
+type NewsTab = "news" | "events";
+
+/** News and events in two tabs (less scrolling). A #events link opens the Events tab. */
 export function NewsEvents() {
   const { t } = useI18n();
-  const [lead, ...rest] = news.slice(0, 3);
+  const reduce = useReducedMotion();
+  const { hash } = useLocation();
+  const [tab, setTab] = useState<NewsTab>("news");
+  const refs = useRef<Record<NewsTab, HTMLButtonElement | null>>({ news: null, events: null });
+  useEffect(() => {
+    if (hash === "#events") setTab("events");
+  }, [hash]);
+
+  const stories = news.filter((a) => a.category !== "Event");
+  const events = news.filter((a) => a.category === "Event");
+  const [lead, ...rest] = stories.slice(0, 3);
+  const tabs: { id: NewsTab; label: string; count: number }[] = [
+    { id: "news", label: "Latest news", count: stories.length },
+    { id: "events", label: "Events", count: events.length },
+  ];
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next: NewsTab = tab === "news" ? "events" : "news";
+    setTab(next);
+    refs.current[next]?.focus();
+  };
+
   return (
-    <section id="news" aria-labelledby="news-title" className="scroll-mt-32 bg-white px-4 py-16 sm:py-20">
+    <section id="news" aria-labelledby="news-title" className="scroll-mt-32 bg-white px-4 py-14 sm:py-16">
       <div className="mx-auto max-w-7xl">
         <Headline
           id="news-title"
@@ -250,41 +340,118 @@ export function NewsEvents() {
             </Link>
           }
         />
-        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <Rise className="lg:col-span-7">
-            <Link to={newsPath(lead)} className={cn("group relative block h-full min-h-[24rem] overflow-hidden rounded-3xl", focus)}>
-              <img src={lead.image} alt={t(lead.imageAlt)} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-              <span className="absolute inset-x-4 bottom-4 block rounded-2xl bg-white/95 p-5 shadow-lg backdrop-blur sm:p-6">
-                <span className="text-sm font-semibold text-[#117F21]">
-                  {lead.category} · {fmt(lead.date)}
-                </span>
-                <span className="mt-1.5 block text-xl font-bold leading-snug text-[#1C4226] sm:text-2xl">{lead.title}</span>
-                <span className="mt-2 line-clamp-2 block text-gray-600">{lead.excerpt}</span>
-              </span>
-            </Link>
-          </Rise>
-          <ul className="flex flex-col gap-5 lg:col-span-5">
-            {rest.map((a, i) => (
-              <li key={a.id} className="flex-1">
-                <Rise delay={0.08 * (i + 1)} className="h-full">
-                  <Link to={newsPath(a)} className={cn("group flex h-full gap-4 overflow-hidden rounded-3xl bg-[#F6F8F3] p-3 ring-1 ring-black/5 transition hover:ring-[#14892A]", focus)}>
-                    <span className="relative block w-32 shrink-0 overflow-hidden rounded-2xl sm:w-40">
-                      <img src={a.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                    </span>
-                    <span className="flex min-w-0 flex-col justify-center py-2 pr-2">
-                      <span className="text-sm font-semibold text-[#117F21]">{fmt(a.date)}</span>
-                      <span className="mt-1 font-bold leading-snug text-[#1C4226] group-hover:text-[#117F21]">{a.title}</span>
-                      <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#105D1D]">
-                        {t("Read more")}
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                      </span>
-                    </span>
-                  </Link>
-                </Rise>
-              </li>
-            ))}
-          </ul>
+        <div role="tablist" aria-label={t("News and events")} className="mt-8 inline-flex rounded-full bg-[#F6F8F3] p-1 ring-1 ring-black/10">
+          {tabs.map((x) => {
+            const on = tab === x.id;
+            return (
+              <button
+                key={x.id}
+                ref={(el) => void (refs.current[x.id] = el)}
+                id={`news-tab-${x.id}`}
+                role="tab"
+                type="button"
+                aria-selected={on}
+                aria-controls={`news-panel-${x.id}`}
+                tabIndex={on ? 0 : -1}
+                onClick={() => setTab(x.id)}
+                onKeyDown={onKey}
+                className={cn("relative isolate inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors", on ? "text-white" : "text-[#1C4226] hover:text-[#117F21]", focus)}
+              >
+                {on && <motion.span layoutId="news-pill" className="absolute inset-0 -z-10 rounded-full bg-[#3D403D]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                {x.id === "events" && <CalendarDays className="h-4 w-4" aria-hidden="true" />}
+                {t(x.label)}
+                <span className={cn("rounded-full px-2 text-xs", on ? "bg-white/15" : "bg-white text-gray-600 ring-1 ring-black/10")}>{x.count}</span>
+              </button>
+            );
+          })}
         </div>
+
+        <AnimatePresence mode="wait" initial={false}>
+          {tab === "news" ? (
+            <motion.div
+              key="news"
+              id="news-panel-news"
+              role="tabpanel"
+              aria-labelledby="news-tab-news"
+              initial={{ opacity: 0, y: reduce ? 0 : 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: reduce ? 0 : -6 }}
+              transition={{ duration: 0.25 }}
+              className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12"
+            >
+              <div className="lg:col-span-7">
+                <Link to={newsPath(lead)} className={cn("group relative block h-full min-h-[20rem] overflow-hidden rounded-3xl sm:min-h-[22rem]", focus)}>
+                  <img src={lead.image} alt={t(lead.imageAlt)} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <span className="absolute inset-x-4 bottom-4 block rounded-2xl bg-white/95 p-5 shadow-lg backdrop-blur sm:p-6">
+                    <span className="text-sm font-semibold text-[#117F21]">
+                      {lead.category} · {fmt(lead.date)}
+                    </span>
+                    <span className="mt-1.5 block text-xl font-bold leading-snug text-[#1C4226] sm:text-2xl">{lead.title}</span>
+                    <span className="mt-2 line-clamp-2 hidden text-gray-600 sm:block">{lead.excerpt}</span>
+                  </span>
+                </Link>
+              </div>
+              <ul className="flex flex-col gap-5 lg:col-span-5">
+                {rest.map((a) => (
+                  <li key={a.id} className="flex-1">
+                    <Link to={newsPath(a)} className={cn("group flex h-full gap-4 overflow-hidden rounded-3xl bg-[#F6F8F3] p-3 ring-1 ring-black/5 transition hover:ring-[#14892A]", focus)}>
+                      <span className="relative block w-28 shrink-0 overflow-hidden rounded-2xl sm:w-40">
+                        <img src={a.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                      </span>
+                      <span className="flex min-w-0 flex-col justify-center py-2 pr-2">
+                        <span className="text-sm font-semibold text-[#117F21]">{fmt(a.date)}</span>
+                        <span className="mt-1 font-bold leading-snug text-[#1C4226] group-hover:text-[#117F21]">{a.title}</span>
+                        <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#105D1D]">
+                          {t("Read more")}
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="events"
+              id="news-panel-events"
+              role="tabpanel"
+              aria-labelledby="news-tab-events"
+              initial={{ opacity: 0, y: reduce ? 0 : 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: reduce ? 0 : -6 }}
+              transition={{ duration: 0.25 }}
+              className="mt-6"
+            >
+              {events.length ? (
+                <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {events.slice(0, 3).map((a) => (
+                    <li key={a.id}>
+                      <Link to={newsPath(a)} className={cn("group flex h-full flex-col rounded-3xl bg-[#F6F8F3] p-5 ring-1 ring-black/5 transition hover:ring-[#14892A]", focus)}>
+                        <span className="text-sm font-semibold text-[#117F21]"><time dateTime={a.date}>{fmt(a.date)}</time></span>
+                        <span className="mt-1 font-bold leading-snug text-[#1C4226] group-hover:text-[#117F21]">{a.title}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="flex flex-col items-start gap-4 rounded-3xl bg-[#F6F8F3] p-6 ring-1 ring-black/5 sm:flex-row sm:items-center sm:p-8">
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-[#105D1D] ring-1 ring-black/10">
+                    <CalendarDays className="h-7 w-7" aria-hidden="true" />
+                  </span>
+                  <span className="flex-1">
+                    <span className="block text-lg font-bold text-[#1C4226]">{t("No upcoming events are listed yet")}</span>
+                    <span className="mt-1 block text-gray-600">{t("When PenCom announces a public event, it will appear here with its date and place.")}</span>
+                  </span>
+                  <Link to="/media" className={linkBtn}>
+                    {t("See photos and videos")}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
@@ -295,7 +462,7 @@ export function NewsEvents() {
 export function Figures() {
   const { t } = useI18n();
   return (
-    <section id="figures" aria-labelledby="figures-title" className="relative isolate scroll-mt-32 overflow-hidden bg-[#164D20] px-4 py-16 text-white sm:py-24">
+    <section id="figures" aria-labelledby="figures-title" className="relative isolate scroll-mt-32 overflow-hidden bg-[#164D20] px-4 py-14 text-white sm:py-20">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(202,141,50,0.25),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(54,160,69,0.35),transparent_55%)]" />
       <div className="mx-auto max-w-7xl">
         <Headline
@@ -349,12 +516,12 @@ export function HelpContact() {
     { icon: MessageSquareWarning, label: "Make a complaint", value: "We aim to resolve within 14 working days", to: "/connect" },
   ];
   return (
-    <section id="help" aria-labelledby="help-title" className="scroll-mt-32 px-4 py-16 sm:py-20">
+    <section id="help" aria-labelledby="help-title" className="scroll-mt-32 px-4 py-14 sm:py-16">
       <div className="mx-auto max-w-7xl">
         <Headline id="help-title" n="05" kicker="Help" title="Questions and how to reach us" mark="reach us" />
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <ul className="space-y-3 lg:col-span-7">
-            {faqs.slice(0, 5).map((f, i) => {
+            {faqs.slice(0, 4).map((f, i) => {
               const on = open === i;
               return (
                 <li key={f.question} className={cn("overflow-hidden rounded-2xl bg-white ring-1 transition", on ? "ring-[#14892A] shadow-[0_20px_40px_-28px_rgba(16,93,29,0.6)]" : "ring-black/10")}>

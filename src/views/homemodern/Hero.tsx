@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Link, useNavigate } from "@/lib/router";
+import { useNavigate } from "@/lib/router";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/motion";
 import {
@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import { cn } from "@/lib/utils";
-import { audiences, popularTasks, slides } from "@/views/home/data";
+import { audiences, slides } from "@/views/home/data";
 import SiteSearch, { go } from "@/views/home/SiteSearch";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -19,7 +19,7 @@ const icons: Record<string, LucideIcon> = { user: User, retiree: UserRoundCheck,
 
 /**
  * Opening area, following DES-19: (1) "I am a…" quick links with each audience's top tasks,
- * (2) a compact feature slider that stays out of the way, then search and commonly used services in a floating band
+ * (2) a compact feature slider that stays out of the way, then search in a floating band
  * (DES-18/19: no large distracting slider). Soft animated colour fields sit behind it.
  */
 export default function Hero() {
@@ -87,7 +87,7 @@ export default function Hero() {
 
 /* ─────────────────────────── Search band ─────────────────────────── */
 
-/** Search and popular tasks in a floating white band that overlaps the hero's lower edge (as in the classic theme). */
+/** Search in a floating white band (popular tasks moved to the "Do it online" grid below it) that overlaps the hero's lower edge (as in the classic theme). */
 function QuickFind() {
   const reduce = useReducedMotion();
   return (
@@ -113,18 +113,6 @@ function QuickFind() {
           </div>
           <div className="lg:col-span-8">
             <SiteSearch />
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-600">Popular</span>
-              {popularTasks.map((tk) => (
-                <Link
-                  key={tk.label}
-                  to={tk.href}
-                  className={cn("inline-flex min-h-11 items-center rounded-full border border-gray-200 bg-[#F6F8F3] px-4 text-sm font-medium text-[#1C4226] transition hover:border-[#14892A] hover:bg-[#E8F5E9] hover:text-[#117F21]", focus)}
-                >
-                  {tk.label}
-                </Link>
-              ))}
-            </div>
           </div>
         </div>
       </motion.div>
