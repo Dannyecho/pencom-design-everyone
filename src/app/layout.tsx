@@ -16,6 +16,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // The language switcher and first-visit popup set attributes on <html> after load.
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Before paint: hide the updates strip if the reader closed it this visit, so the page does not jump. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{sessionStorage.getItem("pencom:updates-hidden")==="1"&&document.documentElement.classList.add("strip-off")}catch(e){}` }} />
+      </head>
       <body>
         <I18nProvider>
           <Layout>{children}</Layout>

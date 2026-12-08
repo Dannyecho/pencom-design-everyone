@@ -133,7 +133,7 @@ export default function PensionAct() {
       />
 
       {/* Search + popular */}
-      <div className="sticky top-[92px] z-20 border-b border-gray-200 bg-white/90 backdrop-blur-xl print:hidden">
+      <div className="sticky top-[calc(92px+var(--strip-h))] z-20 border-b border-gray-200 bg-white/90 backdrop-blur-xl print:hidden">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center">
           <label className="relative flex-1">
             <span className="sr-only">Search the Act</span>
@@ -151,7 +151,7 @@ export default function PensionAct() {
       <div className="bg-[#F6F8F3]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 lg:grid-cols-[300px_minmax(0,1fr)]">
           <aside className="hidden lg:block print:hidden">
-            <div className="sticky top-[180px] space-y-4">
+            <div className="sticky top-[calc(180px+var(--strip-h))] space-y-4">
               {data && <Toc items={toc} title={matches ? "Matching sections" : "Arrangement of sections"} />}
             </div>
           </aside>

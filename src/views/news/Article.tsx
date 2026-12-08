@@ -330,7 +330,7 @@ function Story({ a }: { a: A }) {
       {/* Sticky reading bar */}
       <AnimatePresence>
         {!heroVisible && (
-          <motion.div initial={{ y: -64, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -64, opacity: 0 }} transition={{ duration: 0.35, ease }} className="fixed inset-x-0 top-[92px] z-30 border-b border-gray-200 bg-white/90 backdrop-blur-xl print:hidden">
+          <motion.div initial={{ y: -64, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -64, opacity: 0 }} transition={{ duration: 0.35, ease }} className="fixed inset-x-0 top-[calc(92px+var(--strip-h))] z-30 border-b border-gray-200 bg-white/90 backdrop-blur-xl print:hidden">
             <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4">
               <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E8F5E9] text-[#117F21] sm:flex"><Icon className="h-4 w-4" aria-hidden="true" /></span>
               <p className="min-w-0 flex-1 truncate text-sm font-semibold text-[#164D20]">{a.title}</p>
@@ -385,7 +385,7 @@ function Story({ a }: { a: A }) {
       <div className="bg-[#FBFCFA]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:py-20 lg:grid-cols-[56px_minmax(0,1fr)_280px] lg:gap-12">
           <aside className="hidden lg:block print:hidden" aria-label="Share this story">
-            <div className="sticky top-[180px]"><ShareRail a={a} vertical /></div>
+            <div className="sticky top-[calc(180px+var(--strip-h))]"><ShareRail a={a} vertical /></div>
           </aside>
 
           <div ref={bodyRef} className="min-w-0">
@@ -484,7 +484,7 @@ function Story({ a }: { a: A }) {
           </div>
 
           <aside className="hidden lg:block print:hidden">
-            <div className="sticky top-[180px] space-y-5">
+            <div className="sticky top-[calc(180px+var(--strip-h))] space-y-5">
               <Contents items={toc} progress={pct} />
               <Spotlight color="rgba(244,210,122,0.2)" className="rounded-3xl bg-gradient-to-br from-[#105D1D] to-[#14892A] p-6 text-white">
                 <p className="font-bold">Media enquiries</p>

@@ -98,7 +98,7 @@ export default function CharterPage() {
   return (
     <MotionConfig reducedMotion="user">
       {/* reading progress, just under the header */}
-      <motion.div aria-hidden="true" style={{ scaleX: progress }} className="fixed inset-x-0 top-[92px] z-40 h-1 origin-left bg-gradient-to-r from-[#14892A] to-[#CB9615]" />
+      <motion.div aria-hidden="true" style={{ scaleX: progress }} className="fixed inset-x-0 top-[calc(92px+var(--strip-h))] z-40 h-1 origin-left bg-gradient-to-r from-[#14892A] to-[#CB9615]" />
       <div className="bg-[#FBFCF9] text-[#1C4226]">
         <Hero />
         <SectionNav sections={onThisPage} pillId="charter-nav-pill" />
@@ -423,7 +423,7 @@ function FullText() {
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
           <nav aria-label="Charter contents" className="hidden lg:block">
-            <div className="sticky top-[170px] max-h-[calc(100vh-200px)] overflow-y-auto rounded-3xl bg-white p-4 ring-1 ring-black/10">
+            <div className="sticky top-[calc(170px+var(--strip-h))] max-h-[calc(100vh-200px-var(--strip-h))] overflow-y-auto rounded-3xl bg-white p-4 ring-1 ring-black/10">
               <p className="px-2 text-xs font-bold uppercase tracking-[0.16em] text-gray-500">Contents</p>
               <ol className="mt-2 space-y-0.5">
                 {narrative.map((s) => (

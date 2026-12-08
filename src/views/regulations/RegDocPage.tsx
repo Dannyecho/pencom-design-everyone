@@ -157,9 +157,9 @@ function Doc({ d }: { d: RegDoc }) {
         <AnimatePresence mode="wait">
           {tab === "read" && has ? (
             <motion.div key="read" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease }} className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 lg:grid-cols-[280px_minmax(0,1fr)]">
-              <aside className="hidden lg:block print:hidden"><div className="sticky top-[120px] space-y-4">{toc.length > 2 && <Toc items={toc} />}</div></aside>
+              <aside className="hidden lg:block print:hidden"><div className="sticky top-[calc(120px+var(--strip-h))] space-y-4">{toc.length > 2 && <Toc items={toc} />}</div></aside>
               <div className="min-w-0 space-y-6">
-                <div className="sticky top-[95px] z-10 flex flex-col gap-3 rounded-2xl bg-white/90 p-3 ring-1 ring-black/10 backdrop-blur-xl sm:flex-row sm:items-center print:hidden">
+                <div className="sticky top-[calc(95px+var(--strip-h))] z-10 flex flex-col gap-3 rounded-2xl bg-white/90 p-3 ring-1 ring-black/10 backdrop-blur-xl sm:flex-row sm:items-center print:hidden">
                   <label className="relative flex-1">
                     <span className="sr-only">Search this document</span>
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />

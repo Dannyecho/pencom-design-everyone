@@ -4,11 +4,11 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@/lib/router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  AlertTriangle, ArrowRight, ArrowUpRight, Banknote, BookOpen, Building2, CheckCircle2, ChevronDown, ExternalLink,
+  AlertTriangle, ArrowRight, ArrowUpRight, Banknote, BookOpen, Building2, ChevronDown, ExternalLink,
   Heart, Info, Mail, MessageCircle, MessageSquareWarning, Phone, RefreshCw, Scale, ShieldAlert, type LucideIcon,
 } from "lucide-react";
 import { useI18n } from "@/i18n/context";
-import { siteNotices, type NoticeType } from "@/lib/alerts";
+import { siteNotices, type NoticeLevel } from "@/lib/alerts";
 import { cn } from "@/lib/utils";
 import { CountUp } from "@/views/about/primitives";
 import { headOffice } from "@/views/connect/data";
@@ -35,11 +35,10 @@ const linkBtn = cn("group inline-flex min-h-11 items-center gap-2 rounded-full b
 
 /* ─────────────────────────── 01 Important alerts ─────────────────────────── */
 
-const alertLook: Record<NoticeType, { icon: LucideIcon; label: string; chip: string; glow: string }> = {
-  critical: { icon: ShieldAlert, label: "Critical", chip: "bg-[#FCEBEB] text-[#8E1A1E]", glow: "from-[#E53935]/15" },
-  warning: { icon: AlertTriangle, label: "Warning", chip: "bg-[#FAEEDA] text-[#7A4300]", glow: "from-[#F59E0B]/15" },
-  info: { icon: Info, label: "Information", chip: "bg-[#E6F1FB] text-[#0C447C]", glow: "from-[#1E88E5]/15" },
-  success: { icon: CheckCircle2, label: "Update", chip: "bg-[#E8F5E9] text-[#105D1D]", glow: "from-[#36A045]/15" },
+const alertLook: Record<NoticeLevel, { icon: LucideIcon; chip: string; glow: string }> = {
+  urgent: { icon: ShieldAlert, chip: "bg-[#FCEBEB] text-[#8E1A1E]", glow: "from-[#E53935]/15" },
+  important: { icon: AlertTriangle, chip: "bg-[#FAEEDA] text-[#7A4300]", glow: "from-[#F59E0B]/15" },
+  notice: { icon: Info, chip: "bg-[#E8F5E9] text-[#105D1D]", glow: "from-[#36A045]/15" },
 };
 
 export function Alerts() {
@@ -47,26 +46,24 @@ export function Alerts() {
   return (
     <section id="alerts" aria-labelledby="alerts-title" className="scroll-mt-32 px-4 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl">
-        <Headline id="alerts-title" n="01" kicker="Alerts" title="Important alerts" mark="alerts" intro="Deadlines and changes that may affect you. The bell at the top of every page keeps these too." />
+        <Headline id="alerts-title" n="01" kicker="Alerts" title="Important alerts" mark="alerts" intro="Deadlines and changes that may affect you. The updates strip at the top of every page keeps these too." />
         <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {siteNotices.map((n, i) => {
-            const s = alertLook[n.type];
+            const s = alertLook[n.level];
             return (
               <li key={n.id}>
                 <Rise delay={i * 0.07} className={cn("relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-black/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(0,0,0,0.45)]")}>
                   <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 bg-gradient-to-br to-transparent", s.glow)} />
                   <span className={cn("relative inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.12em]", s.chip)}>
                     <s.icon className="h-4 w-4" aria-hidden="true" />
-                    {t(s.label)}
+                    {t(n.label)}
                   </span>
-                  <h3 className="relative mt-4 text-lg font-bold text-[#1C4226]">{t(n.title)}</h3>
-                  <p className="relative mt-1.5 flex-1 leading-relaxed text-gray-700">{t(n.message)}</p>
-                  {n.link && (
-                    <Link to={n.link.to} className={cn("relative mt-4 inline-flex w-fit items-center gap-1.5 font-semibold text-[#117F21] hover:underline", focus)}>
-                      {t(n.link.label)}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  )}
+                  <h3 className="relative mt-4 text-lg font-bold text-[#1C4226]">{t(n.text)}</h3>
+                  <p className="relative mt-1.5 flex-1 leading-relaxed text-gray-700">{n.detail && t(n.detail)}</p>
+                  <Link to={n.href} className={cn("relative mt-4 inline-flex w-fit items-center gap-1.5 font-semibold text-[#117F21] hover:underline", focus)}>
+                    {t(n.linkLabel)}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
                 </Rise>
               </li>
             );

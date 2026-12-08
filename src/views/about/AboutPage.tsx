@@ -207,7 +207,7 @@ function SectionNav() {
   }, []);
 
   return (
-    <nav aria-label="On this page" className="sticky top-[92px] z-30 px-4 py-3">
+    <nav aria-label="On this page" className="sticky top-[calc(92px+var(--strip-h))] z-30 px-4 py-3">
       <div className="mx-auto max-w-7xl">
         <ul className="flex gap-1 overflow-x-auto rounded-2xl bg-white/85 p-1.5 shadow-[0_18px_40px_-30px_rgba(22,77,32,0.6)] ring-1 ring-black/5 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {onThisPage.map((s) => {

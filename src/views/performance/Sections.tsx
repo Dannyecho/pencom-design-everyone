@@ -380,7 +380,7 @@ export function CompareSection() {
           </div>
 
           <aside className="lg:col-span-4" aria-label="Your comparison">
-            <div className="sticky top-[180px] overflow-hidden rounded-[2rem] bg-[#105D1D] p-6 text-white">
+            <div className="sticky top-[calc(180px+var(--strip-h))] overflow-hidden rounded-[2rem] bg-[#105D1D] p-6 text-white">
               <p className="relative text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">Your comparison</p>
               <AnimatePresence initial={false}>
                 {chosen.length === 0 ? (

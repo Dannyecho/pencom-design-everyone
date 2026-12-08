@@ -113,7 +113,7 @@ export default function ReportPage() {
       {status === "loading" && <Loading />}
       <div className="bg-[#F6F8F3]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-14 lg:grid-cols-[260px_minmax(0,1fr)]">
-          <aside className="hidden lg:block print:hidden"><div className="sticky top-[120px] space-y-4"><Toc items={toc} title="In this report" /><DocTools size={size} setSize={setSize} /></div></aside>
+          <aside className="hidden lg:block print:hidden"><div className="sticky top-[calc(120px+var(--strip-h))] space-y-4"><Toc items={toc} title="In this report" /><DocTools size={size} setSize={setSize} /></div></aside>
           <div className="min-w-0 space-y-16" style={{ fontSize: sizes[size] }}>
             {/* At a glance */}
             <section id="glance" aria-labelledby="glance-t" className="scroll-mt-[120px]">

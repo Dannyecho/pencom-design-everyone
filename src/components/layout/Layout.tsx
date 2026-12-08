@@ -8,6 +8,7 @@ import Chatbot from "@/components/chat/Chatbot";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
 import QuickLinks from "@/components/QuickLinks";
 import LanguageNotice from "@/components/LanguageNotice";
+import UpdatesDrawer from "@/components/UpdatesDrawer";
 
 /** Page frame shared by every route: skip link, header, language notice, footer, assistant, quick links. */
 export default function Layout({ children }: { children: ReactNode }) {
@@ -32,13 +33,14 @@ export default function Layout({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <Header />
-      <main id="main-content" className="flex-1 pt-[92px]" tabIndex={-1}>
+      <main id="main-content" className="flex-1 pt-[calc(92px+var(--strip-h))]" tabIndex={-1}>
         <LanguageNotice />
         {children}
       </main>
       <Footer />
       <Chatbot />
       <QuickLinks />
+      <UpdatesDrawer />
       {isHome && <AccessibilityWidget />}
     </div>
   );

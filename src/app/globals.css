@@ -76,6 +76,22 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Height of the updates strip under the menu (UpdatesTicker: h-14 / sm:h-10). Sticky bars and main padding add
+       it to the 92px header; scroll-padding adds it to every scroll-mt-* so hash links land below the strip. */
+    --strip-h: 57px;
+    scroll-padding-top: var(--strip-h);
+  }
+  @media (min-width: 640px) {
+    html {
+      --strip-h: 41px;
+    }
+  }
+  /* Reader closed the strip for this visit (set before paint by the root layout, and by the strip's close button). */
+  html.strip-off {
+    --strip-h: 0px;
+  }
+  html.strip-off #updates-strip {
+    display: none;
   }
   /* Safety net: nothing may widen the page sideways on phones (clip keeps position: sticky working). */
   body {

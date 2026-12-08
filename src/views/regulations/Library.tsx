@@ -270,7 +270,7 @@ export default function Library({ f, set, onOpen }: { f: Filters; set: (p: Parti
         />
 
         {/* Search + sort bar */}
-        <div className="sticky top-[152px] z-20 mt-10 rounded-2xl border border-gray-200 bg-white/90 p-2 shadow-[0_20px_40px_-30px_rgba(0,0,0,0.4)] backdrop-blur-xl">
+        <div className="sticky top-[calc(152px+var(--strip-h))] z-20 mt-10 rounded-2xl border border-gray-200 bg-white/90 p-2 shadow-[0_20px_40px_-30px_rgba(0,0,0,0.4)] backdrop-blur-xl">
           <div className="flex flex-col gap-2 sm:flex-row">
             <label className="flex flex-1 items-center gap-3 rounded-xl px-3 focus-within:ring-2 focus-within:ring-[#14892A]/30">
               <Search className="h-5 w-5 shrink-0 text-[#117F21]" aria-hidden="true" />

@@ -344,6 +344,7 @@ export function Compliance({ set }: { set: (p: Partial<Filters>) => void }) {
                     strokeWidth="10"
                     strokeLinecap="round"
                     strokeDasharray={C}
+                    initial={false}
                     animate={{ strokeDashoffset: C * (1 - pct) }}
                     transition={{ duration: reduce ? 0 : 0.6, ease }}
                   />

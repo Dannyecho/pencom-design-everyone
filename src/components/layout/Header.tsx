@@ -13,7 +13,7 @@ import {
 import { navItems } from "@/lib/data";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ReportGovBadge from "@/components/ReportGovBadge";
-import NoticesBell from "@/components/NoticesBell";
+import UpdatesTicker from "@/components/UpdatesTicker";
 import MegaPanel from "./MegaPanel";
 
 const iconMap: Record<string, React.ReactNode> = {
@@ -180,7 +180,6 @@ export default function Header() {
 
             {/* Right actions */}
             <div className="flex items-center gap-2">
-              <NoticesBell />
               <Link
                 to="/services"
                 className="hidden md:inline-flex items-center gap-2 px-4 py-2 bg-[#14892A] text-white text-sm font-semibold rounded-lg hover:bg-[#105D1D] transition-colors"
@@ -199,6 +198,9 @@ export default function Header() {
           </div>
         </div>
       </nav>
+
+      {/* Latest updates strip (replaces the notices bell); its height is --strip-h in globals.css */}
+      <UpdatesTicker />
 
       {/* Search overlay */}
       <AnimatePresence>
