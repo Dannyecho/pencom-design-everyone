@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import { Check, ChevronDown, Globe, Scale } from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import { LANGS, type Lang } from "@/i18n/languages";

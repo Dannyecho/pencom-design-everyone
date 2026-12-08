@@ -2,7 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import { Link } from "@/lib/router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import {
   AlertTriangle, ArrowRight, ArrowUpRight, Banknote, BookOpen, Building2, ChevronDown, ExternalLink,
   Heart, Info, Mail, MessageCircle, MessageSquareWarning, Phone, RefreshCw, Scale, ShieldAlert, type LucideIcon,

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { animate, motion, useInView, useReducedMotion } from "framer-motion";
+import { animate, motion, useInView } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import {
   Award, Eye, HeartHandshake, Scale, Shield, ShieldCheck, TrendingUp, Users,
   type LucideIcon,

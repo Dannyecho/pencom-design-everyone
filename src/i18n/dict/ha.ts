@@ -1776,6 +1776,22 @@ const ha: Record<string, string> = {
   "Go to online services": "Je zuwa ayyukan yanar gizo",
   "Read the circular": "Karanta circular ɗin",
   "Deadlines and changes that may affect you. The updates strip at the top of every page keeps these too.": "Wa'adi da canje-canje da ka iya shafar ka. Layin sabbin bayanai a saman kowane shafi ma yana ɗauke da su.",
+
+  /* Accessibility panel (top bar, every page) */
+  "Accessibility": "Sauƙin amfani",
+  "Accessibility settings": "Saitunan sauƙin amfani",
+  "Saved on this device for every page.": "An adana a wannan na'ura don kowane shafi.",
+  "High contrast": "Bambancin launi mai ƙarfi",
+  "Darker text and stronger borders": "Rubutu mai duhu da iyakoki masu ƙarfi",
+  "Underline links": "Ja layi ƙarƙashin hanyoyi",
+  "Every link is underlined": "Kowace hanya tana da layi a ƙarƙashinta",
+  "Readable spacing": "Tazara mai sauƙin karatu",
+  "More space between lines, words and letters": "Ƙarin tazara tsakanin layuka, kalmomi da haruffa",
+  "Reduce motion": "Rage motsi",
+  "Stops sliders, moving updates and effects": "Yana dakatar da hotuna masu juyawa, sabbin bayanai masu motsi da tasirori",
+  "Large cursor": "Babban kibiyar linzami",
+  "A bigger mouse pointer": "Kibiyar linzami mafi girma",
+  "Reset to default": "Mayar da yadda yake a da",
 };
 
 export default ha;

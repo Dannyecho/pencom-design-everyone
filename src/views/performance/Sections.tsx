@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { Link } from "@/lib/router";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import {
   AlertTriangle, ArrowRight, BarChart3, ArrowUpRight, Building2, ChevronDown, ChevronRight, Download, FileText, Info, Landmark, Percent,
   Search, Shield, TrendingUp, Users, Wallet, X, Check, ArrowDownUp,

@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import { Link } from "@/lib/router";
 import { BookOpen, Download, FileDown, FileText, Globe2, Headphones, Play, Printer, Type } from "lucide-react";
 import { cn } from "@/lib/utils";

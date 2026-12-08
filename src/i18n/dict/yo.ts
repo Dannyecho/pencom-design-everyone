@@ -1776,6 +1776,22 @@ const yo: Record<string, string> = {
   "Go to online services": "Lọ sí àwọn iṣẹ́ orí ayélujára",
   "Read the circular": "Ka circular náà",
   "Deadlines and changes that may affect you. The updates strip at the top of every page keeps these too.": "Àwọn ọjọ́ ìparí àti àyípadà tó lè kàn ọ́. Ìlà ìròyìn tuntun ní òkè gbogbo ojú ìwé náà ní wọn.",
+
+  /* Accessibility panel (top bar, every page) */
+  "Accessibility": "Ìrọ̀rùn lílò",
+  "Accessibility settings": "Ètò ìrọ̀rùn lílò",
+  "Saved on this device for every page.": "A fi pamọ́ sórí ẹ̀rọ yìí fún gbogbo ojú ìwé.",
+  "High contrast": "Ìyàtọ̀ àwọ̀ gíga",
+  "Darker text and stronger borders": "Ọ̀rọ̀ tó ṣókùnkùn àti ààlà tó lágbára",
+  "Underline links": "Fa ìlà sí abẹ́ ìjápọ̀",
+  "Every link is underlined": "Gbogbo ìjápọ̀ ní ìlà nísàlẹ̀",
+  "Readable spacing": "Àlàfo tó rọrùn láti kà",
+  "More space between lines, words and letters": "Àlàfo púpọ̀ sí i láàárín ìlà, ọ̀rọ̀ àti lẹ́tà",
+  "Reduce motion": "Dín ìṣípòpadà kù",
+  "Stops sliders, moving updates and effects": "Ó dá àwọn àwòrán tó ń yí padà, ìròyìn tó ń rìn àti ipa dúró",
+  "Large cursor": "Àmì asin ńlá",
+  "A bigger mouse pointer": "Àmì asin tó tóbi sí i",
+  "Reset to default": "Dá padà sí bí ó ṣe wà",
 };
 
 export default yo;

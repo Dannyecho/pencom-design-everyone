@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@/lib/router";
-import { AnimatePresence, LayoutGroup, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import { ArrowRight, Check, ClipboardCheck, Clock, Download, FileText, FileType, Printer, RotateCcw, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Tilt, ease } from "@/views/about/primitives";

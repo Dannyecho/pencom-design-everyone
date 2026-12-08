@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/lib/router";
 import { cn } from "@/lib/utils";

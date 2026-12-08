@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useLocation } from "@/lib/router";
-import { MotionConfig, useReducedMotion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import CookieConsent from "@/components/CookieConsent";
 import PromoPopup from "@/components/PromoPopup";
 import { scrollToId } from "./about/primitives";

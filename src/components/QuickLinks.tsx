@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@/lib/router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import {
   Download, FileText, HelpCircle, LayoutGrid, MapPin, MessageSquareWarning, Newspaper, Users, X, type LucideIcon,
 } from "lucide-react";

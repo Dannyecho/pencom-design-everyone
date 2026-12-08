@@ -76,14 +76,18 @@
   }
   html {
     scroll-behavior: smooth;
-    /* Height of the updates strip under the menu (UpdatesTicker: h-14 / sm:h-10). Sticky bars and main padding add
-       it to the 92px header; scroll-padding adds it to every scroll-mt-* so hash links land below the strip. */
-    --strip-h: 57px;
-    scroll-padding-top: var(--strip-h);
+    /* Header and updates strip heights. The header (top bar 40 + menu 64) and the strip (UpdatesTicker: h-14 /
+       sm:h-10) are sized in rem, so both grow with the reader's text size (--fs, set by the Accessibility panel).
+       Main padding and sticky bars use calc(var(--hdr-h)+var(--strip-h)). The scroll-mt-* values were written for a
+       92px header; scroll-padding adds the rest, so hash links land below the header and the strip. */
+    --fs: 1;
+    --hdr-h: calc(104px * var(--fs));
+    --strip-h: calc(57px * var(--fs));
+    scroll-padding-top: calc(var(--hdr-h) - 92px + var(--strip-h));
   }
   @media (min-width: 640px) {
     html {
-      --strip-h: 41px;
+      --strip-h: calc(41px * var(--fs));
     }
   }
   /* Reader closed the strip for this visit (set before paint by the root layout, and by the strip's close button). */
@@ -220,3 +224,65 @@
   0% { opacity: 0.25; filter: blur(4px); }
   100% { opacity: 1; filter: blur(0); }
 }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Reader's accessibility settings (top-bar "Accessibility" panel; src/lib/a11y.ts sets these classes on <html>).
+   --------------------------------------------------------------------------------------------------------------- */
+
+/* Text size: everything sized in rem grows with it. */
+html.a11y-text-115 { font-size: 115%; --fs: 1.15; }
+html.a11y-text-130 { font-size: 130%; --fs: 1.3; }
+
+/* High contrast: darker body text, full-strength light text on dark bands, stronger borders and focus rings. */
+html.a11y-contrast {
+  --muted-foreground: 0 0% 12%;
+  --border: 0 0% 40%;
+  --input: 0 0% 40%;
+}
+html.a11y-contrast body { color: #000; }
+html.a11y-contrast :is(.text-gray-500, .text-gray-600, .text-gray-700, .text-gray-800, .text-slate-500, .text-slate-600) { color: #111 !important; }
+html.a11y-contrast main :is(.text-gray-400) { color: #1f2937 !important; }
+html.a11y-contrast :is(.text-\[\#117F21\], .text-\[\#14892A\]) { color: #0A4A14 !important; }
+html.a11y-contrast :is(.text-\[\#CB9615\], .text-\[\#B07E0C\], .text-\[\#9A6F06\]) { color: #5C4300 !important; }
+html.a11y-contrast [class*="text-white\/"] { color: #fff !important; }
+html.a11y-contrast header :is(.opacity-50, .opacity-60, .opacity-70, .opacity-80) { opacity: 1 !important; }
+html.a11y-contrast :is([class*="border-gray-"], [class*="border-black\/"]) { border-color: #555 !important; }
+html.a11y-contrast [class*="ring-black\/"] { --tw-ring-color: rgb(0 0 0 / 0.55) !important; }
+html.a11y-contrast :focus-visible { outline: 3px solid #000 !important; outline-offset: 2px !important; box-shadow: 0 0 0 5px #FFD84D !important; }
+
+/* Underline links. */
+html.a11y-underline a { text-decoration-line: underline !important; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Readable spacing: the WCAG 1.4.12 text-spacing values. */
+html.a11y-spacing body :where(p, li, dd, dt, td, th, label, a, button, span, h1, h2, h3, h4, h5, h6, blockquote, figcaption, input, textarea, select, summary, legend) {
+  line-height: 1.5 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+html.a11y-spacing body p:not(:last-child) { margin-bottom: 2em !important; }
+
+/* Reduce motion: same as the operating-system setting. Sliders, count-ups and the updates strip read it in JS. */
+html.a11y-motion { scroll-behavior: auto !important; }
+html.a11y-motion *, html.a11y-motion ::before, html.a11y-motion ::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Large cursor: a 40 px arrow, and a 40 px pointing hand on links and buttons. */
+html.a11y-cursor, html.a11y-cursor * {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'><path d='M4 2l15 11-6.5 1 3.8 7.4-2.6 1.3-3.8-7.4L4 20z' fill='%23000' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/></svg>") 6 3, auto !important;
+}
+html.a11y-cursor :is(a, button, [role="button"], [role="switch"], label, select, summary, input[type="checkbox"], input[type="radio"]),
+html.a11y-cursor :is(a, button, [role="button"], [role="switch"], label, select, summary) * {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'><path d='M9 11V4.5a1.5 1.5 0 013 0V10h.5V8.5a1.5 1.5 0 013 0V10h.5V9.5a1.5 1.5 0 013 0V15c0 4-2.5 7-6.5 7S7 20 5.5 17.5L3.6 14a1.5 1.5 0 012.5-1.6L8 14.6V11z' fill='%23000' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/></svg>") 12 3, pointer !important;
+}
+html.a11y-cursor :is(input:not([type="checkbox"]):not([type="radio"]), textarea) { cursor: text !important; }
+
+/* Larger text or wider spacing: long title highlights ("every Nigerian") may wrap instead of running off the edge. */
+html:is(.a11y-text-115, .a11y-text-130, .a11y-spacing) :is(h1, h2, h3) :is(.whitespace-nowrap, .sm\:whitespace-nowrap) { white-space: normal !important; }
+html:is(.a11y-text-115, .a11y-text-130, .a11y-spacing) :is(h1, h2, h3) { overflow-wrap: break-word; }
+/* Larger text: kicker rows ("05 —— SERVICES") may wrap, and long words in narrow cards break rather than overflow. */
+html:is(.a11y-text-115, .a11y-text-130) :is(main, footer) p.flex { flex-wrap: wrap; white-space: normal; }
+html:is(.a11y-text-115, .a11y-text-130) :is(main, footer) :is(p, li, dd, dt, h3, h4) { overflow-wrap: break-word; }

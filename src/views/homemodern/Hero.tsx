@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Link, useNavigate } from "@/lib/router";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import {
   ArrowRight, ArrowUpRight, Briefcase, Building2, ChevronLeft, ChevronRight, Megaphone, Pause, Play, Store, User, UserRoundCheck,
   type LucideIcon,

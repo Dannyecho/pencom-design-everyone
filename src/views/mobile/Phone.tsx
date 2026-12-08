@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { MotionConfig } from "@/lib/motion";
 import { Accessibility, BatteryFull, Bell, BookOpen, ChevronRight, ClipboardList, FileCheck, Home, Landmark, MessageSquare, MoreHorizontal, Signal, Sparkles, Wifi, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { focus } from "@/views/theme/ui";

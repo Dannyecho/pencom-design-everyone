@@ -2,7 +2,8 @@
 
 import { splitReq } from "./splitReq";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import {
   ArrowRight, Check, ChevronDown, Clock, Download, FileText, HeartHandshake, Minus, MessageSquareWarning, Phone, Plus,
   Printer, Quote, Search, ShieldCheck, X,
@@ -98,7 +99,7 @@ export default function CharterPage() {
   return (
     <MotionConfig reducedMotion="user">
       {/* reading progress, just under the header */}
-      <motion.div aria-hidden="true" style={{ scaleX: progress }} className="fixed inset-x-0 top-[calc(92px+var(--strip-h))] z-40 h-1 origin-left bg-gradient-to-r from-[#14892A] to-[#CB9615]" />
+      <motion.div aria-hidden="true" style={{ scaleX: progress }} className="fixed inset-x-0 top-[calc(var(--hdr-h)+var(--strip-h))] z-40 h-1 origin-left bg-gradient-to-r from-[#14892A] to-[#CB9615]" />
       <div className="bg-[#FBFCF9] text-[#1C4226]">
         <Hero />
         <SectionNav sections={onThisPage} pillId="charter-nav-pill" />

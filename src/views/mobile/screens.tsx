@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import {
   ArrowRightLeft, Bell, BookOpen, Bot, CheckCircle, ClipboardList, ChevronDown, ChevronLeft, ChevronRight, Download, Eye, EyeOff, FileCheck, FileText, HeartHandshake,
   Landmark, MapPin, MessageSquare, Paperclip, Phone, Search, Send, Sparkles, Store, ThumbsDown, ThumbsUp, Type, UserPlus, Volume2, WifiOff,

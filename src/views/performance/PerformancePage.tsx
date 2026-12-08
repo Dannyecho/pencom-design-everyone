@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { MotionConfig, useReducedMotion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import { useLocation } from "@/lib/router";
 import { scrollToId } from "@/views/about/primitives";
 import { SectionNav } from "@/views/theme/ui";

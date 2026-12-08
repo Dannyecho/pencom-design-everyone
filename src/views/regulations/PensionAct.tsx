@@ -2,7 +2,8 @@
 
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "@/lib/router";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import { ArrowRight, BookOpen, Check, Download, ExternalLink, Gavel, Link2, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ease } from "@/views/about/primitives";
@@ -133,7 +134,7 @@ export default function PensionAct() {
       />
 
       {/* Search + popular */}
-      <div className="sticky top-[calc(92px+var(--strip-h))] z-20 border-b border-gray-200 bg-white/90 backdrop-blur-xl print:hidden">
+      <div className="sticky top-[calc(var(--hdr-h)+var(--strip-h))] z-20 border-b border-gray-200 bg-white/90 backdrop-blur-xl print:hidden">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center">
           <label className="relative flex-1">
             <span className="sr-only">Search the Act</span>

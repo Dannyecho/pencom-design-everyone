@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import { ArrowRight, Gavel, Scale, Search } from "lucide-react";
 import { Link, useLocation, useSearchParams } from "@/lib/router";
 import { cn } from "@/lib/utils";

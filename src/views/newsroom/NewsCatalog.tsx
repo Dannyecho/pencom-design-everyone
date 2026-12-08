@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useSearchParams } from "@/lib/router";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import { ChevronDown } from "lucide-react";
 import CookieConsent from "@/components/CookieConsent";
 import { useI18n } from "@/i18n/context";

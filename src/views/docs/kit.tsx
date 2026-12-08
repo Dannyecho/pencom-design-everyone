@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@/lib/router";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import { Check, Copy, Download, FileText, Info, Minus, Plus, Printer } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ease } from "@/views/about/primitives";
@@ -50,7 +51,7 @@ export function Mark({ text, q }: { text: string; q: string }) {
 export function ReadingBar() {
   const { scrollYProgress } = useScroll();
   const x = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
-  return <motion.div aria-hidden="true" style={{ scaleX: x }} className="fixed inset-x-0 top-[calc(92px+var(--strip-h))] z-30 h-[3px] origin-left bg-gradient-to-r from-[#14892A] via-[#36A045] to-[#CB9615] print:hidden" />;
+  return <motion.div aria-hidden="true" style={{ scaleX: x }} className="fixed inset-x-0 top-[calc(var(--hdr-h)+var(--strip-h))] z-30 h-[3px] origin-left bg-gradient-to-r from-[#14892A] via-[#36A045] to-[#CB9615] print:hidden" />;
 }
 
 export function DocHero({

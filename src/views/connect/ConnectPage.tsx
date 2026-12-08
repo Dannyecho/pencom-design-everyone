@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import { ArrowRight, Building2, Headphones, Mail, MapPin, MessageCircle, MessageSquareWarning, Phone, Search, Send } from "lucide-react";
 import { useLocation, useNavigate } from "@/lib/router";
 import { cn } from "@/lib/utils";

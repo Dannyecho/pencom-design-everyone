@@ -5,7 +5,6 @@ import { useLocation, useNavigate } from "@/lib/router";
 import Header from "./Header";
 import Footer from "./Footer";
 import Chatbot from "@/components/chat/Chatbot";
-import AccessibilityWidget from "@/components/AccessibilityWidget";
 import QuickLinks from "@/components/QuickLinks";
 import LanguageNotice from "@/components/LanguageNotice";
 import UpdatesDrawer from "@/components/UpdatesDrawer";
@@ -14,7 +13,6 @@ import UpdatesDrawer from "@/components/UpdatesDrawer";
 export default function Layout({ children }: { children: ReactNode }) {
   const { pathname, hash, search } = useLocation();
   const navigate = useNavigate();
-  const isHome = pathname === "/";
 
   // Any link ending in #chat (menus, slides, quick links) opens the PenCom Assistant.
   useEffect(() => {
@@ -33,7 +31,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <Header />
-      <main id="main-content" className="flex-1 pt-[calc(92px+var(--strip-h))]" tabIndex={-1}>
+      <main id="main-content" className="flex-1 pt-[calc(var(--hdr-h)+var(--strip-h))]" tabIndex={-1}>
         <LanguageNotice />
         {children}
       </main>
@@ -41,7 +39,6 @@ export default function Layout({ children }: { children: ReactNode }) {
       <Chatbot />
       <QuickLinks />
       <UpdatesDrawer />
-      {isHome && <AccessibilityWidget />}
     </div>
   );
 }

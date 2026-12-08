@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Layout from "@/components/layout/Layout";
+import { A11Y_BOOT } from "@/lib/a11y-config";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import "./globals.css";
 
@@ -19,6 +20,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         {/* Before paint: hide the updates strip if the reader closed it this visit, so the page does not jump. */}
         <script dangerouslySetInnerHTML={{ __html: `try{sessionStorage.getItem("pencom:updates-hidden")==="1"&&document.documentElement.classList.add("strip-off")}catch(e){}` }} />
+        {/* Before paint: the reader's accessibility settings (text size, contrast, spacing...), see src/lib/a11y.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: A11Y_BOOT }} />
       </head>
       <body>
         <I18nProvider>

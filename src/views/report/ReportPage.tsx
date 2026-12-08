@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Link } from "@/lib/router";
-import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { MotionConfig } from "@/lib/motion";
 import { AlertTriangle, ArrowRight, BarChart3, CheckCircle2, Download, Flag, Lightbulb, Quote, Target, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CountUp, Spotlight, ease, reveal } from "@/views/about/primitives";

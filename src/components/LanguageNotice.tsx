@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useLocation } from "@/lib/router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import { Languages, Scale, X } from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import { isLegalPath } from "@/i18n/languages";

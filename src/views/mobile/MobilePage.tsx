@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import { Accessibility, ArrowRight, Bot, Info, Pause, Play, Smartphone, UserRoundCheck, WifiOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PageHero, Rise, ease, focus, sectionCls } from "@/views/theme/ui";

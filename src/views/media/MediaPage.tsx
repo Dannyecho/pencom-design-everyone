@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "@/lib/router";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import {
   ArrowRight, ArrowUpRight, Camera, ChevronLeft, ChevronRight, Clapperboard, Expand, Images, Pause, Play, Youtube, X,
 } from "lucide-react";

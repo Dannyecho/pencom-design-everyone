@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "@/lib/router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import {
   ArrowLeftRight, ArrowRight, Award, Check, ChevronLeft, ChevronRight, Clock, Headphones, MapPin,
   MessageSquareWarning, Minus, Plus, Printer, Square, Store, UserPlus, UserRoundCheck, type LucideIcon,

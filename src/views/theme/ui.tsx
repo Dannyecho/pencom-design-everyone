@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import { X, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import { Link } from "@/lib/router";
@@ -16,7 +17,7 @@ import { scrollToId } from "@/views/about/primitives";
 
 export const ease = [0.22, 1, 0.36, 1] as const;
 export const focus = "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#FFD84D]";
-/** Section spacing; scroll margin clears the header (92px) and the section bar; html scroll-padding adds the updates strip. */
+/** Section spacing; scroll margin clears a 92px header and the section bar; html scroll-padding adds the rest of the header and the updates strip. */
 export const sectionCls = "scroll-mt-[160px] px-4 py-16 sm:py-20";
 
 export function Rise({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
@@ -180,7 +181,7 @@ export function SectionNav({ sections, pillId }: { sections: { id: string; label
   }, [sections]);
 
   return (
-    <nav aria-label="On this page" className="sticky top-[calc(92px+var(--strip-h))] z-30 px-4 py-3">
+    <nav aria-label="On this page" className="sticky top-[calc(var(--hdr-h)+var(--strip-h))] z-30 px-4 py-3">
       <div className="mx-auto max-w-7xl">
         <ul className="flex gap-1 overflow-x-auto rounded-2xl bg-white/85 p-1.5 shadow-[0_18px_40px_-30px_rgba(22,77,32,0.6)] ring-1 ring-black/5 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {sections.map((s) => {

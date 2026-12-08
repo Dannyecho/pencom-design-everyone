@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { Link } from "@/lib/router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import {
   Apple, ArrowRight, ArrowUp, ArrowUpRight, CheckCircle2, ExternalLink, Facebook, Instagram,
   Linkedin, Mail, MapPin, Phone, Play, Twitter, Youtube,

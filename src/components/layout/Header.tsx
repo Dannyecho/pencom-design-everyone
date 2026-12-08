@@ -8,12 +8,13 @@ import {
   Building2, ClipboardList, Users, BookOpen, Scale, Mail,
   Home, ArrowRightLeft, UserCircle, TrendingUp, FileCheck,
   UserPlus, Heart, Download, Calculator, Landmark,
-  Phone, HelpCircle
+  Phone, HelpCircle, Accessibility
 } from "lucide-react";
 import { navItems } from "@/lib/data";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ReportGovBadge from "@/components/ReportGovBadge";
 import UpdatesTicker from "@/components/UpdatesTicker";
+import A11yMenu, { A11yOptions } from "@/components/A11yControls";
 import MegaPanel from "./MegaPanel";
 
 const iconMap: Record<string, React.ReactNode> = {
@@ -48,6 +49,7 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMega, setActiveMega] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [a11yOpen, setA11yOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -91,6 +93,7 @@ export default function Header() {
             <Link to="/connect#contact" className="opacity-80 hover:opacity-100 transition-opacity flex items-center gap-1 whitespace-nowrap">
               <Phone className="w-3 h-3" aria-hidden="true" /> <span className="hidden sm:inline">09-4611300</span><span className="sr-only sm:hidden">09-4611300</span>
             </Link>
+            <span className="hidden sm:block"><A11yMenu /></span>
             <LanguageSwitcher />
             <button
               onClick={() => setSearchOpen(!searchOpen)}
@@ -182,7 +185,7 @@ export default function Header() {
             <div className="flex items-center gap-2">
               <Link
                 to="/services"
-                className="hidden md:inline-flex items-center gap-2 px-4 py-2 bg-[#14892A] text-white text-sm font-semibold rounded-lg hover:bg-[#105D1D] transition-colors"
+                className="hidden md:inline-flex items-center gap-2 whitespace-nowrap px-4 py-2 bg-[#14892A] text-white text-sm font-semibold rounded-lg hover:bg-[#105D1D] transition-colors"
               >
                 <Shield className="w-4 h-4" />
                 e-Services
@@ -274,6 +277,22 @@ export default function Header() {
                   )}
                 </div>
               ))}
+              <div className="pt-4 border-t mt-4">
+                <button
+                  type="button"
+                  aria-expanded={a11yOpen}
+                  aria-controls="a11y-mobile"
+                  onClick={() => setA11yOpen((o) => !o)}
+                  className="flex min-h-12 w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50"
+                >
+                  <Accessibility className="w-4 h-4 text-[#117F21]" aria-hidden="true" />
+                  <span className="flex-1 text-left">Accessibility</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${a11yOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                </button>
+                <div id="a11y-mobile" hidden={!a11yOpen}>
+                  {a11yOpen && <A11yOptions className="px-1 pb-4" />}
+                </div>
+              </div>
               <div className="pt-4 border-t mt-4">
                 <Link
                   to="/services"

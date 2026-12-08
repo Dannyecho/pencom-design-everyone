@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { Link } from "@/lib/router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import {
   ArrowLeft, ArrowRight, Building2, Check, ChevronRight, FileCheck, HandCoins, KeyRound, Landmark, Lock,
   MessageSquareWarning, PiggyBank, Scale, ShieldCheck, Undo2, Users, Wallet,

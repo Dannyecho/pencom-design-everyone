@@ -1776,6 +1776,22 @@ const ig: Record<string, string> = {
   "Go to online services": "Gaa na ọrụ ntanetị",
   "Read the circular": "Gụọ circular ahụ",
   "Deadlines and changes that may affect you. The updates strip at the top of every page keeps these too.": "Ụbọchị njedebe na mgbanwe nwere ike imetụta gị. Eriri ozi ọhụrụ dị n'elu ibe ọ bụla nwekwara ha.",
+
+  /* Accessibility panel (top bar, every page) */
+  "Accessibility": "Ịdị mfe iji",
+  "Accessibility settings": "Ntọala ịdị mfe iji",
+  "Saved on this device for every page.": "Edobere na ngwaọrụ a maka ibe ọ bụla.",
+  "High contrast": "Ọdịiche agba siri ike",
+  "Darker text and stronger borders": "Ederede gbara ọchịchịrị na oke siri ike",
+  "Underline links": "Dọọ ahịrị n'okpuru njikọ",
+  "Every link is underlined": "Njikọ ọ bụla nwere ahịrị n'okpuru ya",
+  "Readable spacing": "Oghere dị mfe ịgụ",
+  "More space between lines, words and letters": "Oghere karịa n'etiti ahịrị, okwu na mkpụrụedemede",
+  "Reduce motion": "Belata mmegharị",
+  "Stops sliders, moving updates and effects": "Ọ na-akwụsị foto na-agbanwe, akụkọ na-agagharị na mmetụta",
+  "Large cursor": "Nnukwu akara ntụaka",
+  "A bigger mouse pointer": "Akara ntụaka òké buru ibu",
+  "Reset to default": "Laghachi na ntọala mbụ",
 };
 
 export default ig;

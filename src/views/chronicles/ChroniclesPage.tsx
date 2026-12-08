@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@/lib/router";
-import { AnimatePresence, MotionConfig, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import {
   ArrowRight, ArrowUpRight, BookOpen, Check, Download, Feather, Lock, Mail, Megaphone, MessageSquareQuote, Mic,
   Newspaper, PenLine, Sparkles, TrendingUp, Users,

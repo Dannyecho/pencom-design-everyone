@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import { ArrowRight, ChevronLeft, ChevronRight, ListChecks, Megaphone, Pause, Play, X } from "lucide-react";
 import { Link } from "@/lib/router";
 import { isAlertLevel, levelName, openUpdates, siteNotices, type NoticeLevel } from "@/lib/alerts";

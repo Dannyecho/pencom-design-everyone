@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState } from "react";
-import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useSpring, useTransform } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import { Calculator as CalcIcon, Info } from "lucide-react";
 import Headline from "@/views/homemodern/Headline";
 import { ease, sectionCls } from "@/views/theme/ui";

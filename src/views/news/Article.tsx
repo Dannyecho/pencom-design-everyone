@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@/lib/router";
-import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useInView, useScroll, useSpring, useTransform } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BarChart3, Calendar, Check, ChevronRight, Clock, Copy, Download, Facebook, FileText,
   Linkedin, Megaphone, MessageCircle, Mic, Minus, Pause, Plus, Printer, Quote, Scale, Share2, ThumbsDown, ThumbsUp, Twitter, Volume2,
@@ -272,7 +273,7 @@ function Story({ a }: { a: A }) {
   const reduce = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const heroVisible = useInView(heroRef, { margin: "-92px 0px 0px 0px" });
+  const heroVisible = useInView(heroRef, { margin: "-104px 0px 0px 0px" });
   const [size, setSize] = useState(0);
   const [speaking, setSpeaking] = useState(false);
   const [useful, setUseful] = useState<null | boolean>(null);
@@ -330,7 +331,7 @@ function Story({ a }: { a: A }) {
       {/* Sticky reading bar */}
       <AnimatePresence>
         {!heroVisible && (
-          <motion.div initial={{ y: -64, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -64, opacity: 0 }} transition={{ duration: 0.35, ease }} className="fixed inset-x-0 top-[calc(92px+var(--strip-h))] z-30 border-b border-gray-200 bg-white/90 backdrop-blur-xl print:hidden">
+          <motion.div initial={{ y: -64, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -64, opacity: 0 }} transition={{ duration: 0.35, ease }} className="fixed inset-x-0 top-[calc(var(--hdr-h)+var(--strip-h))] z-30 border-b border-gray-200 bg-white/90 backdrop-blur-xl print:hidden">
             <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4">
               <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E8F5E9] text-[#117F21] sm:flex"><Icon className="h-4 w-4" aria-hidden="true" /></span>
               <p className="min-w-0 flex-1 truncate text-sm font-semibold text-[#164D20]">{a.title}</p>

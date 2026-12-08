@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, LayoutGroup, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import {
   ArrowRight, BadgeCheck, BarChart3, Building2, Globe, Landmark, LayoutGrid, List, Mail, MapPin, MessageSquareWarning, Phone, Search,
   ShieldAlert, ShieldCheck, UserRound, Vault, Wallet, X,

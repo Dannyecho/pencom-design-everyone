@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, LayoutGroup, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import {
   ArrowLeftRight, ArrowRight, Award, Banknote, BadgeCheck, Check, CircleHelp, Clock, ClipboardList, ExternalLink, FileCheck,
   HeartPulse, LogOut, MapPin, MessageCircle, MessageSquareWarning, RefreshCw, ShieldCheck, Store, UserCheck, UserPlus,
