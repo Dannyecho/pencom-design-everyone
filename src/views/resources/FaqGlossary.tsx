@@ -41,10 +41,10 @@ export function FaqSection({ openQ, setOpenQ }: { openQ: string | null; setOpenQ
             <div className="lg:sticky lg:top-[180px]">
               <SectionHeading stacked id="faq-title" eyebrow="Frequently asked" title="Answers in plain language" highlight="plain language" intro="Short answers to the questions we hear most. Choose a group or search." />
               <div className="mt-8 rounded-3xl bg-gradient-to-br from-[#105D1D] to-[#14892A] p-6 text-white">
-                <MessageCircle className="h-8 w-8 text-[#F4D27A]" aria-hidden="true" />
+                <MessageCircle className="h-8 w-8 text-[#F0C88A]" aria-hidden="true" />
                 <p className="mt-3 font-bold">Still have a question?</p>
                 <p className="mt-1 text-sm text-white/90">PenCom Assistant answers from our published guidance.</p>
-                <button type="button" onClick={() => document.getElementById("chat-trigger")?.click()} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#CB9615] px-4 text-sm font-semibold text-[#1A1206] hover:bg-[#E0AA22] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
+                <button type="button" onClick={() => document.getElementById("chat-trigger")?.click()} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#CA8D32] px-4 text-sm font-semibold text-[#1A1206] hover:bg-[#D69B45] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
                   Ask PenCom Assistant
                 </button>
               </div>
@@ -158,7 +158,7 @@ export function Glossary({ focusTerm }: { focusTerm: string | null }) {
           {["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")].map((l) => {
             const has = l === "All" || letters.includes(l);
             return (
-              <button key={l} type="button" disabled={!has} aria-pressed={letter === l} onClick={() => setLetter(l)} className={cn("flex h-10 min-w-10 items-center justify-center rounded-xl px-2 font-mono text-sm font-semibold transition focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]", letter === l ? "bg-[#105D1D] text-[#F4D27A]" : has ? "bg-[#F4F7F2] text-[#164D20] hover:bg-[#E8F5E9]" : "text-gray-300")}>
+              <button key={l} type="button" disabled={!has} aria-pressed={letter === l} onClick={() => setLetter(l)} className={cn("flex h-10 min-w-10 items-center justify-center rounded-xl px-2 font-mono text-sm font-semibold transition focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]", letter === l ? "bg-[#3D403D] text-[#F0C88A]" : has ? "bg-[#F4F7F2] text-[#164D20] hover:bg-[#E8F5E9]" : "text-gray-300")}>
                 {l}
               </button>
             );
@@ -189,7 +189,7 @@ export function Glossary({ focusTerm }: { focusTerm: string | null }) {
                       </span>
                       {/* Back */}
                       <span className={cn("absolute inset-0 flex flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-[#105D1D] to-[#14892A] p-5 text-white [backface-visibility:hidden] [transform:rotateY(180deg)]", reduce && "[transform:none]", reduce && !on && "invisible")}>
-                        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">{g.term}</span>
+                        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#F0C88A]">{g.term}</span>
                         <span className="mt-2 text-[0.95rem] leading-relaxed">{g.def}</span>
                       </span>
                     </motion.span>

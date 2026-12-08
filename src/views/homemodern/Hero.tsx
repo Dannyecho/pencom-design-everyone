@@ -39,7 +39,7 @@ export default function Hero() {
           transition={{ duration: 18, repeat: 2, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute -right-32 top-24 h-[28rem] w-[28rem] rounded-full bg-[#F8E2A8]/70 blur-[110px]"
+          className="absolute -right-32 top-24 h-[28rem] w-[28rem] rounded-full bg-[#ffffff]/70 blur-[110px]"
           animate={reduce ? undefined : { x: [0, -50, 0], y: [0, 30, 0] }}
           transition={{ duration: 22, repeat: 2, ease: "easeInOut" }}
         />
@@ -47,7 +47,7 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-20">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-6">
           <motion.p initial={{ opacity: 0, y: reduce ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-[#105D1D] shadow-sm ring-1 ring-black/5 backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-[#14892A]" aria-hidden="true" />
             National Pension Commission
@@ -58,13 +58,13 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.05, ease }}
             data-i18n-done={lang !== "en" ? "" : undefined}
-            className="mt-5 text-[2.4rem] font-bold leading-[1.05] tracking-tight text-[#1C4226] sm:text-6xl"
+            className="mt-5 text-[2.4rem] font-bold leading-[1.05] tracking-tight text-[#1C4226] sm:text-5xl"
           >
             {b1}
             {has && <span className="relative whitespace-nowrap text-[#117F21]">
               {M1}
               <svg aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full">
-                <motion.path d="M2 12 C 80 2, 200 2, 298 9" fill="none" stroke="#CB9615" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.5, ease }} />
+                <motion.path d="M2 12 C 80 2, 200 2, 298 9" fill="none" stroke="#CA8D32" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.5, ease }} />
               </svg>
             </span>}
             {a1}
@@ -78,7 +78,7 @@ export default function Hero() {
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-[0.16em] text-gray-500">Popular</span>
               {popularTasks.map((tk) => (
-                <Link key={tk.label} to={tk.href} className={cn("inline-flex min-h-9 items-center rounded-full bg-white px-3.5 text-sm font-medium text-[#1C4226] ring-1 ring-black/10 transition hover:bg-[#105D1D] hover:text-white", focus)}>
+                <Link key={tk.label} to={tk.href} className={cn("inline-flex min-h-9 items-center rounded-full bg-white px-3.5 text-sm font-medium text-[#1C4226] ring-1 ring-black/10 transition hover:bg-[#3D403D] hover:text-white", focus)}>
                   {tk.label}
                 </Link>
               ))}
@@ -86,7 +86,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-6">
           <FeatureCard />
         </div>
       </div>
@@ -135,7 +135,7 @@ function AudiencePicker() {
                 onKeyDown={(e) => onKey(e, i)}
                 className={cn("relative isolate inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[0.95rem] font-semibold transition-colors", on ? "text-white" : "bg-white text-[#1C4226] ring-1 ring-black/10 hover:ring-[#14892A]", focus)}
               >
-                {on && <motion.span layoutId="iam-pill" className="absolute inset-0 -z-10 rounded-full bg-[#105D1D] shadow-[0_10px_24px_-10px_rgba(16,93,29,0.7)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                {on && <motion.span layoutId="iam-pill" className="absolute inset-0 -z-10 rounded-full bg-[#3D403D] shadow-[0_10px_24px_-10px_rgba(16,93,29,0.7)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                 <I className="h-4 w-4" aria-hidden="true" />
                 {x.label}
               </button>
@@ -216,7 +216,7 @@ function FeatureCard() {
       className="relative"
     >
       {/* decorative offset frame */}
-      <div aria-hidden="true" className="absolute -inset-3 -z-10 translate-x-3 translate-y-3 rounded-[2.2rem] bg-[#105D1D]" />
+      <div aria-hidden="true" className="absolute -inset-3 -z-10 translate-x-3 translate-y-3 rounded-[2.2rem] bg-[#3D403D]" />
       <div
         role="region"
         aria-roledescription="carousel"
@@ -307,7 +307,7 @@ function FeatureCard() {
               <h2 className="mt-2 line-clamp-2 text-lg font-bold leading-snug text-[#1C4226] sm:text-xl">{s.title}</h2>
               <p className="sr-only">{s.summary}</p>
               <div className="mt-3 flex items-center justify-between gap-3">
-                <button type="button" onClick={() => go(s.cta, navigate)} className={cn("group inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#105D1D] px-3.5 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}>
+                <button type="button" onClick={() => go(s.cta, navigate)} className={cn("group inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#3D403D] px-3.5 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}>
                   {s.cta.label}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </button>

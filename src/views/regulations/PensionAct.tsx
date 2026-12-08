@@ -190,7 +190,7 @@ export default function PensionAct() {
                     <section key={p.n} id={`part-${p.n}`} aria-labelledby={`part-${p.n}-t`} className="scroll-mt-44">
                       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#105D1D] to-[#105D1D] px-6 py-7 text-white sm:px-8">
                         <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-8 select-none font-serif text-[8rem] font-bold leading-none text-white/[0.06]">{p.n}</span>
-                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F4D27A]">Part {p.n}</p>
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F0C88A]">Part {p.n}</p>
                         <h2 id={`part-${p.n}-t`} className="relative mt-1 text-2xl font-bold">{p.title}</h2>
                         <p className="relative mt-1 text-sm text-white/85">Sections {p.sections[0].n}–{p.sections[p.sections.length - 1].n}</p>
                       </div>

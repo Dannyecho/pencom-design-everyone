@@ -278,7 +278,7 @@ export default function Chatbot() {
                 <button
                   onClick={() => handleSend()}
                   disabled={!input.trim() || typing}
-                  className="w-10 h-10 rounded-xl bg-[#14892A] text-white flex items-center justify-center hover:bg-[#105D1D] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="w-10 h-10 rounded-xl bg-[#14892A] text-white flex items-center justify-center hover:bg-[#3D403D] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   aria-label="Send message"
                 >
                   <Send className="w-4 h-4" />

@@ -135,7 +135,7 @@ function Doc({ d }: { d: RegDoc }) {
       />
 
       {newer && (
-        <div className="border-b border-[#CB9615]/40 bg-[#FFF8E1]">
+        <div className="border-b border-[#CA8D32]/40 bg-[#FFF8E1]">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex items-center gap-3 font-semibold text-[#5C4300]"><AlertTriangle className="h-5 w-5 shrink-0" aria-hidden="true" />A newer version of this document has been issued.</p>
             <Link to={`/regulations/doc/${newer.id}`} className={cn("inline-flex items-center gap-2 font-semibold text-[#117F21] underline underline-offset-2", ring)}>{newer.title} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
@@ -211,9 +211,9 @@ function Doc({ d }: { d: RegDoc }) {
         </AnimatePresence>
 
         <div className="mx-auto max-w-7xl px-4 pb-16">
-          <Link to="/regulations#library" className={cn("group flex items-center justify-between rounded-3xl bg-[#105D1D] p-6 font-semibold text-white", ring)}>
+          <Link to="/regulations#library" className={cn("group flex items-center justify-between rounded-3xl bg-[#3D403D] p-6 font-semibold text-white", ring)}>
             Back to the regulatory library
-            <ArrowRight className="h-5 w-5 text-[#F4D27A] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            <ArrowRight className="h-5 w-5 text-[#F0C88A] transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
         </div>
       </div>

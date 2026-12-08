@@ -121,7 +121,7 @@ export default function CookieConsent() {
 
                     <button
                       onClick={handleAcceptAll}
-                      className="w-full md:w-44 px-6 py-2.5 bg-[#14892A] text-white text-sm font-semibold rounded hover:bg-[#105D1D] transition-colors"
+                      className="w-full md:w-44 px-6 py-2.5 bg-[#14892A] text-white text-sm font-semibold rounded hover:bg-[#3D403D] transition-colors"
                     >
                       ACCEPT ALL
                     </button>
@@ -274,7 +274,7 @@ export default function CookieConsent() {
                   <div className="flex flex-wrap gap-3">
                     <button
                       onClick={handleSavePreferences}
-                      className="px-6 py-2.5 bg-[#14892A] text-white text-sm font-semibold rounded hover:bg-[#105D1D] transition-colors"
+                      className="px-6 py-2.5 bg-[#14892A] text-white text-sm font-semibold rounded hover:bg-[#3D403D] transition-colors"
                     >
                       Save Preferences
                     </button>

@@ -37,7 +37,7 @@ const booklets = publications
 
 function Cover({ p, label, big, tone }: { p: Publication; label: string; big: string; tone: "green" | "gold" | "ink" }) {
   const reduce = useReducedMotion();
-  const bg = { green: "from-[#105D1D] via-[#14892A] to-[#36A045]", gold: "from-[#9A6F06] via-[#CB9615] to-[#F4D27A]", ink: "from-[#1D3323] via-[#1F2E20] to-[#105D1D]" }[tone];
+  const bg = { green: "from-[#105D1D] via-[#14892A] to-[#36A045]", gold: "from-[#9A6F06] via-[#CA8D32] to-[#F0C88A]", ink: "from-[#1D3323] via-[#1F2E20] to-[#105D1D]" }[tone];
   return (
     <a href={p.pdf} target="_blank" rel="noopener noreferrer" className="group block [perspective:1200px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#FFD84D]">
       <motion.span
@@ -73,8 +73,8 @@ function YearChips({ years, year, setYear, id }: { years: number[]; year: number
   return (
     <div className="flex gap-1.5 overflow-x-auto pb-2 [scrollbar-width:thin]" role="group" aria-label="Year">
       {years.map((y) => (
-        <button key={y} type="button" aria-pressed={y === year} onClick={() => setYear(y)} className={cn("relative isolate min-h-10 shrink-0 rounded-xl px-3.5 font-mono text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]", y === year ? "text-[#F4D27A]" : "bg-white text-gray-600 ring-1 ring-gray-200 hover:text-[#117F21]")}>
-          {y === year && <motion.span layoutId={`year-${id}`} className="absolute inset-0 -z-10 rounded-xl bg-[#105D1D]" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
+        <button key={y} type="button" aria-pressed={y === year} onClick={() => setYear(y)} className={cn("relative isolate min-h-10 shrink-0 rounded-xl px-3.5 font-mono text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]", y === year ? "text-[#F0C88A]" : "bg-white text-gray-600 ring-1 ring-gray-200 hover:text-[#117F21]")}>
+          {y === year && <motion.span layoutId={`year-${id}`} className="absolute inset-0 -z-10 rounded-xl bg-[#3D403D]" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
           {y}
         </button>
       ))}
@@ -114,8 +114,8 @@ export function Publications({ highlight }: { highlight: string | null }) {
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeading id="pub-title" eyebrow="Publications" title="Reports on the pension industry" highlight="pension industry" intro={`${publications.length} reports and publications, from monthly figures to annual reports. Every one is the official PDF.`} />
         <Link to="/resources/reports/q1-2026" className="group mt-8 flex flex-col justify-between gap-3 rounded-3xl bg-gradient-to-r from-[#105D1D] to-[#14892A] p-6 text-white transition hover:shadow-xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D] sm:flex-row sm:items-center">
-          <span><span className="block text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">New · Read online</span><span className="mt-1 block text-lg font-bold">Q1 2026 Quarterly Industry Report</span><span className="block text-sm text-white/85">The dashboard, the Director-General’s read and the priorities for Q2, as a web page.</span></span>
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#CB9615] px-4 py-2.5 font-semibold text-[#1A1206]">Read the report <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></span>
+          <span><span className="block text-xs font-bold uppercase tracking-[0.16em] text-[#F0C88A]">New · Read online</span><span className="mt-1 block text-lg font-bold">Q1 2026 Quarterly Industry Report</span><span className="block text-sm text-white/85">The dashboard, the Director-General’s read and the priorities for Q2, as a web page.</span></span>
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#CA8D32] px-4 py-2.5 font-semibold text-[#1A1206]">Read the report <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></span>
         </Link>
 
         {/* Featured covers */}
@@ -132,7 +132,7 @@ export function Publications({ highlight }: { highlight: string | null }) {
               {tabs.map((t) => (
                 <button key={t} role="tab" type="button" aria-selected={tab === t} onClick={() => setTab(t)} className={cn("relative min-h-12 shrink-0 px-4 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#FFD84D]", tab === t ? "text-[#105D1D]" : "text-gray-500 hover:text-gray-800")}>
                   {t}
-                  {tab === t && <motion.span layoutId="pub-underline" className="absolute inset-x-2 -bottom-px h-[3px] rounded-full bg-gradient-to-r from-[#14892A] to-[#CB9615]" />}
+                  {tab === t && <motion.span layoutId="pub-underline" className="absolute inset-x-2 -bottom-px h-[3px] rounded-full bg-gradient-to-r from-[#14892A] to-[#CA8D32]" />}
                 </button>
               ))}
             </div>
@@ -202,9 +202,9 @@ export function Publications({ highlight }: { highlight: string | null }) {
                     {annual.map((a, i) => (
                       <motion.li key={a.pdf} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: i * 0.03, ease }}>
                         <a href={a.pdf} target="_blank" rel="noopener noreferrer" className="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-r-xl rounded-l-sm bg-gradient-to-br from-[#1D3323] to-[#105D1D] p-4 text-white shadow-md transition hover:-translate-y-1 hover:rotate-[-1deg] hover:shadow-xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
-                          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-[#CB9615] to-transparent" />
+                          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-[#CA8D32] to-transparent" />
                           <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/85">Annual report</span>
-                          <span className="text-3xl font-black text-[#F4D27A]">{a.year}</span>
+                          <span className="text-3xl font-black text-[#F0C88A]">{a.year}</span>
                           <span className="sr-only">{a.title}, PDF, opens in a new tab</span>
                         </a>
                       </motion.li>
@@ -251,14 +251,14 @@ export function Downloads() {
           </div>
 
           <div className="lg:col-span-5">
-            <Spotlight color="rgba(244,210,122,0.2)" className="h-full rounded-3xl bg-gradient-to-br from-[#105D1D] via-[#105D1D] to-[#14892A] p-7 text-white">
-              <Globe2 className="relative h-9 w-9 text-[#F4D27A]" aria-hidden="true" />
+            <Spotlight color="rgba(240,200,138,0.2)" className="h-full rounded-3xl bg-gradient-to-br from-[#105D1D] via-[#105D1D] to-[#14892A] p-7 text-white">
+              <Globe2 className="relative h-9 w-9 text-[#F0C88A]" aria-hidden="true" />
               <h3 className="relative mt-4 text-2xl font-bold">In your language</h3>
               <p className="relative mt-2 text-white/90">Micro Pension questions and answers in Nigerian languages.</p>
               <ul className="relative mt-6 grid grid-cols-2 gap-3">
                 {booklets.filter((b) => b.lang).map((b) => (
                   <li key={b.pdf}>
-                    <a href={b.pdf} target="_blank" rel="noopener noreferrer" lang={b.lang === "Hausa" ? "ha" : b.lang === "Yoruba" ? "yo" : b.lang === "Igbo" ? "ig" : "pcm"} className="group flex min-h-20 flex-col justify-between rounded-2xl border border-white/15 bg-white/10 p-4 transition hover:-translate-y-0.5 hover:border-[#F4D27A]/60 hover:bg-white/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
+                    <a href={b.pdf} target="_blank" rel="noopener noreferrer" lang={b.lang === "Hausa" ? "ha" : b.lang === "Yoruba" ? "yo" : b.lang === "Igbo" ? "ig" : "pcm"} className="group flex min-h-20 flex-col justify-between rounded-2xl border border-white/15 bg-white/10 p-4 transition hover:-translate-y-0.5 hover:border-[#F0C88A]/60 hover:bg-white/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
                       <span className="text-lg font-bold">{langNames[b.lang!]}</span>
                       <span className="flex items-center gap-1 text-xs text-white/85"><Download className="h-3.5 w-3.5" aria-hidden="true" /> PDF</span>
                     </a>
@@ -267,7 +267,7 @@ export function Downloads() {
               </ul>
               {booklets.filter((b) => !b.lang).map((b) => (
                 <a key={b.pdf} href={b.pdf} target="_blank" rel="noopener noreferrer" className="relative mt-3 flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-4 text-sm font-semibold transition hover:bg-white/10">
-                  <BookOpen className="h-4 w-4 shrink-0 text-[#F4D27A]" aria-hidden="true" />
+                  <BookOpen className="h-4 w-4 shrink-0 text-[#F0C88A]" aria-hidden="true" />
                   <span className="flex-1">{b.title}</span>
                   <Download className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -295,7 +295,7 @@ export function Learning({ openGuides }: { openGuides: () => void }) {
   const v = videos[current];
 
   return (
-    <section id="learning" aria-labelledby="learn-title" className="relative isolate scroll-mt-[160px] overflow-hidden bg-[#105D1D] py-20 text-white sm:py-28">
+    <section id="learning" aria-labelledby="learn-title" className="relative isolate scroll-mt-[160px] overflow-hidden bg-[#3D403D] py-20 text-white sm:py-28">
       <div aria-hidden="true" className="absolute -right-32 top-0 -z-10 h-[480px] w-[480px] rounded-full bg-[#14892A]/40 blur-[150px]" />
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeading id="learn-title" dark eyebrow="Learning" title="Watch, listen and learn" highlight="listen and learn" intro="Videos about the scheme, and reading aids for every guide: listen aloud, bigger text, printable checklists." />
@@ -328,7 +328,7 @@ export function Learning({ openGuides }: { openGuides: () => void }) {
           <div className="space-y-3 lg:col-span-4">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/85">Playlist</p>
             {videos.map((x, i) => (
-              <button key={x.src} type="button" aria-current={i === current ? "true" : undefined} onClick={() => { setCurrent(i); setPlaying(true); }} className={cn("flex w-full items-center gap-4 rounded-2xl border p-3 text-left transition focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]", i === current ? "border-[#F4D27A]/50 bg-white/10" : "border-white/10 hover:bg-white/5")}>
+              <button key={x.src} type="button" aria-current={i === current ? "true" : undefined} onClick={() => { setCurrent(i); setPlaying(true); }} className={cn("flex w-full items-center gap-4 rounded-2xl border p-3 text-left transition focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]", i === current ? "border-[#F0C88A]/50 bg-white/10" : "border-white/10 hover:bg-white/5")}>
                 <span className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl">
                   <img src={x.poster} alt="" className="h-full w-full object-cover" />
                   <span className="absolute inset-0 flex items-center justify-center bg-black/30"><Play className="h-5 w-5 fill-white text-white" aria-hidden="true" /></span>
@@ -343,11 +343,11 @@ export function Learning({ openGuides }: { openGuides: () => void }) {
             <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
               <p className="font-semibold">Reading aids in every guide</p>
               <ul className="mt-3 space-y-2 text-sm text-white/90">
-                <li className="flex items-center gap-2"><Headphones className="h-4 w-4 text-[#F4D27A]" aria-hidden="true" /> Listen to the guide read aloud</li>
-                <li className="flex items-center gap-2"><Type className="h-4 w-4 text-[#F4D27A]" aria-hidden="true" /> Make the text bigger</li>
-                <li className="flex items-center gap-2"><Printer className="h-4 w-4 text-[#F4D27A]" aria-hidden="true" /> Print a checklist to take with you</li>
+                <li className="flex items-center gap-2"><Headphones className="h-4 w-4 text-[#F0C88A]" aria-hidden="true" /> Listen to the guide read aloud</li>
+                <li className="flex items-center gap-2"><Type className="h-4 w-4 text-[#F0C88A]" aria-hidden="true" /> Make the text bigger</li>
+                <li className="flex items-center gap-2"><Printer className="h-4 w-4 text-[#F0C88A]" aria-hidden="true" /> Print a checklist to take with you</li>
               </ul>
-              <button type="button" onClick={openGuides} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#CB9615] px-4 text-sm font-semibold text-[#1A1206] hover:bg-[#E0AA22]">
+              <button type="button" onClick={openGuides} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#CA8D32] px-4 text-sm font-semibold text-[#1A1206] hover:bg-[#D69B45]">
                 Browse the guides
               </button>
             </div>

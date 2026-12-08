@@ -81,10 +81,10 @@ function Kicker({ n, children, dark = false }: { n: string; children: string; da
   const reduce = useReducedMotion();
   return (
     <p className={cn("flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] sm:gap-3 sm:tracking-[0.2em] lg:whitespace-nowrap", dark ? "text-white/80" : "text-[#105D1D]")}>
-      <span className={cn("font-mono text-sm tracking-normal", dark ? "text-[#F4D27A]" : "text-[#8A6100]")}>{n}</span>
+      <span className={cn("font-mono text-sm tracking-normal", dark ? "text-[#F0C88A]" : "text-[#8A6100]")}>{n}</span>
       <motion.span
         aria-hidden="true"
-        className={cn("h-[2px] w-8 shrink-0 origin-left rounded-full", dark ? "bg-[#F4D27A]/70" : "bg-[#14892A]/50")}
+        className={cn("h-[2px] w-8 shrink-0 origin-left rounded-full", dark ? "bg-[#F0C88A]/70" : "bg-[#14892A]/50")}
         initial={{ scaleX: reduce ? 1 : 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
@@ -102,7 +102,7 @@ function Mark({ children, dark = false }: { children: string; dark?: boolean }) 
     <motion.span
       className={cn(
         "box-decoration-clone rounded-md bg-no-repeat px-1",
-        dark ? "bg-[linear-gradient(transparent_68%,rgba(244,210,122,0.28)_68%)] text-[#F4D27A]" : "bg-[linear-gradient(transparent_58%,rgba(244,210,122,0.75)_58%)]",
+        dark ? "bg-[linear-gradient(transparent_68%,rgba(240,200,138,0.28)_68%)] text-[#F0C88A]" : "bg-[linear-gradient(transparent_58%,rgba(240,200,138,0.75)_58%)]",
       )}
       initial={{ backgroundSize: reduce ? "100% 100%" : "0% 100%" }}
       whileInView={{ backgroundSize: "100% 100%" }}
@@ -137,11 +137,11 @@ export default function Footer() {
       {/* Ambient colour fields + dot grid, as on the homepage hero */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -left-40 top-24 h-[30rem] w-[30rem] rounded-full bg-[#BFE3C4]/60 blur-[120px]" />
-        <div className="absolute -right-40 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#F8E2A8]/60 blur-[120px]" />
+        <div className="absolute -right-40 bottom-0 h-[26rem] w-[26rem] rounded-full bg-white/60 blur-[120px]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(16,93,29,0.07)_1px,transparent_0)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]" />
       </div>
       {/* Brand line across the top */}
-      <div aria-hidden="true" className="h-1 bg-gradient-to-r from-[#105D1D] via-[#CB9615] to-[#14892A]" />
+      <div aria-hidden="true" className="h-1 bg-gradient-to-r from-[#105D1D] via-[#CA8D32] to-[#14892A]" />
 
       <div className="mx-auto max-w-7xl px-4 pt-14 sm:pt-16">
         {/* ── Feature panel: newsletter, app, social ── */}
@@ -152,10 +152,10 @@ export default function Footer() {
           transition={{ duration: 0.7, ease }}
           className="relative"
         >
-          <div aria-hidden="true" className="absolute -inset-2 -z-10 translate-x-2 translate-y-2 rounded-[2.2rem] bg-[#CB9615]/25 sm:-inset-3 sm:translate-x-3 sm:translate-y-3" />
-          <div className="relative overflow-hidden rounded-[2rem] bg-[#105D1D] text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)]">
+          <div aria-hidden="true" className="absolute -inset-2 -z-10 translate-x-2 translate-y-2 rounded-[2.2rem] bg-[#CA8D32]/25 sm:-inset-3 sm:translate-x-3 sm:translate-y-3" />
+          <div className="relative overflow-hidden rounded-[2rem] bg-[#3D403D] text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)]">
             <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#14892A] blur-3xl" />
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-[#CB9615]/30 blur-3xl" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-[#CA8D32]/30 blur-3xl" />
 
             <div className="relative grid grid-cols-1 gap-8 p-5 sm:gap-10 sm:p-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-7">
@@ -180,7 +180,7 @@ export default function Footer() {
                         animate={{ opacity: 1, y: 0 }}
                         className="flex items-center gap-3 rounded-2xl bg-white/10 p-4 font-semibold ring-1 ring-white/15"
                       >
-                        <CheckCircle2 className="h-6 w-6 shrink-0 text-[#F4D27A]" aria-hidden="true" />
+                        <CheckCircle2 className="h-6 w-6 shrink-0 text-[#F0C88A]" aria-hidden="true" />
                         Thank you. Check your inbox to confirm your subscription.
                       </motion.p>
                     ) : (
@@ -200,7 +200,7 @@ export default function Footer() {
                         </span>
                         <button
                           type="submit"
-                          className={cn("group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#CB9615] px-6 font-bold text-[#1A1206] transition hover:bg-[#E0AB24]", focus)}
+                          className={cn("group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#CA8D32] px-6 font-bold text-[#1A1206] transition hover:bg-[#E0AB24]", focus)}
                         >
                           Subscribe
                           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -248,7 +248,7 @@ export default function Footer() {
                           rel="noopener noreferrer"
                           aria-label={`${s.label} (opens in a new tab)`}
                           title={s.label}
-                          className={cn("flex h-11 w-11 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-[#F4D27A] hover:text-[#1A1206]", focus)}
+                          className={cn("flex h-11 w-11 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-[#F0C88A] hover:text-[#1A1206]", focus)}
                         >
                           <s.icon className="h-5 w-5" aria-hidden="true" />
                         </a>
@@ -278,7 +278,7 @@ export default function Footer() {
               {contacts.map((c) => {
                 const inner = (
                   <>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#105D1D] ring-1 ring-black/10 transition group-hover:bg-[#105D1D] group-hover:text-white">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#105D1D] ring-1 ring-black/10 transition group-hover:bg-[#3D403D] group-hover:text-white">
                       <c.icon className="h-[18px] w-[18px]" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
@@ -302,7 +302,7 @@ export default function Footer() {
                     <Link to={l.href} className={cn("group inline-flex min-h-9 items-center gap-1.5 rounded py-1 text-[0.95rem] text-gray-700 transition hover:text-[#105D1D]", focus)}>
                       <span className="relative">
                         {l.label}
-                        <span aria-hidden="true" className="absolute -bottom-0.5 left-0 h-[2px] w-full origin-left scale-x-0 rounded-full bg-[#CB9615] transition-transform duration-300 group-hover:scale-x-100" />
+                        <span aria-hidden="true" className="absolute -bottom-0.5 left-0 h-[2px] w-full origin-left scale-x-0 rounded-full bg-[#CA8D32] transition-transform duration-300 group-hover:scale-x-100" />
                       </span>
                       <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" aria-hidden="true" />
                     </Link>
@@ -324,11 +324,11 @@ export default function Footer() {
                     href={`https://${p.name.toLowerCase()}.pencom.gov.ng`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={cn("group flex min-h-12 items-center gap-3 rounded-2xl bg-[#F6F8F3] px-4 ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:bg-[#105D1D] hover:text-white", focus)}
+                    className={cn("group flex min-h-12 items-center gap-3 rounded-2xl bg-[#F6F8F3] px-4 ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:bg-[#3D403D] hover:text-white", focus)}
                   >
                     <span className="font-bold">{p.name}</span>
                     <span className="hidden truncate text-sm text-gray-500 transition group-hover:text-white/90 sm:inline">{p.note}</span>
-                    <ExternalLink className="ml-auto h-4 w-4 shrink-0 text-gray-500 transition group-hover:text-[#F4D27A]" aria-hidden="true" />
+                    <ExternalLink className="ml-auto h-4 w-4 shrink-0 text-gray-500 transition group-hover:text-[#F0C88A]" aria-hidden="true" />
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 </li>
@@ -357,10 +357,10 @@ export default function Footer() {
             <button
               type="button"
               onClick={toTop}
-              className={cn("group inline-flex min-h-10 items-center gap-2 rounded-full bg-[#105D1D] pl-4 pr-1.5 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}
+              className={cn("group inline-flex min-h-10 items-center gap-2 rounded-full bg-[#3D403D] pl-4 pr-1.5 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}
             >
               Back to top
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F4D27A] text-[#1A1206] transition-transform group-hover:-translate-y-0.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F0C88A] text-[#1A1206] transition-transform group-hover:-translate-y-0.5">
                 <ArrowUp className="h-4 w-4" aria-hidden="true" />
               </span>
             </button>

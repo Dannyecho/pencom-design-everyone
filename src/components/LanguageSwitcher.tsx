@@ -70,7 +70,7 @@ export default function LanguageSwitcher() {
         onClick={() => setOpen((o) => !o)}
         className={cn(
           "group flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]",
-          open ? "border-[#F4D27A] bg-white text-[#105D1D]" : "border-white/25 text-white hover:border-[#F4D27A] hover:bg-white/10",
+          open ? "border-[#F0C88A] bg-white text-[#105D1D]" : "border-white/25 text-white hover:border-[#F0C88A] hover:bg-white/10",
         )}
       >
         <Globe className={cn("h-3.5 w-3.5 transition-transform duration-500", open && !reduce && "rotate-[360deg]")} aria-hidden="true" />
@@ -94,7 +94,7 @@ export default function LanguageSwitcher() {
             className="absolute right-0 top-full z-[70] mt-2 w-[min(19rem,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-2xl bg-white text-gray-800 shadow-[0_24px_60px_-20px_rgba(17,66,26,0.55)] ring-1 ring-black/5"
           >
             <div className="relative overflow-hidden bg-gradient-to-br from-[#11421A] to-[#14892A] px-4 py-3 text-white">
-              <div aria-hidden="true" className="absolute -right-6 -top-10 h-28 w-28 rounded-full bg-[#CB9615]/30 blur-2xl" />
+              <div aria-hidden="true" className="absolute -right-6 -top-10 h-28 w-28 rounded-full bg-[#CA8D32]/30 blur-2xl" />
               <p className="relative text-sm font-bold">{t("Choose a language")}</p>
               <p className="relative mt-0.5 text-xs text-white/90">{t("Translations are drafts being checked by PenCom.")}</p>
             </div>
@@ -121,7 +121,7 @@ export default function LanguageSwitcher() {
                       aria-hidden="true"
                       className={cn(
                         "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-black tracking-wider",
-                        on ? "bg-gradient-to-br from-[#14892A] to-[#105D1D] text-[#F4D27A]" : "bg-gray-100 text-gray-600",
+                        on ? "bg-gradient-to-br from-[#14892A] to-[#105D1D] text-[#F0C88A]" : "bg-gray-100 text-gray-600",
                       )}
                     >
                       {l.short}
@@ -137,7 +137,7 @@ export default function LanguageSwitcher() {
               })}
             </div>
             <p className="flex items-start gap-2 border-t border-gray-100 px-4 py-3 text-xs leading-snug text-gray-500">
-              <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#CB9615]" aria-hidden="true" />
+              <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#CA8D32]" aria-hidden="true" />
               {t("Laws and regulations are kept in their official English version.")}
             </p>
           </motion.div>

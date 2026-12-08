@@ -79,7 +79,7 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       {/* Top bar */}
-      <div className="bg-[#105D1D] text-white text-xs">
+      <div className="bg-[#3D403D] text-white text-xs">
         <div className="max-w-7xl mx-auto px-4 py-1.5 flex justify-between items-center">
           <div className="flex gap-4 whitespace-nowrap">
             <span className="opacity-80">Federal Republic of Nigeria</span>
@@ -185,7 +185,7 @@ export default function Header() {
             <div className="flex items-center gap-2">
               <Link
                 to="/services"
-                className="hidden md:inline-flex items-center gap-2 whitespace-nowrap px-4 py-2 bg-[#14892A] text-white text-sm font-semibold rounded-lg hover:bg-[#105D1D] transition-colors"
+                className="hidden md:inline-flex items-center gap-2 whitespace-nowrap px-4 py-2 bg-[#14892A] text-white text-sm font-semibold rounded-lg hover:bg-[#3D403D] transition-colors"
               >
                 <Shield className="w-4 h-4" />
                 e-Services

@@ -37,7 +37,7 @@ export const allocation: Alloc[] = [
 ];
 export const allocColors: Record<string, string> = {
   "FGN securities": "#14892A",
-  Equities: "#CB9615",
+  Equities: "#CA8D32",
   "Corporate debt": "#2E7DAF",
   "Money market": "#7BC67E",
   Other: "#9AA59B",

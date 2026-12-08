@@ -51,7 +51,7 @@ module.exports = {
           green: "#14892A",
           "green-dark": "#105D1D",
           "green-light": "#E8F5E9",
-          gold: "#CB9615",
+          gold: "#CA8D32",
           "gold-light": "#FFF8E1",
           red: "#B52026",
           silver: "#BABBBD",

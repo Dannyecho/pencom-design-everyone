@@ -32,7 +32,7 @@ function Rise({ children, delay = 0, className }: { children: ReactNode; delay?:
   );
 }
 
-const linkBtn = cn("group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#105D1D] px-5 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus);
+const linkBtn = cn("group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#3D403D] px-5 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus);
 
 /* ─────────────────────────── 01 Important alerts ─────────────────────────── */
 
@@ -97,9 +97,9 @@ export function Circulars() {
               <li key={d.id}>
                 <Rise delay={i * 0.05}>
                   <Link to={`/regulations/doc/${d.id}`} className={cn("group flex items-start gap-4 bg-white p-5 transition hover:bg-[#F6F8F3] sm:gap-5 sm:p-6", focus)}>
-                    <span className="flex w-14 shrink-0 flex-col items-center rounded-2xl bg-[#105D1D] py-2 text-white" aria-hidden="true">
+                    <span className="flex w-14 shrink-0 flex-col items-center rounded-2xl bg-[#3D403D] py-2 text-white" aria-hidden="true">
                       <span className="text-xl font-bold leading-none">{new Date(d.date).getDate()}</span>
-                      <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#F4D27A]">{fmt(d.date, { month: "short" })}</span>
+                      <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#F0C88A]">{fmt(d.date, { month: "short" })}</span>
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-2 text-xs font-semibold">
@@ -119,12 +119,12 @@ export function Circulars() {
           </ol>
 
           <div className="flex flex-col gap-4 lg:col-span-4">
-            <Rise className="relative flex-1 overflow-hidden rounded-3xl bg-[#105D1D] p-7 text-white">
-              <div aria-hidden="true" className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#CB9615]/30 blur-2xl" />
-              <BookOpen className="relative h-9 w-9 text-[#F4D27A]" aria-hidden="true" />
+            <Rise className="relative flex-1 overflow-hidden rounded-3xl bg-[#3D403D] p-7 text-white">
+              <div aria-hidden="true" className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#CA8D32]/30 blur-2xl" />
+              <BookOpen className="relative h-9 w-9 text-[#F0C88A]" aria-hidden="true" />
               <h3 className="relative mt-4 text-xl font-bold">{t("Regulatory library")}</h3>
               <p className="relative mt-2 text-white/80">{t("Search every regulation, guideline, circular and code by type, year or subject.")}</p>
-              <Link to="/regulations#library" className={cn("relative mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F4D27A] px-5 text-sm font-bold text-[#1A1206] transition hover:bg-[#FFE08F]", focus)}>
+              <Link to="/regulations#library" className={cn("relative mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F0C88A] px-5 text-sm font-bold text-[#1A1206] transition hover:bg-[#FFE08F]", focus)}>
                 {t("Open the library")}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -183,9 +183,9 @@ export function OnlineServices() {
                     rel="noopener noreferrer"
                     className={cn("group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-black/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_50px_-30px_rgba(16,93,29,0.6)]", focus)}
                   >
-                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#14892A] to-[#CB9615] transition-transform duration-500 group-hover:scale-x-100" />
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#14892A] to-[#CA8D32] transition-transform duration-500 group-hover:scale-x-100" />
                     <span className="flex items-start justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF6EE] text-[#105D1D] transition group-hover:bg-[#105D1D] group-hover:text-[#F4D27A]">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF6EE] text-[#105D1D] transition group-hover:bg-[#3D403D] group-hover:text-[#F0C88A]">
                         <I className="h-6 w-6" aria-hidden="true" />
                       </span>
                       <ArrowUpRight className="h-5 w-5 text-gray-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#117F21]" aria-hidden="true" />
@@ -272,7 +272,7 @@ export function Figures() {
   const { t } = useI18n();
   return (
     <section id="figures" aria-labelledby="figures-title" className="relative isolate scroll-mt-32 overflow-hidden bg-[#164D20] px-4 py-16 text-white sm:py-24">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(203,150,21,0.25),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(54,160,69,0.35),transparent_55%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(202,141,50,0.25),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(54,160,69,0.35),transparent_55%)]" />
       <div className="mx-auto max-w-7xl">
         <Headline
           id="figures-title"
@@ -286,9 +286,9 @@ export function Figures() {
         <dl className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {figures.map((f, i) => (
             <Rise key={f.label} delay={i * 0.07} className="group relative overflow-hidden rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur transition hover:bg-white/[0.1]">
-              <span aria-hidden="true" className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#F4D27A]/10 transition-transform duration-500 group-hover:scale-150" />
+              <span aria-hidden="true" className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#F0C88A]/10 transition-transform duration-500 group-hover:scale-150" />
               <dt className="relative text-white/80">{t(f.label)}</dt>
-              <dd className="relative mt-2 text-4xl font-bold tracking-tight text-[#F4D27A] sm:text-5xl">
+              <dd className="relative mt-2 text-4xl font-bold tracking-tight text-[#F0C88A] sm:text-5xl">
                 <CountUp value={f.value} />
               </dd>
               <dd className="relative mt-3 inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/80">{t(f.note)}</dd>
@@ -297,11 +297,11 @@ export function Figures() {
         </dl>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/85">
           <span>{t("Source: PenCom industry reports")}</span>
-          <Link to="/resources/reports/q1-2026" className={cn("inline-flex items-center gap-1.5 font-semibold text-[#F4D27A] hover:underline", focus)}>
+          <Link to="/resources/reports/q1-2026" className={cn("inline-flex items-center gap-1.5 font-semibold text-[#F0C88A] hover:underline", focus)}>
             {t("Read the Q1 2026 report")}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <Link to="/performance" className={cn("inline-flex items-center gap-1.5 font-semibold text-[#F4D27A] hover:underline", focus)}>
+          <Link to="/performance" className={cn("inline-flex items-center gap-1.5 font-semibold text-[#F0C88A] hover:underline", focus)}>
             {t("See industry performance")}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -344,7 +344,7 @@ export function HelpContact() {
                       className={cn("flex min-h-16 w-full items-center gap-4 px-5 py-4 text-left font-semibold text-[#1C4226]", focus)}
                     >
                       <span className="flex-1">{t(f.question)}</span>
-                      <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition", on ? "rotate-180 bg-[#105D1D] text-white" : "bg-gray-100 text-gray-600")}>
+                      <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition", on ? "rotate-180 bg-[#3D403D] text-white" : "bg-gray-100 text-gray-600")}>
                         <ChevronDown className="h-5 w-5" aria-hidden="true" />
                       </span>
                     </button>
@@ -372,9 +372,9 @@ export function HelpContact() {
               <button
                 type="button"
                 onClick={openChat}
-                className={cn("group flex w-full items-center gap-4 rounded-2xl bg-[#105D1D] p-5 text-left text-white transition hover:bg-[#14892A]", focus)}
+                className={cn("group flex w-full items-center gap-4 rounded-2xl bg-[#3D403D] p-5 text-left text-white transition hover:bg-[#14892A]", focus)}
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#F4D27A]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#F0C88A]">
                   <MessageCircle className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <span className="flex-1">

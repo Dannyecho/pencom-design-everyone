@@ -43,7 +43,7 @@ export function DataPanel({
         <div role="group" aria-label={`${title}: view as`} className={cn("inline-flex rounded-xl p-1", dark ? "bg-white/10" : "bg-gray-100")}>
           {(["chart", "table"] as const).map((v) => (
             <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={cn("relative inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold capitalize transition", ring, view === v ? (dark ? "text-[#105D1D]" : "text-white") : dark ? "text-white/85" : "text-gray-600")}>
-              {view === v && <motion.span layoutId={`view-${name}`} className={cn("absolute inset-0 -z-0 rounded-lg", dark ? "bg-[#F4D27A]" : "bg-[#14892A]")} transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
+              {view === v && <motion.span layoutId={`view-${name}`} className={cn("absolute inset-0 -z-0 rounded-lg", dark ? "bg-[#F0C88A]" : "bg-[#14892A]")} transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
               <span className="relative flex items-center gap-1.5">{v === "chart" ? <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" /> : <Table2 className="h-3.5 w-3.5" aria-hidden="true" />}{v}</span>
             </button>
           ))}
@@ -105,7 +105,7 @@ export function AreaChart({ data, fmt, label, dark, height = 320 }: { data: { la
   const ticks = Array.from({ length: 4 }, (_, i) => lo + ((hi - lo) * i) / 3);
   const every = Math.ceil(data.length / Math.max(2, Math.floor(W / 90)));
   const h = hover ?? data.length - 1;
-  const tone = dark ? { grid: "rgba(255,255,255,0.08)", txt: "rgba(255,255,255,0.55)", line: "#F4D27A" } : { grid: "#EDF1EC", txt: "#6B7280", line: "#14892A" };
+  const tone = dark ? { grid: "rgba(255,255,255,0.08)", txt: "rgba(255,255,255,0.55)", line: "#F0C88A" } : { grid: "#EDF1EC", txt: "#6B7280", line: "#14892A" };
 
   const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -130,7 +130,7 @@ export function AreaChart({ data, fmt, label, dark, height = 320 }: { data: { la
             </linearGradient>
             <linearGradient id={`stroke-${gid}`} x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor={dark ? "#7BC67E" : "#2E913D"} />
-              <stop offset="100%" stopColor={dark ? "#F4D27A" : "#CB9615"} />
+              <stop offset="100%" stopColor={dark ? "#F0C88A" : "#CA8D32"} />
             </linearGradient>
           </defs>
           {ticks.map((t) => (
@@ -153,7 +153,7 @@ export function AreaChart({ data, fmt, label, dark, height = 320 }: { data: { la
       {w > 0 && inView && (
         <motion.div
           aria-hidden="true"
-          className={cn("pointer-events-none absolute top-0 rounded-xl px-3 py-2 text-xs shadow-xl", dark ? "bg-white text-[#105D1D]" : "bg-[#105D1D] text-white")}
+          className={cn("pointer-events-none absolute top-0 rounded-xl px-3 py-2 text-xs shadow-xl", dark ? "bg-white text-[#105D1D]" : "bg-[#3D403D] text-white")}
           animate={{ left: Math.min(Math.max(x(h) - 60, 0), W - 130) }}
           transition={{ type: "spring", stiffness: 500, damping: 40 }}
         >
@@ -255,7 +255,7 @@ export function Columns({ data, fmt, color = "#14892A", dark, highlightLast = tr
             </motion.span>
             <motion.span
               className={cn("relative w-full max-w-[64px] overflow-hidden rounded-t-xl", d.note && "opacity-70")}
-              style={{ background: last ? `linear-gradient(180deg, #F4D27A, #CB9615)` : `linear-gradient(180deg, ${color}, ${color}cc)` }}
+              style={{ background: last ? `linear-gradient(180deg, #F0C88A, #CA8D32)` : `linear-gradient(180deg, ${color}, ${color}cc)` }}
               initial={{ height: 0 }} animate={{ height: inView ? `${Math.max(4, hgt * 0.78)}%` : 0 }} transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : i * 0.08, ease }}
             >
               <span aria-hidden="true" className="absolute inset-0 -translate-y-full bg-gradient-to-b from-white/30 to-transparent transition duration-700 group-hover:translate-y-0" />

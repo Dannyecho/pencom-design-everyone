@@ -6,7 +6,7 @@ export default function NotFound() {
       <p className="font-mono text-7xl font-bold text-[#8A6100]">404</p>
       <h1 className="mt-4 text-3xl font-bold">We can’t find that page</h1>
       <p className="mx-auto mt-3 max-w-md text-gray-700">The address may be mistyped, or the page may have moved.</p>
-      <Link href="/" className="mt-8 inline-flex min-h-12 items-center rounded-xl bg-[#105D1D] px-5 font-semibold text-white hover:bg-[#14892A]">
+      <Link href="/" className="mt-8 inline-flex min-h-12 items-center rounded-xl bg-[#3D403D] px-5 font-semibold text-white hover:bg-[#14892A]">
         Go to the home page
       </Link>
     </section>

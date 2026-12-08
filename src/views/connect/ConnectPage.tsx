@@ -94,18 +94,18 @@ function Hero({ go }: { go: (id: string, topic?: TopicId) => void }) {
                 type="button"
                 onClick={() => go(a.id, a.topic)}
                 className={cn(
-                  "group flex h-full w-full flex-col items-start gap-3 rounded-2xl bg-white/85 p-4 text-left ring-1 ring-black/5 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-[#105D1D] hover:text-white hover:shadow-[0_24px_40px_-24px_rgba(16,93,29,0.8)] sm:flex-row sm:items-center",
+                  "group flex h-full w-full flex-col items-start gap-3 rounded-2xl bg-white/85 p-4 text-left ring-1 ring-black/5 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-[#3D403D] hover:text-white hover:shadow-[0_24px_40px_-24px_rgba(16,93,29,0.8)] sm:flex-row sm:items-center",
                   focus,
                 )}
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F5E9] text-[#117F21] transition group-hover:bg-[#F4D27A] group-hover:text-[#1A1206]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F5E9] text-[#117F21] transition group-hover:bg-[#F0C88A] group-hover:text-[#1A1206]">
                   <a.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold leading-snug">{a.title}</span>
                   <span className="mt-0.5 block text-sm text-gray-500 transition group-hover:text-white/85">{a.body}</span>
                 </span>
-                <ArrowRight className="hidden h-4 w-4 shrink-0 text-gray-500 transition group-hover:translate-x-1 group-hover:text-[#F4D27A] sm:block" aria-hidden="true" />
+                <ArrowRight className="hidden h-4 w-4 shrink-0 text-gray-500 transition group-hover:translate-x-1 group-hover:text-[#F0C88A] sm:block" aria-hidden="true" />
               </button>
             </motion.li>
           ))}
@@ -114,8 +114,8 @@ function Hero({ go }: { go: (id: string, topic?: TopicId) => void }) {
       aside={
         <FramedPanel>
           <div className="relative overflow-hidden bg-gradient-to-br from-[#105D1D] to-[#14892A] px-6 pb-6 pt-6 text-white sm:px-7">
-            <span aria-hidden="true" className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-[#F4D27A]/20 blur-2xl" />
-            <p className="relative text-xs font-bold uppercase tracking-[0.18em] text-[#F4D27A]">National Pension Commission</p>
+            <span aria-hidden="true" className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-[#F0C88A]/20 blur-2xl" />
+            <p className="relative text-xs font-bold uppercase tracking-[0.18em] text-[#F0C88A]">National Pension Commission</p>
             <p className="relative mt-2 text-2xl font-bold leading-tight">Talk to us directly</p>
             <p className="relative mt-1 text-sm text-white/90">Call, email or visit the head office in Abuja.</p>
           </div>
@@ -159,7 +159,7 @@ function Hero({ go }: { go: (id: string, topic?: TopicId) => void }) {
             <button
               type="button"
               onClick={() => document.getElementById("chat-trigger")?.click()}
-              className={cn("inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#CB9615] font-semibold text-[#1A1206] transition hover:bg-[#E0AA22]", focus)}
+              className={cn("inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#CA8D32] font-semibold text-[#1A1206] transition hover:bg-[#D69B45]", focus)}
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" /> Chat with PenCom Assistant
             </button>
@@ -167,7 +167,7 @@ function Hero({ go }: { go: (id: string, topic?: TopicId) => void }) {
             <ul className="mt-2 flex flex-wrap gap-2">
               {social.map((s) => (
                 <li key={s.name}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className={cn("inline-flex min-h-9 items-center rounded-full bg-[#F6F8F3] px-3 text-xs font-semibold text-[#105D1D] ring-1 ring-black/5 transition hover:bg-[#105D1D] hover:text-white", focus)}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className={cn("inline-flex min-h-9 items-center rounded-full bg-[#F6F8F3] px-3 text-xs font-semibold text-[#105D1D] ring-1 ring-black/5 transition hover:bg-[#3D403D] hover:text-white", focus)}>
                     {s.name}
                     <span className="sr-only"> {s.handle} (opens in a new tab)</span>
                   </a>

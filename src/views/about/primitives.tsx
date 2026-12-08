@@ -87,20 +87,20 @@ export function SectionHeading({
       <span
         className={cn(
           "relative inline-flex items-center gap-2.5 overflow-hidden rounded-full py-1 pl-1 pr-4 text-[11px] font-bold uppercase tracking-[0.18em] ring-1 backdrop-blur",
-          dark ? "bg-white/[0.08] text-[#F4D27A] ring-white/15" : "bg-[#E8F5E9]/80 text-[#105D1D] ring-[#14892A]/15",
+          dark ? "bg-white/[0.08] text-[#F0C88A] ring-white/15" : "bg-[#E8F5E9]/80 text-[#105D1D] ring-[#14892A]/15",
         )}
       >
         <span
           aria-hidden="true"
           className={cn(
             "relative flex h-6 w-6 items-center justify-center rounded-full",
-            dark ? "bg-gradient-to-br from-[#F4D27A] to-[#CB9615]" : "bg-gradient-to-br from-[#36A045] to-[#105D1D]",
+            dark ? "bg-gradient-to-br from-[#F0C88A] to-[#CA8D32]" : "bg-gradient-to-br from-[#36A045] to-[#105D1D]",
           )}
         >
-          <span className={cn("h-2 w-2 rounded-full", dark ? "bg-[#11421A]" : "bg-[#F4D27A]")} />
+          <span className={cn("h-2 w-2 rounded-full", dark ? "bg-[#11421A]" : "bg-[#F0C88A]")} />
           {!reduce && (
             <motion.span
-              className={cn("absolute inset-0 rounded-full", dark ? "bg-[#F4D27A]" : "bg-[#2E913D]")}
+              className={cn("absolute inset-0 rounded-full", dark ? "bg-[#F0C88A]" : "bg-[#2E913D]")}
               initial={{ scale: 1, opacity: 0.5 }}
               whileInView={{ scale: 1.9, opacity: 0 }}
               viewport={view}
@@ -136,8 +136,8 @@ export function SectionHeading({
               className={cn(
                 "relative z-10 bg-clip-text text-transparent",
                 dark
-                  ? "bg-gradient-to-r from-[#F4D27A] via-[#E9B949] to-[#CB9615]"
-                  : "bg-gradient-to-r from-[#14892A] via-[#36A045] to-[#CB9615]",
+                  ? "bg-gradient-to-r from-[#F0C88A] via-[#E9B949] to-[#CA8D32]"
+                  : "bg-gradient-to-r from-[#14892A] via-[#36A045] to-[#CA8D32]",
               )}
             >
               {hl}
@@ -146,8 +146,8 @@ export function SectionHeading({
             <svg aria-hidden="true" viewBox="0 0 200 14" preserveAspectRatio="none" className="absolute -bottom-2.5 left-0 h-3.5 w-full overflow-visible">
               <defs>
                 <linearGradient id={`ul-${gid}`} x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0%" stopColor={dark ? "#F4D27A" : "#2E913D"} />
-                  <stop offset="100%" stopColor="#CB9615" />
+                  <stop offset="0%" stopColor={dark ? "#F0C88A" : "#2E913D"} />
+                  <stop offset="100%" stopColor="#CA8D32" />
                 </linearGradient>
               </defs>
               <motion.path
@@ -172,7 +172,7 @@ export function SectionHeading({
           aria-hidden="true"
           className={cn(
             "mt-5 block h-1.5 w-16 rounded-full bg-gradient-to-r",
-            dark ? "from-[#F4D27A] to-[#CB9615]" : "from-[#14892A] to-[#CB9615]",
+            dark ? "from-[#F0C88A] to-[#CA8D32]" : "from-[#14892A] to-[#CA8D32]",
             center ? "mx-auto origin-center" : "origin-left",
           )}
           initial={{ scaleX: reduce ? 1 : 0 }}
@@ -237,7 +237,7 @@ export function CountUp({ value, className, duration = 1.8 }: { value: string; c
 export function Spotlight({
   children,
   className,
-  color = "rgba(203,150,21,0.18)",
+  color = "rgba(202,141,50,0.18)",
   size = 420,
   style,
 }: {

@@ -204,7 +204,7 @@ export const heroSlides = [
 export const quickActions = [
   { label: "Check Pension Status", icon: "Search", href: "/services", color: "#117F21" },
   { label: "Find Your PFA", icon: "Users", href: "/operators#pfas", color: "#2E913D" },
-  { label: "Download Forms", icon: "Download", href: "/resources#downloads", color: "#CB9615" },
+  { label: "Download Forms", icon: "Download", href: "/resources#downloads", color: "#CA8D32" },
   { label: "Pension Calculator", icon: "Calculator", href: "/services#calculator", color: "#1E88E5" },
 ];
 

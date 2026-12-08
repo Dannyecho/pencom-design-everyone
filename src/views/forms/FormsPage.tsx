@@ -106,7 +106,7 @@ export default function FormsPage() {
           { label: "Updated", value: "May 2026" },
         ]}
         actions={<>
-          <button type="button" onClick={() => jump("checklists")} className={cn("inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#CB9615] px-5 font-semibold text-[#1A1206] shadow-[0_15px_40px_-15px_rgba(203,150,21,0.9)] hover:bg-[#E0AA22]", ring)}><ClipboardCheck className="h-4 w-4" aria-hidden="true" /> Start a checklist</button>
+          <button type="button" onClick={() => jump("checklists")} className={cn("inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#CA8D32] px-5 font-semibold text-[#1A1206] shadow-[0_15px_40px_-15px_rgba(202,141,50,0.9)] hover:bg-[#D69B45]", ring)}><ClipboardCheck className="h-4 w-4" aria-hidden="true" /> Start a checklist</button>
           <button type="button" onClick={() => jump("forms")} className={cn("inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 font-semibold text-[#105D1D] ring-1 ring-black/10 hover:ring-[#14892A]", ring)}><FileText className="h-4 w-4" aria-hidden="true" /> Download forms</button>
         </>}
       />
@@ -140,13 +140,13 @@ export default function FormsPage() {
                   const n = (ticks[l.id] ?? []).length;
                   return (
                     <motion.li key={l.id} layout={!reduce} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}>
-                      <button type="button" onClick={() => setSel(l.id)} aria-pressed={on} className={cn("group flex w-full items-center gap-3 rounded-2xl p-3 text-left transition", ring, on ? "bg-[#105D1D] text-white shadow-lg" : "bg-white ring-1 ring-gray-200 hover:ring-[#14892A]/40")}>
-                        <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold", on ? "bg-[#F4D27A] text-[#105D1D]" : "bg-[#E8F5E9] text-[#117F21]")}>{n === l.items.length ? <Check className="h-5 w-5" aria-hidden="true" /> : l.items.length}</span>
+                      <button type="button" onClick={() => setSel(l.id)} aria-pressed={on} className={cn("group flex w-full items-center gap-3 rounded-2xl p-3 text-left transition", ring, on ? "bg-[#3D403D] text-white shadow-lg" : "bg-white ring-1 ring-gray-200 hover:ring-[#14892A]/40")}>
+                        <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold", on ? "bg-[#F0C88A] text-[#105D1D]" : "bg-[#E8F5E9] text-[#117F21]")}>{n === l.items.length ? <Check className="h-5 w-5" aria-hidden="true" /> : l.items.length}</span>
                         <span className="min-w-0 flex-1">
                           <span className="block font-semibold leading-snug">{l.title}</span>
                           <span className={cn("block text-xs", on ? "text-white/85" : "text-gray-500")}>{l.who.join(" · ")}{n > 0 && ` · ${n} of ${l.items.length} ready`}</span>
                         </span>
-                        <ArrowRight className={cn("h-4 w-4 shrink-0 transition", on ? "text-[#F4D27A]" : "text-gray-500 group-hover:translate-x-1 group-hover:text-[#117F21]")} aria-hidden="true" />
+                        <ArrowRight className={cn("h-4 w-4 shrink-0 transition", on ? "text-[#F0C88A]" : "text-gray-500 group-hover:translate-x-1 group-hover:text-[#117F21]")} aria-hidden="true" />
                       </button>
                     </motion.li>
                   );
@@ -160,14 +160,14 @@ export default function FormsPage() {
                       <div className="relative h-20 w-20 shrink-0">
                         <svg viewBox="0 0 72 72" className="h-full w-full -rotate-90" aria-hidden="true">
                           <circle cx="36" cy="36" r={R} fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="7" />
-                          <motion.circle cx="36" cy="36" r={R} fill="none" stroke="#F4D27A" strokeWidth="7" strokeLinecap="round" strokeDasharray={C} animate={{ strokeDashoffset: C * (1 - pct / 100) }} transition={{ duration: 0.6, ease }} />
+                          <motion.circle cx="36" cy="36" r={R} fill="none" stroke="#F0C88A" strokeWidth="7" strokeLinecap="round" strokeDasharray={C} animate={{ strokeDashoffset: C * (1 - pct / 100) }} transition={{ duration: 0.6, ease }} />
                         </svg>
                         <span className="absolute inset-0 flex items-center justify-center font-display text-lg font-bold" aria-live="polite">{pct}%</span>
                       </div>
                       <div className="min-w-0">
                         <h3 id="cl-cur" className="text-xl font-bold leading-snug">{cur.title}</h3>
                         <p className="mt-1 text-sm text-white/85">{cur.std.dept}</p>
-                        {cur.std.time && <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold"><Clock className="h-3.5 w-3.5 text-[#F4D27A]" aria-hidden="true" />PenCom’s service standard: {cur.std.time}</p>}
+                        {cur.std.time && <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold"><Clock className="h-3.5 w-3.5 text-[#F0C88A]" aria-hidden="true" />PenCom’s service standard: {cur.std.time}</p>}
                       </div>
                     </div>
                     <ul className="divide-y divide-gray-100">
@@ -187,7 +187,7 @@ export default function FormsPage() {
                       })}
                     </ul>
                     <div className="flex flex-wrap gap-2 border-t border-gray-100 p-5">
-                      <button type="button" onClick={printList} className={cn("inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#14892A] px-4 text-sm font-semibold text-white hover:bg-[#105D1D]", ring)}><Printer className="h-4 w-4" aria-hidden="true" /> Print checklist</button>
+                      <button type="button" onClick={printList} className={cn("inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#14892A] px-4 text-sm font-semibold text-white hover:bg-[#3D403D]", ring)}><Printer className="h-4 w-4" aria-hidden="true" /> Print checklist</button>
                       <button type="button" onClick={() => setTicks((t) => ({ ...t, [cur.id]: [] }))} disabled={!done.length} className={cn("inline-flex min-h-11 items-center gap-2 rounded-xl border border-gray-300 px-4 text-sm font-semibold text-gray-700 hover:border-[#14892A] disabled:opacity-40", ring)}><RotateCcw className="h-4 w-4" aria-hidden="true" /> Start again</button>
                       <Link to="/about/service-charter#standards" className={cn("ml-auto inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#117F21] hover:underline", ring)}>See it in the Service Charter <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                     </div>
@@ -235,9 +235,9 @@ export default function FormsPage() {
           </ul>
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
             <VerifyNote>Checklists reproduce the documentation requirements in the revised Service Charter (May 2026). Your PFA or the relevant PenCom department may ask for more in particular cases.</VerifyNote>
-            <Link to="/services#portals" className={cn("group flex items-center justify-between gap-4 rounded-3xl bg-[#105D1D] p-6 text-white", ring)}>
+            <Link to="/services#portals" className={cn("group flex items-center justify-between gap-4 rounded-3xl bg-[#3D403D] p-6 text-white", ring)}>
               <span><span className="block font-bold">Applying online?</span><span className="block text-sm text-white/85">Find the right portal: eHub, PCRS, PENCAP and more</span></span>
-              <ArrowRight className="h-5 w-5 text-[#F4D27A] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <ArrowRight className="h-5 w-5 text-[#F0C88A] transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
         </div>

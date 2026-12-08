@@ -72,9 +72,9 @@ export function LatestRail({ onOpen }: { onOpen: (id: string) => void }) {
                   : "bg-white ring-1 ring-black/10 hover:shadow-[0_24px_50px_-24px_rgba(16,93,29,0.4)]",
               )}
             >
-              {i === 0 && <span aria-hidden="true" className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#F4D27A]/20 blur-3xl" />}
+              {i === 0 && <span aria-hidden="true" className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#F0C88A]/20 blur-3xl" />}
               <span className="relative flex items-center justify-between text-xs">
-                <span className={cn("rounded-full px-2.5 py-0.5 font-bold uppercase tracking-wider", i === 0 ? "bg-white/15 text-[#F4D27A]" : typeStyle[d.type].chip)}>
+                <span className={cn("rounded-full px-2.5 py-0.5 font-bold uppercase tracking-wider", i === 0 ? "bg-white/15 text-[#F0C88A]" : typeStyle[d.type].chip)}>
                   {d.type}
                 </span>
                 <span className={cn("font-mono", i === 0 ? "text-white/85" : "text-gray-500")}>{fmtDate(d.date)}</span>
@@ -82,7 +82,7 @@ export function LatestRail({ onOpen }: { onOpen: (id: string) => void }) {
               <span className={cn("relative mt-5 line-clamp-4 text-lg font-bold leading-snug", i === 0 ? "text-white" : "text-[#164D20] group-hover:text-[#117F21]")}>
                 {d.title}
               </span>
-              <span className={cn("relative mt-auto flex items-center gap-2 pt-5 text-sm font-semibold", i === 0 ? "text-[#F4D27A]" : "text-[#117F21]")}>
+              <span className={cn("relative mt-auto flex items-center gap-2 pt-5 text-sm font-semibold", i === 0 ? "text-[#F0C88A]" : "text-[#117F21]")}>
                 Read details
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </span>
@@ -170,7 +170,7 @@ export function ActSpotlight({ set }: { set: (p: Partial<Filters>) => void }) {
   const p = provisions.find((x) => x.id === tab)!;
 
   return (
-    <section id="act" aria-labelledby="act-title" className="relative isolate scroll-mt-[160px] overflow-hidden bg-[#105D1D] py-20 text-white sm:py-28">
+    <section id="act" aria-labelledby="act-title" className="relative isolate scroll-mt-[160px] overflow-hidden bg-[#3D403D] py-20 text-white sm:py-28">
       <div aria-hidden="true" className="absolute -left-32 top-1/3 -z-10 h-[480px] w-[480px] rounded-full bg-[#14892A]/40 blur-[150px]" />
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeading
@@ -182,12 +182,12 @@ export function ActSpotlight({ set }: { set: (p: Partial<Filters>) => void }) {
           intro="The Act sets up the Contributory Pension Scheme and the Commission. Here is what it means for you."
           action={
             <motion.div {...reveal} className="flex flex-wrap items-center gap-4 rounded-2xl bg-white/[0.07] p-4 ring-1 ring-white/15">
-            <Landmark className="h-10 w-10 text-[#F4D27A]" aria-hidden="true" />
+            <Landmark className="h-10 w-10 text-[#F0C88A]" aria-hidden="true" />
             <div>
               <p className="text-sm font-semibold">Signed into law</p>
-              <p className="text-2xl font-black text-[#F4D27A]">1 July 2014</p>
+              <p className="text-2xl font-black text-[#F0C88A]">1 July 2014</p>
             </div>
-            <Link to="/regulations/pension-reform-act" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CB9615] px-4 text-sm font-semibold text-[#1A1206] transition hover:bg-[#E0AA22] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">Read the full Act →</Link>
+            <Link to="/regulations/pension-reform-act" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CA8D32] px-4 text-sm font-semibold text-[#1A1206] transition hover:bg-[#D69B45] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">Read the full Act →</Link>
           </motion.div>
           }
         />
@@ -220,7 +220,7 @@ export function ActSpotlight({ set }: { set: (p: Partial<Filters>) => void }) {
                   )}
                 >
                   {on && (
-                    <motion.span layoutId="act-pill" className="absolute inset-0 -z-10 rounded-2xl bg-gradient-to-r from-[#F4D27A] to-[#E9B949]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                    <motion.span layoutId="act-pill" className="absolute inset-0 -z-10 rounded-2xl bg-gradient-to-r from-[#F0C88A] to-[#E9B949]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
                   )}
                   <x.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                   {x.tab}
@@ -264,13 +264,13 @@ export function ActSpotlight({ set }: { set: (p: Partial<Filters>) => void }) {
                       set({ q: p.q, types: [], years: [], who: [], subjects: [], status: "" });
                       document.getElementById("library")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
                     }}
-                    className="group mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 px-4 text-sm font-semibold transition hover:border-[#F4D27A] hover:text-[#F4D27A] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]"
+                    className="group mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 px-4 text-sm font-semibold transition hover:border-[#F0C88A] hover:text-[#F0C88A] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]"
                   >
                     Related regulations and circulars
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </button>
                 </div>
-                <div className="flex flex-col justify-center rounded-2xl bg-gradient-to-br from-[#F4D27A] to-[#CB9615] p-6 text-[#1A1206]">
+                <div className="flex flex-col justify-center rounded-2xl bg-gradient-to-br from-[#F0C88A] to-[#CA8D32] p-6 text-[#1A1206]">
                   <CountUp value={p.stat.value} className="text-6xl font-black tracking-tight" />
                   <p className="mt-2 text-sm font-semibold leading-snug">{p.stat.label}</p>
                 </div>
@@ -341,7 +341,7 @@ export function Compliance({ set }: { set: (p: Partial<Filters>) => void }) {
                     cy="60"
                     r={R}
                     fill="none"
-                    stroke={pct === 1 ? "#14892A" : "#CB9615"}
+                    stroke={pct === 1 ? "#14892A" : "#CA8D32"}
                     strokeWidth="10"
                     strokeLinecap="round"
                     strokeDasharray={C}
@@ -411,7 +411,7 @@ export function Compliance({ set }: { set: (p: Partial<Filters>) => void }) {
                   to="/services#pcc"
                   className={cn(
                     "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]",
-                    pct === 1 ? "bg-white text-[#105D1D]" : "bg-[#14892A] text-white hover:bg-[#105D1D]",
+                    pct === 1 ? "bg-white text-[#105D1D]" : "bg-[#14892A] text-white hover:bg-[#3D403D]",
                   )}
                 >
                   Get your PCC <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -422,8 +422,8 @@ export function Compliance({ set }: { set: (p: Partial<Filters>) => void }) {
 
           <div className="space-y-6 lg:col-span-4">
             {/* Operators */}
-            <Spotlight color="rgba(244,210,122,0.2)" className="rounded-3xl bg-gradient-to-br from-[#105D1D] via-[#105D1D] to-[#14892A] p-6 text-white sm:p-7">
-              <p className="relative flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">
+            <Spotlight color="rgba(240,200,138,0.2)" className="rounded-3xl bg-gradient-to-br from-[#105D1D] via-[#105D1D] to-[#14892A] p-6 text-white sm:p-7">
+              <p className="relative flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F0C88A]">
                 <KeyRound className="h-4 w-4" aria-hidden="true" /> For licensed operators
               </p>
               <h3 className="relative mt-2 text-xl font-bold">The rules that apply to you</h3>
@@ -436,7 +436,7 @@ export function Compliance({ set }: { set: (p: Partial<Filters>) => void }) {
                         set({ q: "", types: [], years: [], who: [], subjects: [], status: "", ...o.patch });
                         document.getElementById("library")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
                       }}
-                      className="group flex min-h-12 w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 text-left text-sm font-semibold transition hover:border-[#F4D27A]/50 hover:bg-white/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]"
+                      className="group flex min-h-12 w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 text-left text-sm font-semibold transition hover:border-[#F0C88A]/50 hover:bg-white/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]"
                     >
                       <span className="flex-1">{o.label}</span>
                       <span className="rounded-full bg-white/15 px-2 py-0.5 font-mono text-xs">{o.n}</span>
@@ -492,7 +492,7 @@ export function Policies() {
           {items.map((it, i) => (
             <motion.div key={it.title} {...reveal} transition={{ ...reveal.transition, delay: i * 0.1 }}>
               <Spotlight
-                color={it.tone === "green" ? "rgba(20,137,42,0.12)" : "rgba(203,150,21,0.16)"}
+                color={it.tone === "green" ? "rgba(20,137,42,0.12)" : "rgba(202,141,50,0.16)"}
                 className="h-full rounded-3xl border border-gray-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(16,93,29,0.35)]"
               >
                 <span className={cn("flex h-14 w-14 items-center justify-center rounded-2xl", it.tone === "green" ? "bg-[#E8F5E9] text-[#117F21]" : "bg-[#FFF8E1] text-[#8A6100]")}>

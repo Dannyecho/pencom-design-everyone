@@ -56,7 +56,7 @@ export function Overview() {
               <li key={m.title}>
                 <Rise delay={i * 0.06} className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-black/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(22,77,32,0.5)]">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#117F21] transition duration-500 group-hover:bg-[#105D1D] group-hover:text-white">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#117F21] transition duration-500 group-hover:bg-[#3D403D] group-hover:text-white">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
                     <span className="font-mono text-sm font-semibold text-gray-500 transition group-hover:text-[#8A6100]">0{i + 1}</span>
@@ -81,16 +81,16 @@ export function MissionValues() {
       <div className="mx-auto max-w-7xl">
         <Headline id="mission-title" n="02" kicker="What drives us" title="The purpose behind every decision" mark="every decision" />
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <Rise className="relative overflow-hidden rounded-[2rem] bg-[#105D1D] p-7 text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:p-10 lg:col-span-7">
+          <Rise className="relative overflow-hidden rounded-[2rem] bg-[#3D403D] p-7 text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:p-10 lg:col-span-7">
             <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#14892A] blur-3xl" />
             <Quote aria-hidden="true" className="absolute right-6 top-6 h-16 w-16 text-white/10" />
-            <p className="relative flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#F4D27A]">
+            <p className="relative flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#F0C88A]">
               <Target className="h-4 w-4" aria-hidden="true" />
               Our mission
             </p>
             <p className="relative mt-6 text-2xl font-semibold leading-snug sm:text-[1.75rem]">{mission}</p>
           </Rise>
-          <Rise delay={0.08} className="relative overflow-hidden rounded-[2rem] bg-[#FFF8E1] p-7 ring-1 ring-[#CB9615]/20 sm:p-10 lg:col-span-5">
+          <Rise delay={0.08} className="relative overflow-hidden rounded-[2rem] bg-[#FFF8E1] p-7 ring-1 ring-[#CA8D32]/20 sm:p-10 lg:col-span-5">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#8A6305]">
               <Compass className="h-4 w-4" aria-hidden="true" />
               Our vision
@@ -108,7 +108,7 @@ export function MissionValues() {
             return (
               <li key={v.title}>
                 <Rise delay={i * 0.05} className="group h-full rounded-3xl bg-white p-5 ring-1 ring-black/10 transition duration-300 hover:-translate-y-1 hover:ring-[#14892A]/30 sm:p-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF2CC] text-[#7A5200] transition group-hover:bg-[#CB9615] group-hover:text-white">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF2CC] text-[#7A5200] transition group-hover:bg-[#CA8D32] group-hover:text-white">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h4 className="mt-4 font-bold">{v.title}</h4>
@@ -145,11 +145,11 @@ export function History() {
         <ol ref={list} className="relative mt-12 space-y-6 pl-10 sm:pl-14">
           {/* track + progress line that fills as you scroll */}
           <span aria-hidden="true" className="absolute bottom-2 left-[15px] top-2 w-[3px] rounded-full bg-[#1C4226]/10 sm:left-[23px]" />
-          <motion.span aria-hidden="true" style={{ scaleY: reduce ? 1 : grow }} className="absolute bottom-2 left-[15px] top-2 w-[3px] origin-top rounded-full bg-gradient-to-b from-[#14892A] to-[#CB9615] sm:left-[23px]" />
+          <motion.span aria-hidden="true" style={{ scaleY: reduce ? 1 : grow }} className="absolute bottom-2 left-[15px] top-2 w-[3px] origin-top rounded-full bg-gradient-to-b from-[#14892A] to-[#CA8D32] sm:left-[23px]" />
           {chapters.map((c) => (
             <li key={c.id} id={c.id} className="relative scroll-mt-[170px]">
               <span aria-hidden="true" className="absolute -left-10 top-6 flex h-[33px] w-[33px] items-center justify-center rounded-full bg-white ring-[3px] ring-[#14892A] sm:-left-14 sm:h-[49px] sm:w-[49px]">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#CB9615] sm:h-3 sm:w-3" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#CA8D32] sm:h-3 sm:w-3" />
               </span>
               <Rise className="grid grid-cols-1 gap-5 rounded-3xl bg-white p-6 ring-1 ring-black/10 sm:p-7 lg:grid-cols-12 lg:gap-8">
                 <div className="lg:col-span-3">
@@ -198,7 +198,7 @@ function Person({ exec, onSelect, size = "md", dark = false }: { exec: Exec; onS
     >
       <img src={exec.image} alt="" className={cn("shrink-0 rounded-xl object-cover object-top ring-2", size === "lg" ? "h-16 w-16" : "h-12 w-12", dark ? "ring-white/30" : "ring-white")} loading="lazy" />
       <span className="min-w-0">
-        <span className={cn("block text-xs font-bold uppercase tracking-[0.12em]", dark ? "text-[#F4D27A]" : "text-[#117F21]")}>{exec.title.replace("Commissioner, ", "")}</span>
+        <span className={cn("block text-xs font-bold uppercase tracking-[0.12em]", dark ? "text-[#F0C88A]" : "text-[#117F21]")}>{exec.title.replace("Commissioner, ", "")}</span>
         <span className={cn("block font-bold leading-snug group-hover:underline", dark ? "text-white" : "text-[#1C4226]")}>{exec.name}</span>
       </span>
     </button>
@@ -222,7 +222,7 @@ export function Structure({ onSelect }: { onSelect: (id: string) => void }) {
         <div className="mt-10 flex flex-col items-center">
           <Rise className="rounded-full bg-white px-5 py-2 text-sm font-bold uppercase tracking-[0.16em] text-[#105D1D] ring-1 ring-black/10">Board of the Commission</Rise>
           <span aria-hidden="true" className="h-6 w-[2px] bg-[#1C4226]/15" />
-          <Rise className="w-full max-w-md rounded-[1.75rem] bg-[#105D1D] p-3 text-white shadow-[0_30px_60px_-30px_rgba(22,77,32,0.7)]">
+          <Rise className="w-full max-w-md rounded-[1.75rem] bg-[#3D403D] p-3 text-white shadow-[0_30px_60px_-30px_rgba(22,77,32,0.7)]">
             <Person exec={dg} onSelect={onSelect} size="lg" dark />
             <ul className="mt-2 flex flex-wrap gap-1.5 px-2 pb-1">
               {dgOffices.map((o) => (
@@ -302,7 +302,7 @@ export function Leadership({ onSelect }: { onSelect: (id: string) => void }) {
                 <span className="inline-flex rounded-full bg-[#FFD84D] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#12331C]">{dg.title}</span>
                 <span className="mt-3 block text-2xl font-bold sm:text-3xl">{dg.name}</span>
                 <span className="mt-2 block max-w-md text-white/80">{dg.bio}</span>
-                <span className="mt-4 inline-flex items-center gap-1.5 font-semibold text-[#F4D27A]">
+                <span className="mt-4 inline-flex items-center gap-1.5 font-semibold text-[#F0C88A]">
                   View profile
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
@@ -405,9 +405,9 @@ export function ProfileDialog({ id, onClose }: { id: string | null; onClose: () 
 export function Charter() {
   return (
     <section id="charter" aria-labelledby="charter-title" className={cn(sectionCls, "pb-24")}>
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#105D1D] p-6 text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:p-10">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#3D403D] p-6 text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:p-10">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#14892A] blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-[#CB9615]/30 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-[#CA8D32]/30 blur-3xl" />
         <div className="relative">
           <Headline
             id="charter-title"
@@ -419,7 +419,7 @@ export function Charter() {
             dark
             action={
               <div className="flex flex-wrap gap-3">
-                <Link to="/about/service-charter" className={cn("group inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#F4D27A] px-5 font-semibold text-[#1A1206] transition hover:bg-white", focus)}>
+                <Link to="/about/service-charter" className={cn("group inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#F0C88A] px-5 font-semibold text-[#1A1206] transition hover:bg-white", focus)}>
                   Read the full charter
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
@@ -434,7 +434,7 @@ export function Charter() {
             {charter.map((c, i) => (
               <li key={c.label}>
                 <Rise delay={i * 0.05} className="h-full rounded-3xl bg-white/10 p-5 ring-1 ring-white/15 transition hover:bg-white/15">
-                  <Clock className="h-5 w-5 text-[#F4D27A]" aria-hidden="true" />
+                  <Clock className="h-5 w-5 text-[#F0C88A]" aria-hidden="true" />
                   <p className="mt-3">
                     <span className="font-mono text-3xl font-bold sm:text-4xl">{c.value}</span> <span className="text-sm text-white/90">{c.unit}</span>
                   </p>
@@ -462,7 +462,7 @@ export function Charter() {
           ))}
         </ul>
         <div className="lg:col-span-2 lg:text-right">
-          <Link to="/connect#zonal-offices" className={cn("group inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#105D1D] px-4 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
+          <Link to="/connect#zonal-offices" className={cn("group inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#3D403D] px-4 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
             Find an office
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>

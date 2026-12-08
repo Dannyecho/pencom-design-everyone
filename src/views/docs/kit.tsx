@@ -51,7 +51,7 @@ export function Mark({ text, q }: { text: string; q: string }) {
 export function ReadingBar() {
   const { scrollYProgress } = useScroll();
   const x = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
-  return <motion.div aria-hidden="true" style={{ scaleX: x }} className="fixed inset-x-0 top-[calc(var(--hdr-h)+var(--strip-h))] z-30 h-[3px] origin-left bg-gradient-to-r from-[#14892A] via-[#36A045] to-[#CB9615] print:hidden" />;
+  return <motion.div aria-hidden="true" style={{ scaleX: x }} className="fixed inset-x-0 top-[calc(var(--hdr-h)+var(--strip-h))] z-30 h-[3px] origin-left bg-gradient-to-r from-[#14892A] via-[#36A045] to-[#CA8D32] print:hidden" />;
 }
 
 export function DocHero({
@@ -75,7 +75,7 @@ export function DocHero({
           animate={reduce ? undefined : { x: [0, 60, 0], y: [0, 40, 0] }}
           transition={{ duration: 18, repeat: 2, ease: "easeInOut" }}
         />
-        <div className="absolute -right-32 top-24 h-[28rem] w-[28rem] rounded-full bg-[#F8E2A8]/70 blur-[110px]" />
+        <div className="absolute -right-32 top-24 h-[28rem] w-[28rem] rounded-full bg-white/70 blur-[110px]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(16,93,29,0.08)_1px,transparent_0)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
       </div>
       <div className="mx-auto max-w-7xl px-4 pb-14 pt-8 sm:pt-10">
@@ -105,13 +105,13 @@ export function DocHero({
               {title}
             </motion.h1>
             <svg aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" className="mt-3 h-3 w-40 print:hidden">
-              <motion.path d="M2 12 C 80 2, 200 2, 298 9" fill="none" stroke="#CB9615" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.4, ease }} />
+              <motion.path d="M2 12 C 80 2, 200 2, 298 9" fill="none" stroke="#CA8D32" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.4, ease }} />
             </svg>
             {lead && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-700">{lead}</motion.div>}
             {actions && <motion.div initial={{ opacity: 0, y: reduce ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="mt-8 flex flex-wrap gap-3 print:hidden">{actions}</motion.div>}
           </div>
           <motion.div initial={{ opacity: 0, y: reduce ? 0 : 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7, ease }} className="relative lg:col-span-4">
-            <div aria-hidden="true" className="absolute -inset-2 -z-10 translate-x-2 translate-y-2 rounded-[1.8rem] bg-[#105D1D] print:hidden" />
+            <div aria-hidden="true" className="absolute -inset-2 -z-10 translate-x-2 translate-y-2 rounded-[1.8rem] bg-[#3D403D] print:hidden" />
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.6rem] bg-black/5 shadow-[0_30px_60px_-30px_rgba(22,77,32,0.6)] ring-1 ring-black/5">
               {meta.map((m) => (
                 <div key={m.label} className="bg-white p-4">
@@ -128,7 +128,7 @@ export function DocHero({
 }
 
 export function PrimaryBtn({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
-  const cls = cn("group inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#CB9615] px-5 font-semibold text-[#1A1206] shadow-[0_15px_40px_-15px_rgba(203,150,21,0.9)] transition hover:bg-[#E0AA22]", ring);
+  const cls = cn("group inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#CA8D32] px-5 font-semibold text-[#1A1206] shadow-[0_15px_40px_-15px_rgba(202,141,50,0.9)] transition hover:bg-[#D69B45]", ring);
   return external ? <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{children}<span className="sr-only"> (opens in a new tab)</span></a> : <Link to={href} className={cls}>{children}</Link>;
 }
 export function GhostBtn({ onClick, children, href }: { onClick?: () => void; children: ReactNode; href?: string }) {
@@ -211,11 +211,11 @@ export function PdfCard({ href, title, meta }: { href: string; title: string; me
         <FileText className="h-6 w-6" aria-hidden="true" /><span className="text-[10px] font-black">PDF</span>
       </span>
       <span className="relative min-w-0 flex-1">
-        <span className="block text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">Official signed copy</span>
+        <span className="block text-xs font-bold uppercase tracking-[0.16em] text-[#F0C88A]">Official signed copy</span>
         <span className="mt-1 block font-semibold leading-snug">{title}</span>
         <span className="mt-0.5 block text-sm text-white/85">{meta}</span>
       </span>
-      <span className="relative hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#CB9615] text-[#1A1206] transition group-hover:scale-110 sm:flex"><Download className="h-5 w-5" aria-hidden="true" /></span>
+      <span className="relative hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#CA8D32] text-[#1A1206] transition group-hover:scale-110 sm:flex"><Download className="h-5 w-5" aria-hidden="true" /></span>
       <span className="sr-only">(opens in a new tab)</span>
     </a>
   );
@@ -223,7 +223,7 @@ export function PdfCard({ href, title, meta }: { href: string; title: string; me
 
 export function VerifyNote({ children }: { children?: ReactNode }) {
   return (
-    <p className="flex gap-3 rounded-2xl border border-[#CB9615]/40 bg-[#FFF8E1] p-4 text-sm leading-relaxed text-[#5C4300]">
+    <p className="flex gap-3 rounded-2xl border border-[#CA8D32]/40 bg-[#FFF8E1] p-4 text-sm leading-relaxed text-[#5C4300]">
       <Info className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
       <span>{children ?? "This web version was prepared from the official PDF so it is easier to read, search and link to. If the two ever differ, the signed PDF is the authoritative text."}</span>
     </p>

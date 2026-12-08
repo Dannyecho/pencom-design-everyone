@@ -72,12 +72,12 @@ export default function DocDrawer({ id, onClose, onOpen }: { id: string | null; 
                 Issued {fmtDate(d.date)} by the National Pension Commission
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
-                <Link to={`/regulations/doc/${d.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#105D1D] hover:bg-[#F4D27A] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">Open full page</Link>
+                <Link to={`/regulations/doc/${d.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#105D1D] hover:bg-[#F0C88A] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">Open full page</Link>
                 <a
                   href={d.pdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CB9615] px-4 text-sm font-semibold text-[#1A1206] transition hover:bg-[#E0AA22] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CA8D32] px-4 text-sm font-semibold text-[#1A1206] transition hover:bg-[#D69B45] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   Official document (PDF)

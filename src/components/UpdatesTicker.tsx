@@ -17,7 +17,7 @@ const ctl = cn("flex h-8 w-8 items-center justify-center rounded-full text-[#1C4
 export function LevelChip({ level, label, className }: { level: NoticeLevel; label: string; className?: string }) {
   const alert = isAlertLevel(level);
   return (
-    <span className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white", alert ? "bg-[#9D2B1F]" : "bg-[#105D1D]", className)}>
+    <span className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white", alert ? "bg-[#9D2B1F]" : "bg-[#3D403D]", className)}>
       {alert && (
         <span className="relative inline-flex h-1.5 w-1.5" aria-hidden="true">
           <span className="absolute inset-0 rounded-full bg-white opacity-75 motion-safe:animate-ping" />
@@ -118,7 +118,7 @@ export default function UpdatesTicker() {
                   <LevelChip level={item.level} label={item.label} className="mr-1.5 px-2 py-px align-[1px] text-[10px] sm:hidden" />
                   <span className="underline decoration-[#105D1D]/30 underline-offset-[3px] group-hover:text-[#105D1D] group-hover:decoration-[#105D1D]">{item.text}</span>
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-[#105D1D] ring-1 ring-[#105D1D]/30 transition-colors group-hover:bg-[#105D1D] group-hover:text-white">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-[#105D1D] ring-1 ring-[#105D1D]/30 transition-colors group-hover:bg-[#3D403D] group-hover:text-white">
                   <span className="sm:hidden">Read</span>
                   <span className="hidden sm:inline">Read more</span>
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />

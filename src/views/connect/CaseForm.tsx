@@ -147,13 +147,13 @@ export default function CaseForm({ topic, setTopic, onSubmitted }: { topic: Topi
                 {steps.map((s, i) => (
                   <li key={s} aria-current={i === step ? "step" : undefined} className="relative px-4 py-4 sm:px-6">
                     <span className={cn("flex items-center gap-2 text-xs font-semibold sm:text-sm", i <= step ? "text-[#105D1D]" : "text-gray-500")}>
-                      <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs transition", i < step ? "bg-[#14892A] text-white" : i === step ? "bg-[#105D1D] text-[#F4D27A]" : "bg-gray-100 text-gray-500")}>
+                      <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs transition", i < step ? "bg-[#14892A] text-white" : i === step ? "bg-[#3D403D] text-[#F0C88A]" : "bg-gray-100 text-gray-500")}>
                         {i < step ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : i + 1}
                       </span>
                       <span className="hidden sm:inline">{s}</span>
                       <span className="sr-only sm:hidden">{s}</span>
                     </span>
-                    <motion.span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-gradient-to-r from-[#14892A] to-[#CB9615]" animate={{ scaleX: i <= step ? 1 : 0 }} transition={{ duration: 0.4, ease }} />
+                    <motion.span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-gradient-to-r from-[#14892A] to-[#CA8D32]" animate={{ scaleX: i <= step ? 1 : 0 }} transition={{ duration: 0.4, ease }} />
                   </li>
                 ))}
               </ol>
@@ -191,7 +191,7 @@ export default function CaseForm({ topic, setTopic, onSubmitted }: { topic: Topi
                     </div>
                     <p className="sr-only" aria-live="polite">{copied ? "Reference copied" : ""}</p>
                     <div className="mt-6 flex flex-wrap justify-center gap-3">
-                      <button type="button" onClick={() => document.getElementById("track")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#14892A] px-5 font-semibold text-white hover:bg-[#105D1D]">
+                      <button type="button" onClick={() => document.getElementById("track")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#14892A] px-5 font-semibold text-white hover:bg-[#3D403D]">
                         Track this case <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </button>
                       <button type="button" onClick={reset} className="min-h-11 rounded-xl border border-gray-200 px-5 font-semibold text-gray-700 hover:border-gray-400">Send another</button>
@@ -317,7 +317,7 @@ export default function CaseForm({ topic, setTopic, onSubmitted }: { topic: Topi
                       <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back
                     </button>
                   ) : <span />}
-                  <button type="button" onClick={step < 2 ? next : submit} className="group inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#14892A] px-6 font-semibold text-white shadow-[0_10px_30px_-12px_rgba(20,137,42,0.8)] transition hover:bg-[#105D1D] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
+                  <button type="button" onClick={step < 2 ? next : submit} className="group inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#14892A] px-6 font-semibold text-white shadow-[0_10px_30px_-12px_rgba(20,137,42,0.8)] transition hover:bg-[#3D403D] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
                     {step < 2 ? "Continue" : "Send"}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </button>

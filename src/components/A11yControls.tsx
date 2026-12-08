@@ -43,7 +43,7 @@ export function A11yOptions({ className }: { className?: string }) {
                 key={z.value}
                 className={cn(
                   "relative flex min-h-11 cursor-pointer items-center justify-center rounded-xl font-bold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-[#105D1D]",
-                  on ? "bg-[#105D1D] text-white shadow-sm" : "text-[#1C4226] hover:bg-white",
+                  on ? "bg-[#3D403D] text-white shadow-sm" : "text-[#1C4226] hover:bg-white",
                 )}
               >
                 <input type="radio" name={`${id}-text`} value={z.value} checked={on} onChange={() => setA11y({ text: z.value })} className="sr-only" />
@@ -72,7 +72,7 @@ export function A11yOptions({ className }: { className?: string }) {
                   focusRing,
                 )}
               >
-                <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl", on ? "bg-[#105D1D] text-white" : "bg-gray-100 text-[#1C4226]")} aria-hidden="true">
+                <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl", on ? "bg-[#3D403D] text-white" : "bg-gray-100 text-[#1C4226]")} aria-hidden="true">
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -144,12 +144,12 @@ export default function A11yMenu() {
         onClick={() => setOpen((o) => !o)}
         className={cn(
           "flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]",
-          open ? "border-[#F4D27A] bg-white text-[#105D1D]" : "border-white/25 text-white hover:border-[#F4D27A] hover:bg-white/10",
+          open ? "border-[#F0C88A] bg-white text-[#105D1D]" : "border-white/25 text-white hover:border-[#F0C88A] hover:bg-white/10",
         )}
       >
         <Accessibility className="h-3.5 w-3.5" aria-hidden="true" />
         <span>Accessibility</span>
-        {active && <span className="h-1.5 w-1.5 rounded-full bg-[#F4D27A]" aria-hidden="true" />}
+        {active && <span className="h-1.5 w-1.5 rounded-full bg-[#F0C88A]" aria-hidden="true" />}
         <ChevronDown className={cn("h-3 w-3 transition-transform", open && "rotate-180")} aria-hidden="true" />
       </button>
 
@@ -166,7 +166,7 @@ export default function A11yMenu() {
             className="absolute right-0 top-full z-[70] mt-2 max-h-[calc(100vh-5rem)] w-[min(21rem,calc(100vw-2rem))] overflow-y-auto rounded-3xl bg-white text-gray-800 shadow-[0_24px_60px_-20px_rgba(17,66,26,0.55)] ring-1 ring-black/10"
           >
             <div className="relative overflow-hidden bg-gradient-to-br from-[#11421A] to-[#14892A] px-4 py-3 text-white">
-              <div aria-hidden="true" className="absolute -right-6 -top-10 h-28 w-28 rounded-full bg-[#CB9615]/30 blur-2xl" />
+              <div aria-hidden="true" className="absolute -right-6 -top-10 h-28 w-28 rounded-full bg-[#CA8D32]/30 blur-2xl" />
               <p className="relative text-sm font-bold">Accessibility</p>
               <p className="relative mt-0.5 text-xs text-white/85">Saved on this device for every page.</p>
             </div>

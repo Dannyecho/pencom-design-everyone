@@ -55,7 +55,7 @@ function Mark({ text, q }: { text: string; q: string }) {
     <>
       {parts.map((p, i) =>
         p.toLowerCase() === t.toLowerCase() ? (
-          <mark key={i} className="rounded bg-[#F4D27A]/70 px-0.5 text-inherit">
+          <mark key={i} className="rounded bg-[#F0C88A]/70 px-0.5 text-inherit">
             {p}
           </mark>
         ) : (
@@ -99,7 +99,7 @@ export default function CharterPage() {
   return (
     <MotionConfig reducedMotion="user">
       {/* reading progress, just under the header */}
-      <motion.div aria-hidden="true" style={{ scaleX: progress }} className="fixed inset-x-0 top-[calc(var(--hdr-h)+var(--strip-h))] z-40 h-1 origin-left bg-gradient-to-r from-[#14892A] to-[#CB9615]" />
+      <motion.div aria-hidden="true" style={{ scaleX: progress }} className="fixed inset-x-0 top-[calc(var(--hdr-h)+var(--strip-h))] z-40 h-1 origin-left bg-gradient-to-r from-[#14892A] to-[#CA8D32]" />
       <div className="bg-[#FBFCF9] text-[#1C4226]">
         <Hero />
         <SectionNav sections={onThisPage} pillId="charter-nav-pill" />
@@ -126,7 +126,7 @@ function Hero() {
       intro="What you can expect from the Commission: how quickly we deliver each service, the documents you need, how to complain, and what we expect from you."
       actions={
         <div className="flex flex-wrap gap-3">
-          <a href={PDF} target="_blank" rel="noopener noreferrer" className={cn("group inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#105D1D] px-5 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
+          <a href={PDF} target="_blank" rel="noopener noreferrer" className={cn("group inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#3D403D] px-5 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
             <Download className="h-4 w-4" aria-hidden="true" />
             Signed PDF
             <span className="sr-only">(opens in a new tab)</span>
@@ -146,10 +146,10 @@ function Hero() {
               ["3–5", "working days", "to resolve a complaint"],
               ["72", "hours", "to issue a PCC"],
             ].map(([v, u, l]) => (
-              <div key={l} className="rounded-2xl bg-[#105D1D] p-4 text-white">
+              <div key={l} className="rounded-2xl bg-[#3D403D] p-4 text-white">
                 <dt className="sr-only">{l}</dt>
                 <dd>
-                  <span className="block font-mono text-3xl font-bold text-[#F4D27A]">{v}</span>
+                  <span className="block font-mono text-3xl font-bold text-[#F0C88A]">{v}</span>
                   <span className="block text-xs text-white/85">{u}</span>
                   <span className="mt-2 block text-sm leading-snug">{l}</span>
                 </dd>
@@ -182,8 +182,8 @@ function StandardCard({ s, q, open, onToggle }: { s: Std; q: string; open: boole
   return (
     <div className={cn("overflow-hidden rounded-3xl bg-white ring-1 transition", open ? "ring-[#14892A] shadow-[0_24px_50px_-34px_rgba(22,77,32,0.6)]" : "ring-black/10")}>
       <button type="button" onClick={onToggle} aria-expanded={open} className={cn("group flex w-full items-start gap-4 p-5 text-left transition hover:bg-[#F6F8F3] sm:p-6", focus)}>
-        <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-2xl bg-[#105D1D] text-white">
-          <Clock className="h-4 w-4 text-[#F4D27A]" aria-hidden="true" />
+        <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-2xl bg-[#3D403D] text-white">
+          <Clock className="h-4 w-4 text-[#F0C88A]" aria-hidden="true" />
           <span className="mt-0.5 font-mono text-xs font-bold leading-none">{badge(s.time)}</span>
         </span>
         <span className="min-w-0 flex-1">
@@ -198,7 +198,7 @@ function StandardCard({ s, q, open, onToggle }: { s: Std; q: string; open: boole
             </span>
           )}
         </span>
-        <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition", open ? "rotate-180 bg-[#105D1D] text-white" : "bg-gray-100 text-gray-600")}>
+        <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition", open ? "rotate-180 bg-[#3D403D] text-white" : "bg-gray-100 text-gray-600")}>
           <ChevronDown className="h-5 w-5" aria-hidden="true" />
         </span>
       </button>
@@ -220,7 +220,7 @@ function StandardCard({ s, q, open, onToggle }: { s: Std; q: string; open: boole
                 ))}
               </ul>
               <div className="mt-5 flex flex-wrap gap-2">
-                <button type="button" onClick={() => printChecklist(s)} className={cn("inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#105D1D] px-4 text-sm font-semibold text-white hover:bg-[#14892A]", focus)}>
+                <button type="button" onClick={() => printChecklist(s)} className={cn("inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#3D403D] px-4 text-sm font-semibold text-white hover:bg-[#14892A]", focus)}>
                   <Printer className="h-4 w-4" aria-hidden="true" />
                   Print this checklist
                 </button>
@@ -291,14 +291,14 @@ function Standards() {
         {list.length === 0 && (
           <div className="mt-4 rounded-3xl bg-white px-6 py-12 text-center ring-1 ring-black/10">
             <p className="font-bold">No service matches</p>
-            <button type="button" onClick={() => { setQ(""); setDept("All"); }} className={cn("mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#105D1D] px-5 font-semibold text-white hover:bg-[#14892A]", focus)}>
+            <button type="button" onClick={() => { setQ(""); setDept("All"); }} className={cn("mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#3D403D] px-5 font-semibold text-white hover:bg-[#14892A]", focus)}>
               Clear search
             </button>
           </div>
         )}
         {!showAll && !filtered && list.length > 8 && (
           <div className="mt-6 text-center">
-            <button type="button" onClick={() => setShowAll(true)} className={cn("group inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-[#105D1D] shadow-sm ring-1 ring-black/10 transition hover:bg-[#105D1D] hover:text-white", focus)}>
+            <button type="button" onClick={() => setShowAll(true)} className={cn("group inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-[#105D1D] shadow-sm ring-1 ring-black/10 transition hover:bg-[#3D403D] hover:text-white", focus)}>
               Show all {list.length} services
               <ChevronDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
             </button>
@@ -323,11 +323,11 @@ function Complaints() {
       <div className="mx-auto max-w-7xl">
         <Headline id="cmp-title" n="02" kicker="If something goes wrong" title="Complaints and disputes" mark="disputes" intro="How we handle a complaint, and what you can do if you are still not satisfied." />
         <ol className="relative mt-10 grid grid-cols-1 gap-4 md:grid-cols-4">
-          <span aria-hidden="true" className="absolute left-[10%] right-[10%] top-[44px] hidden h-[3px] rounded-full bg-gradient-to-r from-[#14892A] to-[#CB9615] md:block" />
+          <span aria-hidden="true" className="absolute left-[10%] right-[10%] top-[44px] hidden h-[3px] rounded-full bg-gradient-to-r from-[#14892A] to-[#CA8D32] md:block" />
           {steps.map(([k, t, b], i) => (
             <li key={k} className="relative">
               <Rise delay={i * 0.08} className="h-full rounded-3xl bg-white p-5 ring-1 ring-black/10">
-                <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#105D1D] font-mono text-lg font-bold text-[#F4D27A] ring-4 ring-[#F6F8F3]">{i + 1}</span>
+                <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#3D403D] font-mono text-lg font-bold text-[#F0C88A] ring-4 ring-[#F6F8F3]">{i + 1}</span>
                 <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-[#8A6100]">{k}</p>
                 <p className="mt-1 font-bold">{t}</p>
                 <p className="mt-1 text-sm leading-relaxed text-gray-600">{b}</p>
@@ -336,8 +336,8 @@ function Complaints() {
           ))}
         </ol>
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <a href="tel:+2342094603955" className={cn("group flex items-center gap-4 rounded-3xl bg-[#105D1D] p-5 text-white transition hover:bg-[#14892A]", focus)}>
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-[#F4D27A]">
+          <a href="tel:+2342094603955" className={cn("group flex items-center gap-4 rounded-3xl bg-[#3D403D] p-5 text-white transition hover:bg-[#14892A]", focus)}>
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-[#F0C88A]">
               <Phone className="h-6 w-6" aria-hidden="true" />
             </span>
             <span>
@@ -345,7 +345,7 @@ function Complaints() {
               <span className="block text-lg font-bold">02094603955</span>
             </span>
           </a>
-          <Link to="/connect" className={cn("group flex items-center justify-between gap-4 rounded-3xl bg-[#F4D27A] p-5 font-semibold text-[#1A1206] transition hover:bg-[#FFE08F]", focus)}>
+          <Link to="/connect" className={cn("group flex items-center justify-between gap-4 rounded-3xl bg-[#F0C88A] p-5 font-semibold text-[#1A1206] transition hover:bg-[#FFE08F]", focus)}>
             <span className="flex items-center gap-4">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/60">
                 <ShieldCheck className="h-6 w-6" aria-hidden="true" />
@@ -371,10 +371,10 @@ function OurPromise() {
         <Headline id="promise-title" n="03" kicker="Our promise" title="The values behind every service" mark="every service" />
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
           {mission && (
-            <Rise className="relative overflow-hidden rounded-[2rem] bg-[#105D1D] p-7 text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:p-9 lg:col-span-5">
+            <Rise className="relative overflow-hidden rounded-[2rem] bg-[#3D403D] p-7 text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:p-9 lg:col-span-5">
               <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#14892A] blur-3xl" />
               <Quote aria-hidden="true" className="absolute right-6 top-6 h-14 w-14 text-white/10" />
-              <p className="relative text-xs font-bold uppercase tracking-[0.2em] text-[#F4D27A]">Our mission</p>
+              <p className="relative text-xs font-bold uppercase tracking-[0.2em] text-[#F0C88A]">Our mission</p>
               <p className="relative mt-5 text-xl font-semibold leading-snug sm:text-2xl">{mission}</p>
             </Rise>
           )}
@@ -383,7 +383,7 @@ function OurPromise() {
               const [k, ...rest] = v.x.split(":");
               return (
                 <li key={k}>
-                  <Rise delay={i * 0.05} className="group h-full rounded-3xl bg-white p-5 ring-1 ring-black/10 transition hover:-translate-y-0.5 hover:ring-[#CB9615]/40">
+                  <Rise delay={i * 0.05} className="group h-full rounded-3xl bg-white p-5 ring-1 ring-black/10 transition hover:-translate-y-0.5 hover:ring-[#CA8D32]/40">
                     <span className="font-mono text-sm font-bold text-[#8A6100]">0{i + 1}</span>
                     <p className="mt-1 text-lg font-bold">{k}</p>
                     <p className="mt-1 text-sm leading-relaxed text-gray-600">{rest.join(":").trim()}</p>
@@ -447,7 +447,7 @@ function FullText() {
           </nav>
 
           <article className="rounded-[2rem] bg-white p-6 ring-1 ring-black/10 sm:p-10" style={{ fontSize: sizes[size] }}>
-            <div className="rounded-3xl bg-[#FFF8E1] p-5 ring-1 ring-[#CB9615]/25 sm:p-6">
+            <div className="rounded-3xl bg-[#FFF8E1] p-5 ring-1 ring-[#CA8D32]/25 sm:p-6">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8A6100]">Foreword</p>
               <p className="mt-2 leading-[1.75] text-gray-800">{charter.foreword.split(" the provision")[0]}</p>
               <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">

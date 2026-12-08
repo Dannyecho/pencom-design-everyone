@@ -16,7 +16,7 @@ import { ScreenTitle, sk } from "./skin";
  * guides, and the latest updates. Public: no sign-in, no account data.
  */
 
-const tones: Record<string, string> = { critical: "bg-[#B52026]", warning: "bg-[#CB9615]", info: "bg-[#14892A]", success: "bg-[#105D1D]" };
+const tones: Record<string, string> = { critical: "bg-[#B52026]", warning: "bg-[#CA8D32]", info: "bg-[#14892A]", success: "bg-[#3D403D]" };
 
 export function HomeScreen({ go, items, unread }: { go: (s: ScreenName) => void; items: typeof seed; unread: number }) {
   const small = [
@@ -30,7 +30,7 @@ export function HomeScreen({ go, items, unread }: { go: (s: ScreenName) => void;
       {/* light header on soft colour fields */}
       <div className="relative isolate overflow-hidden bg-[#E8F5E9] px-5 pb-6 pt-3">
         <motion.div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-10 -z-10 h-52 w-52 rounded-full bg-[#BFE3C4] blur-3xl" animate={{ x: [0, 30, 0], y: [0, 16, 0] }} transition={{ duration: 12, repeat: 2, ease: "easeInOut" }} />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-14 top-16 -z-10 h-48 w-48 rounded-full bg-[#F8E2A8] blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-14 top-16 -z-10 h-48 w-48 rounded-full bg-white blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,rgba(16,93,29,0.12)_1px,transparent_0)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2.5">
@@ -45,20 +45,20 @@ export function HomeScreen({ go, items, unread }: { go: (s: ScreenName) => void;
           </span>
           <button type="button" onClick={() => go("notifications")} aria-label={`Notifications, ${unread} new`} className={cn("relative flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#105D1D] shadow-sm ring-1 ring-black/10 transition active:scale-95", focus)}>
             <Bell className="h-5 w-5" aria-hidden="true" />
-            {unread > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#105D1D] px-1 text-[11px] font-bold text-[#F4D27A] ring-2 ring-[#E8F5E9]">{unread}</span>}
+            {unread > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#3D403D] px-1 text-[11px] font-bold text-[#F0C88A] ring-2 ring-[#E8F5E9]">{unread}</span>}
           </button>
         </div>
         <h2 className="mt-6 text-[30px] font-bold leading-[1.05] tracking-tight text-[#0E2414]">
           Pensions made{" "}
           <span className="relative isolate inline-block text-[#105D1D]">
             clear
-            <motion.span aria-hidden="true" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-x-[-3px] bottom-1 -z-10 h-3 origin-left rounded-sm bg-[#F4D27A]" />
+            <motion.span aria-hidden="true" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-x-[-3px] bottom-1 -z-10 h-3 origin-left rounded-sm bg-[#F0C88A]" />
           </span>
         </h2>
         <p className="mt-2 text-[15px] leading-snug text-gray-700">Guides, publications and PFA contacts from the National Pension Commission.</p>
         <button type="button" onClick={() => go("chat")} className={cn("group mt-4 flex min-h-14 w-full items-center gap-3 rounded-2xl bg-white py-2 pl-4 pr-2 text-left text-[15px] text-gray-600 shadow-[0_14px_30px_-20px_rgba(16,93,29,0.7)] ring-1 ring-black/10 transition active:scale-[0.98]", focus)}>
           <span className="flex-1">Ask a question about pensions</span>
-          <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4D27A] text-[#1A1206] transition-transform group-hover:-rotate-12"><Sparkles className="h-5 w-5" /></span>
+          <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0C88A] text-[#1A1206] transition-transform group-hover:-rotate-12"><Sparkles className="h-5 w-5" /></span>
         </button>
       </div>
 
@@ -67,7 +67,7 @@ export function HomeScreen({ go, items, unread }: { go: (s: ScreenName) => void;
         <ScreenTitle n={1}>What would you like to do?</ScreenTitle>
         <div className="mt-3 grid grid-cols-2 gap-3">
           <motion.div {...stagger(0)} className="relative col-span-2 mb-1.5 mr-1.5">
-            <span aria-hidden="true" className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-2xl bg-[#105D1D]" />
+            <span aria-hidden="true" className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-2xl bg-[#3D403D]" />
             <button type="button" onClick={() => go("services")} className={cn("group relative flex w-full items-center gap-3 rounded-2xl bg-white p-4 text-left ring-1 ring-black/10 transition active:translate-x-1 active:translate-y-1", focus)}>
               <span className={cn(sk.tile, "h-12 w-12", sk.tileHover)}><FileCheck className="h-6 w-6" aria-hidden="true" /></span>
               <span className="min-w-0 flex-1">

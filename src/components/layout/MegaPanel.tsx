@@ -37,14 +37,14 @@ export default function MegaPanel({ item, pathname }: { item: Item; pathname: st
       className="absolute inset-x-4 top-full z-10 pt-2"
     >
       <div className="relative">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 translate-x-2.5 translate-y-2.5 rounded-[1.75rem] bg-[#105D1D]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 translate-x-2.5 translate-y-2.5 rounded-[1.75rem] bg-[#3D403D]" />
         <div className="grid grid-cols-[14rem_1fr] gap-4 rounded-[1.75rem] border border-[#105D1D]/15 bg-white p-4 shadow-[0_30px_60px_-30px_rgba(22,77,32,0.55)] xl:grid-cols-[16rem_1fr]">
           {/* Section intro */}
           <div className="flex flex-col justify-between p-3">
             <div>
               <p className="text-3xl font-bold leading-tight tracking-tight text-[#1C4226]">
                 <motion.span
-                  className="box-decoration-clone rounded-md bg-[linear-gradient(transparent_58%,rgba(244,210,122,0.75)_58%)] bg-no-repeat px-1"
+                  className="box-decoration-clone rounded-md bg-[linear-gradient(transparent_58%,rgba(240,200,138,0.75)_58%)] bg-no-repeat px-1"
                   initial={{ backgroundSize: reduce ? "100% 100%" : "0% 100%" }}
                   animate={{ backgroundSize: "100% 100%" }}
                   transition={{ duration: 0.6, delay: 0.1, ease: [0.65, 0, 0.35, 1] }}
@@ -56,7 +56,7 @@ export default function MegaPanel({ item, pathname }: { item: Item; pathname: st
             </div>
             <Link
               to={item.href}
-              className={cn("group/o mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#105D1D] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#14892A]", focus)}
+              className={cn("group/o mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#3D403D] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#14892A]", focus)}
             >
               Overview
               <ArrowRight className="h-4 w-4 transition-transform group-hover/o:translate-x-1" aria-hidden="true" />
@@ -102,7 +102,7 @@ export default function MegaPanel({ item, pathname }: { item: Item; pathname: st
                           <span className="min-w-0">
                             <span
                               className={cn(
-                                "box-decoration-clone bg-[linear-gradient(transparent_60%,rgba(244,210,122,0.85)_60%)] bg-no-repeat transition-[background-size] duration-300 group-hover/l:bg-[length:100%_100%] group-focus-visible/l:bg-[length:100%_100%]",
+                                "box-decoration-clone bg-[linear-gradient(transparent_60%,rgba(240,200,138,0.85)_60%)] bg-no-repeat transition-[background-size] duration-300 group-hover/l:bg-[length:100%_100%] group-focus-visible/l:bg-[length:100%_100%]",
                                 here ? "bg-[length:100%_100%]" : "bg-[length:0%_100%]",
                               )}
                             >

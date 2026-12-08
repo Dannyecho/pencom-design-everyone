@@ -25,7 +25,7 @@ function Mark({ text, q }: { text: string; q: string }) {
   return (
     <>
       {text.slice(0, i)}
-      <mark className="rounded bg-[#F4D27A]/50 px-0.5 text-inherit">{text.slice(i, i + q.length)}</mark>
+      <mark className="rounded bg-[#F0C88A]/50 px-0.5 text-inherit">{text.slice(i, i + q.length)}</mark>
       {text.slice(i + q.length)}
     </>
   );
@@ -79,7 +79,7 @@ export default function SiteSearch({ dark = false }: { dark?: boolean }) {
           className={cn(
             "group flex items-center gap-3 rounded-2xl border px-4 transition focus-within:ring-4",
             dark
-              ? "border-white/20 bg-white text-gray-900 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] focus-within:ring-[#F4D27A]/40"
+              ? "border-white/20 bg-white text-gray-900 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] focus-within:ring-[#F0C88A]/40"
               : "border-gray-200 bg-white focus-within:border-[#14892A] focus-within:ring-[#14892A]/15",
           )}
         >
@@ -119,7 +119,7 @@ export default function SiteSearch({ dark = false }: { dark?: boolean }) {
           />
           <button
             type="submit"
-            className="hidden min-h-10 shrink-0 items-center gap-1.5 rounded-xl bg-[#14892A] px-4 text-sm font-semibold text-white transition hover:bg-[#105D1D] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D] sm:inline-flex"
+            className="hidden min-h-10 shrink-0 items-center gap-1.5 rounded-xl bg-[#14892A] px-4 text-sm font-semibold text-white transition hover:bg-[#3D403D] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D] sm:inline-flex"
           >
             Search
           </button>

@@ -20,7 +20,7 @@ const Folio = ({ n, dark }: { n: number; dark?: boolean }) => (
 );
 
 const Kicker = ({ children, gold }: { children: ReactNode; gold?: boolean }) => (
-  <p className={`text-[10px] font-bold uppercase tracking-[0.24em] ${gold ? "text-[#CB9615]" : "text-[#117F21]"}`}>{children}</p>
+  <p className={`text-[10px] font-bold uppercase tracking-[0.24em] ${gold ? "text-[#CA8D32]" : "text-[#117F21]"}`}>{children}</p>
 );
 
 const paper = "relative h-full w-full overflow-hidden bg-[#FFFDF8] px-8 pt-9 text-[#1F2A1F]";
@@ -32,20 +32,20 @@ export const previewPages: Page[] = [
     title: "Cover",
     text: `${issue.title}. ${issue.edition}, ${issue.date}. Pension assets pass ₦31 trillion. Benefit approvals in 48 hours. Media Excellence Awards 2026. Personal Pension Plan: closing the funding gap.`,
     node: (
-      <div className="relative h-full w-full overflow-hidden bg-[#105D1D] text-white">
+      <div className="relative h-full w-full overflow-hidden bg-[#3D403D] text-white">
         <img src={issue.cover} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#105D1D]/90 via-[#105D1D]/10 to-[#105D1D]" />
         <div className="relative px-7 pt-7">
-          <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.25em] text-[#F4D27A]"><span>Issue 01</span><span>{issue.date}</span></div>
+          <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.25em] text-[#F0C88A]"><span>Issue 01</span><span>{issue.date}</span></div>
           <p className="mt-3 font-serif text-[64px] font-bold leading-[0.85] tracking-tight">PenCom</p>
-          <p className="font-serif text-[46px] italic leading-none text-[#F4D27A]">Chronicles</p>
-          <div className="mt-3 h-px w-full bg-gradient-to-r from-[#F4D27A] to-transparent" />
+          <p className="font-serif text-[46px] italic leading-none text-[#F0C88A]">Chronicles</p>
+          <div className="mt-3 h-px w-full bg-gradient-to-r from-[#F0C88A] to-transparent" />
           <p className="mt-2 text-[9px] uppercase tracking-[0.3em] text-white/85">The magazine of the National Pension Commission</p>
         </div>
         <div className="absolute inset-x-7 bottom-8 space-y-3">
-          <p className="inline-block bg-[#CB9615] px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.2em] text-[#1A1206]">Inaugural edition</p>
+          <p className="inline-block bg-[#CA8D32] px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.2em] text-[#1A1206]">Inaugural edition</p>
           <p className="font-serif text-[30px] font-bold leading-[1.02]">Pension assets pass ₦31 trillion</p>
-          <ul className="space-y-1.5 border-l-2 border-[#F4D27A] pl-3 text-[11px] leading-snug text-white/90">
+          <ul className="space-y-1.5 border-l-2 border-[#F0C88A] pl-3 text-[11px] leading-snug text-white/90">
             <li>Benefit approvals in 48 hours</li>
             <li>Media Excellence Awards 2026</li>
             <li>Personal Pension Plan: closing the funding gap</li>
@@ -107,7 +107,7 @@ export const previewPages: Page[] = [
       <div className={paper}>
         <Kicker>From the Director-General</Kicker>
         <p className="mt-4 font-serif text-[24px] font-bold leading-tight text-[#164D20]">“The beginning of a platform through which PenCom will tell its story”</p>
-        <div className="my-4 h-1 w-14 rounded-full bg-gradient-to-r from-[#14892A] to-[#CB9615]" />
+        <div className="my-4 h-1 w-14 rounded-full bg-gradient-to-r from-[#14892A] to-[#CA8D32]" />
         <p className="font-serif text-[12.5px] leading-[1.7]"><span className="float-left mr-2 mt-1 font-serif text-[44px] font-bold leading-[0.8] text-[#117F21]">A</span>t the launch of PenCom Chronicles in Lagos on 6 October 2026, the Director-General, Ms Omolola Oloworaran, presented the magazine as the Commission’s flagship corporate publication.</p>
         <p className="mt-3 font-serif text-[12.5px] leading-[1.7]">She said it would help close gaps in public understanding of what happens in the pension sector, record the Commission’s initiatives and its contribution to the industry, and set the editorial and digital direction for future editions.</p>
         <p className="absolute bottom-12 left-8 right-8 text-[9.5px] italic text-gray-500">Reported by the News Agency of Nigeria, 6 October 2026.</p>
@@ -119,7 +119,7 @@ export const previewPages: Page[] = [
     title: "The industry in numbers",
     text: "The industry in numbers, as at August 2026 (unaudited). Total pension assets ₦31.80 trillion, up 13.41% since January. 11,391,008 Retirement Savings Account holders. 819,411 retirees on monthly pension in July 2026. ₦3.44 trillion paid in benefits to date.",
     node: (
-      <div className="relative h-full w-full overflow-hidden bg-[#105D1D] px-8 pt-9 text-white">
+      <div className="relative h-full w-full overflow-hidden bg-[#3D403D] px-8 pt-9 text-white">
         <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#14892A]/50 blur-3xl" />
         <Kicker gold>The industry in numbers</Kicker>
         <p className="relative mt-3 font-serif text-[30px] font-bold leading-tight">₦31.80<span className="text-[18px] text-white/85"> trillion</span></p>
@@ -132,13 +132,13 @@ export const previewPages: Page[] = [
             ["938,229", "New members in two years*"],
           ].map(([v, l]) => (
             <div key={l} className="rounded-lg border border-white/10 bg-white/[0.06] p-3">
-              <p className="font-serif text-[22px] font-bold text-[#F4D27A]">{v}</p>
+              <p className="font-serif text-[22px] font-bold text-[#F0C88A]">{v}</p>
               <p className="mt-1 text-[10px] leading-snug text-white/85">{l}</p>
             </div>
           ))}
         </div>
         <svg viewBox="0 0 300 70" className="relative mt-6 h-16 w-full" aria-hidden="true">
-          <polyline points="0,62 25,58 50,57 75,55 100,50 125,48 150,46 175,40 200,28 225,27 250,14 275,9 300,6" fill="none" stroke="#F4D27A" strokeWidth="2.5" />
+          <polyline points="0,62 25,58 50,57 75,55 100,50 125,48 150,46 175,40 200,28 225,27 250,14 275,9 300,6" fill="none" stroke="#F0C88A" strokeWidth="2.5" />
         </svg>
         <p className="relative text-[9px] text-white/85">Assets, Jan 2025 to Aug 2026. Unaudited. *As at July 2026.</p>
         <Folio n={5} dark />
@@ -153,10 +153,10 @@ export const previewPages: Page[] = [
         <Kicker>Where the money is invested</Kicker>
         <p className="mt-3 font-serif text-[24px] font-bold leading-tight text-[#164D20]">More than half sits in Federal Government securities</p>
         <div className="mt-6 flex h-6 overflow-hidden rounded-full">
-          {[["#14892A", 56], ["#CB9615", 20], ["#2E7DAF", 7], ["#9AA59B", 17]].map(([c, w]) => <span key={c} style={{ background: c as string, width: `${w}%` }} />)}
+          {[["#14892A", 56], ["#CA8D32", 20], ["#2E7DAF", 7], ["#9AA59B", 17]].map(([c, w]) => <span key={c} style={{ background: c as string, width: `${w}%` }} />)}
         </div>
         <ul className="mt-5 space-y-3 text-[12px]">
-          {[["#14892A", "FGN securities", "₦17.80tn", "56%"], ["#CB9615", "Domestic equities", "₦6.32tn", "20%"], ["#2E7DAF", "Corporate debt", "₦2.21tn", "7%"], ["#9AA59B", "Other (money market, funds, cash)", "₦5.47tn", "17%"]].map(([c, k, v, p]) => (
+          {[["#14892A", "FGN securities", "₦17.80tn", "56%"], ["#CA8D32", "Domestic equities", "₦6.32tn", "20%"], ["#2E7DAF", "Corporate debt", "₦2.21tn", "7%"], ["#9AA59B", "Other (money market, funds, cash)", "₦5.47tn", "17%"]].map(([c, k, v, p]) => (
             <li key={k} className="flex items-center justify-between gap-3 border-b border-[#E6E1D3] pb-2">
               <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />{k}</span>
               <span className="font-bold">{v} <span className="font-normal text-gray-500">{p}</span></span>
@@ -198,8 +198,8 @@ export const previewPages: Page[] = [
         <p className="mt-3 font-serif text-[12px] leading-[1.7] text-gray-700">Three journalists were recognised at the magazine’s launch for reporting that helps Nigerians understand the pension system.</p>
         <ul className="mt-6 space-y-3">
           {awards.map((a) => (
-            <li key={a.cat} className="flex items-center gap-4 rounded-lg bg-white p-3 shadow-sm ring-1 ring-[#CB9615]/25">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F4D27A] to-[#CB9615] text-[18px]">★</span>
+            <li key={a.cat} className="flex items-center gap-4 rounded-lg bg-white p-3 shadow-sm ring-1 ring-[#CA8D32]/25">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F0C88A] to-[#CA8D32] text-[18px]">★</span>
               <span>
                 <span className="block text-[9px] font-bold uppercase tracking-[0.18em] text-[#8A6100]">{a.cat}</span>
                 <span className="block text-[13px] font-bold text-[#164D20]">{a.name}</span>
@@ -254,7 +254,7 @@ export const previewPages: Page[] = [
     text: "Share your story. PenCom Chronicles gives stakeholders space to share their views. Contributors, retirees, employers and operators can propose stories and commentaries for the next edition through the contact form on pencom.gov.ng.",
     node: (
       <div className="relative h-full w-full overflow-hidden bg-[#14892A] px-8 pt-9 text-white">
-        <div className="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-[#F4D27A]/25 blur-3xl" />
+        <div className="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-[#F0C88A]/25 blur-3xl" />
         <Kicker gold>Share your story</Kicker>
         <p className="relative mt-3 font-serif text-[30px] font-bold leading-tight">Your pension story could be in the next edition</p>
         <p className="relative mt-4 font-serif text-[12.5px] leading-[1.7] text-white/85">Each edition gives stakeholders space to share their views. If you are a contributor, retiree, employer or operator with a story or a commentary to share, tell us.</p>
@@ -267,12 +267,12 @@ export const previewPages: Page[] = [
     title: "Back cover",
     text: "Back cover. Read the full printed edition of PenCom Chronicles at pencom.gov.ng. Follow PenCom on X @PenComNig, Facebook, Instagram, LinkedIn and YouTube.",
     node: (
-      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#105D1D] px-10 text-center text-white">
-        <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(rgba(244,210,122,0.35) 1px, transparent 1px)", backgroundSize: "16px 16px" }} />
+      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#3D403D] px-10 text-center text-white">
+        <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(rgba(240,200,138,0.35) 1px, transparent 1px)", backgroundSize: "16px 16px" }} />
         <img src="/pencom-logo.png" alt="" className="relative h-16 w-16 rounded-full bg-white object-contain p-1" />
-        <p className="relative mt-5 font-serif text-[34px] font-bold leading-none">PenCom <span className="italic text-[#F4D27A]">Chronicles</span></p>
+        <p className="relative mt-5 font-serif text-[34px] font-bold leading-none">PenCom <span className="italic text-[#F0C88A]">Chronicles</span></p>
         <p className="relative mt-3 text-[11px] text-white/85">Read the full printed edition at pencom.gov.ng</p>
-        <div className="relative mt-8 h-px w-24 bg-[#F4D27A]/60" />
+        <div className="relative mt-8 h-px w-24 bg-[#F0C88A]/60" />
         <p className="relative mt-4 text-[10px] uppercase tracking-[0.2em] text-white/85">X @PenComNig · Facebook · Instagram · LinkedIn · YouTube</p>
         <p className="absolute bottom-6 text-[9px] text-white/85">National Pension Commission · pencom.gov.ng</p>
       </div>

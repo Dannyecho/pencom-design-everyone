@@ -44,7 +44,7 @@ export function Tracker({ prefill }: { prefill: string | null }) {
   }, [prefill]);
 
   return (
-    <section id="track" aria-labelledby="track-title" className="relative isolate scroll-mt-[160px] overflow-hidden bg-[#105D1D] py-20 text-white sm:py-24">
+    <section id="track" aria-labelledby="track-title" className="relative isolate scroll-mt-[160px] overflow-hidden bg-[#3D403D] py-20 text-white sm:py-24">
       <div aria-hidden="true" className="absolute -right-32 top-0 -z-10 h-[420px] w-[420px] rounded-full bg-[#14892A]/40 blur-[140px]" />
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 lg:grid-cols-12">
         <div className="lg:col-span-5">
@@ -52,13 +52,13 @@ export function Tracker({ prefill }: { prefill: string | null }) {
           <form role="search" onSubmit={(e) => { e.preventDefault(); look(ref); }} className="mt-8 flex gap-2 rounded-2xl bg-white p-2">
             <label htmlFor="track-ref" className="sr-only">Case reference</label>
             <input id="track-ref" value={ref} onChange={(e) => setRef(e.target.value)} placeholder="e.g. PC-2611-AB12C" autoComplete="off" className="min-h-12 w-full rounded-xl px-3 font-mono uppercase text-gray-900 placeholder:font-sans placeholder:normal-case placeholder:text-gray-400 focus:outline-none" />
-            <button type="submit" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-[#14892A] px-5 font-semibold text-white hover:bg-[#105D1D] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
+            <button type="submit" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-[#14892A] px-5 font-semibold text-white hover:bg-[#3D403D] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
               <Search className="h-4 w-4" aria-hidden="true" /> Track
             </button>
           </form>
           <p className="mt-3 text-sm text-white/85">
             Want to see how it works?{" "}
-            <button type="button" onClick={() => { setRef("PC-SAMPLE"); look("PC-SAMPLE"); }} className="font-semibold text-[#F4D27A] underline underline-offset-2">Try a sample case</button>
+            <button type="button" onClick={() => { setRef("PC-SAMPLE"); look("PC-SAMPLE"); }} className="font-semibold text-[#F0C88A] underline underline-offset-2">Try a sample case</button>
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export function Tracker({ prefill }: { prefill: string | null }) {
               <motion.div key={result.ref} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease }} className="rounded-[2rem] border border-white/15 bg-white/[0.07] p-7 backdrop-blur sm:p-9">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-xl font-bold text-[#F4D27A]">{result.ref}</p>
+                    <p className="font-mono text-xl font-bold text-[#F0C88A]">{result.ref}</p>
                     <p className="text-sm text-white/85">{result.topic} · opened {fmt(result.date)}</p>
                   </div>
                   {result.sample && <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider">Sample</span>}
@@ -91,12 +91,12 @@ export function Tracker({ prefill }: { prefill: string | null }) {
                       <li key={s} className="relative flex gap-4 pb-7 last:pb-0">
                         {i < STAGES.length - 1 && (
                           <span aria-hidden="true" className="absolute left-[17px] top-9 h-[calc(100%-2.25rem)] w-0.5 bg-white/15">
-                            <motion.span className="block w-full origin-top bg-[#F4D27A]" initial={{ height: 0 }} animate={{ height: i < result.stage ? "100%" : "0%" }} transition={{ duration: reduce ? 0 : 0.5, delay: 0.2 + i * 0.25 }} />
+                            <motion.span className="block w-full origin-top bg-[#F0C88A]" initial={{ height: 0 }} animate={{ height: i < result.stage ? "100%" : "0%" }} transition={{ duration: reduce ? 0 : 0.5, delay: 0.2 + i * 0.25 }} />
                           </span>
                         )}
-                        <motion.span initial={{ scale: reduce ? 1 : 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.1 + i * 0.2 }} className={cn("relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2", state === "done" ? "border-[#F4D27A] bg-[#F4D27A] text-[#105D1D]" : state === "now" ? "border-[#F4D27A] bg-[#105D1D] text-[#F4D27A]" : "border-white/20 text-white/85")}>
+                        <motion.span initial={{ scale: reduce ? 1 : 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.1 + i * 0.2 }} className={cn("relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2", state === "done" ? "border-[#F0C88A] bg-[#F0C88A] text-[#105D1D]" : state === "now" ? "border-[#F0C88A] bg-[#3D403D] text-[#F0C88A]" : "border-white/20 text-white/85")}>
                           {state === "done" ? <Check className="h-4 w-4" strokeWidth={3} aria-hidden="true" /> : state === "now" ? <Clock className="h-4 w-4" aria-hidden="true" /> : <span className="text-xs font-bold">{i + 1}</span>}
-                          {state === "now" && !reduce && <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full border-2 border-[#F4D27A]/60 [animation-iteration-count:3]" />}
+                          {state === "now" && !reduce && <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full border-2 border-[#F0C88A]/60 [animation-iteration-count:3]" />}
                         </motion.span>
                         <div className="pt-1.5">
                           <p className={cn("font-semibold", state === "next" && "text-white/85")}>{s}</p>
@@ -168,10 +168,10 @@ export function Offices() {
                   <li key={p.id} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${8 + p.x * 0.84}%`, top: `${6 + p.y * 0.86}%` }}>
                     <button type="button" onClick={() => setSel(p.id)} aria-pressed={on} className="group relative flex flex-col items-center focus-visible:outline-none">
                       {on && !reduce && <span aria-hidden="true" className="absolute top-0 h-9 w-9 animate-ping sm:h-11 sm:w-11 rounded-full bg-[#14892A]/30 [animation-iteration-count:3]" />}
-                      <motion.span animate={{ scale: on ? 1.15 : 1 }} className={cn("relative flex h-9 w-9 items-center justify-center rounded-full shadow-lg ring-[3px] sm:h-11 sm:w-11 sm:ring-4 transition group-focus-visible:outline group-focus-visible:outline-[3px] group-focus-visible:outline-[#FFD84D]", on ? "bg-[#14892A] text-white ring-white" : p.hq ? "bg-[#CB9615] text-white ring-white/80" : "bg-white text-[#117F21] ring-[#14892A]/20 group-hover:bg-[#E8F5E9]")}>
+                      <motion.span animate={{ scale: on ? 1.15 : 1 }} className={cn("relative flex h-9 w-9 items-center justify-center rounded-full shadow-lg ring-[3px] sm:h-11 sm:w-11 sm:ring-4 transition group-focus-visible:outline group-focus-visible:outline-[3px] group-focus-visible:outline-[#FFD84D]", on ? "bg-[#14892A] text-white ring-white" : p.hq ? "bg-[#CA8D32] text-white ring-white/80" : "bg-white text-[#117F21] ring-[#14892A]/20 group-hover:bg-[#E8F5E9]")}>
                         {p.hq ? <Landmark className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" /> : <MapPin className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />}
                       </motion.span>
-                      <span className={cn("mt-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold shadow-sm sm:mt-1.5 sm:px-2.5 sm:text-xs", on ? "bg-[#105D1D] text-[#F4D27A]" : "bg-white text-[#164D20]")}>
+                      <span className={cn("mt-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold shadow-sm sm:mt-1.5 sm:px-2.5 sm:text-xs", on ? "bg-[#3D403D] text-[#F0C88A]" : "bg-white text-[#164D20]")}>
                         {p.city}{p.hq && " (HQ)"}
                       </span>
                     </button>
@@ -192,8 +192,8 @@ export function Offices() {
           {/* Office card */}
           <div className="lg:col-span-5" aria-live="polite">
             <AnimatePresence mode="wait">
-              <motion.article key={sel} initial={{ opacity: 0, y: reduce ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : -16 }} transition={{ duration: 0.3, ease }} className="relative h-full overflow-hidden rounded-[2rem] bg-[#105D1D] p-7 text-white sm:p-9">
-                <p className="relative text-xs font-bold uppercase tracking-[0.18em] text-[#F4D27A]">{card.title}</p>
+              <motion.article key={sel} initial={{ opacity: 0, y: reduce ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : -16 }} transition={{ duration: 0.3, ease }} className="relative h-full overflow-hidden rounded-[2rem] bg-[#3D403D] p-7 text-white sm:p-9">
+                <p className="relative text-xs font-bold uppercase tracking-[0.18em] text-[#F0C88A]">{card.title}</p>
                 <h3 className="relative mt-2 text-4xl font-black">{card.city}</h3>
                 <ul className="relative mt-6 space-y-4">
                   <li className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#B9F0C2]" aria-hidden="true" /><span>{card.address}</span></li>
@@ -210,10 +210,10 @@ export function Offices() {
                 <p className="relative mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-white/85">Serves</p>
                 <ul className="relative mt-2 flex flex-wrap gap-1.5">
                   {card.states.map((s) => (
-                    <li key={s} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", s === state ? "bg-[#F4D27A] text-[#105D1D]" : "bg-white/10 text-white/85")}>{s}</li>
+                    <li key={s} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", s === state ? "bg-[#F0C88A] text-[#105D1D]" : "bg-white/10 text-white/85")}>{s}</li>
                   ))}
                 </ul>
-                <a href={mapsUrl(card.address)} target="_blank" rel="noopener noreferrer" className="relative mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CB9615] px-5 font-semibold text-[#1A1206] transition hover:bg-[#E0AA22] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
+                <a href={mapsUrl(card.address)} target="_blank" rel="noopener noreferrer" className="relative mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CA8D32] px-5 font-semibold text-[#1A1206] transition hover:bg-[#D69B45] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
                   <Navigation className="h-4 w-4" aria-hidden="true" /> Get directions
                   <span className="sr-only">(opens Google Maps in a new tab)</span>
                 </a>
@@ -262,11 +262,11 @@ export function Newsroom() {
 
         <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
           <motion.article {...reveal} className="lg:col-span-7">
-            <Link to={newsPath(lead)} className="group relative block h-full min-h-[380px] overflow-hidden rounded-[2rem] bg-[#105D1D] text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#FFD84D]">
+            <Link to={newsPath(lead)} className="group relative block h-full min-h-[380px] overflow-hidden rounded-[2rem] bg-[#3D403D] text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#FFD84D]">
               <img src={lead.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-[1.2s] group-hover:scale-105" />
               <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#105D1D] via-[#105D1D]/50 to-transparent" />
               <span className="absolute inset-x-0 bottom-0 p-7 sm:p-9">
-                <span className="flex items-center gap-3 text-xs"><span className="rounded-full bg-[#CB9615] px-2.5 py-1 font-bold uppercase tracking-wider text-[#1A1206]">{lead.category}</span><span className="text-white/85">{fmt(lead.date)}</span></span>
+                <span className="flex items-center gap-3 text-xs"><span className="rounded-full bg-[#CA8D32] px-2.5 py-1 font-bold uppercase tracking-wider text-[#1A1206]">{lead.category}</span><span className="text-white/85">{fmt(lead.date)}</span></span>
                 <span className="mt-4 block text-2xl font-bold leading-tight sm:text-3xl">{lead.title}</span>
                 <span className="mt-3 block max-w-xl text-white/90">{lead.excerpt}</span>
               </span>
@@ -286,7 +286,7 @@ export function Newsroom() {
                 </Link>
               </motion.article>
             ))}
-            <Spotlight color="rgba(244,210,122,0.2)" className="rounded-3xl bg-gradient-to-br from-[#105D1D] to-[#14892A] p-6 text-white">
+            <Spotlight color="rgba(240,200,138,0.2)" className="rounded-3xl bg-gradient-to-br from-[#105D1D] to-[#14892A] p-6 text-white">
               <p className="font-bold">Media enquiries</p>
               <p className="mt-1 text-sm text-white/90">Journalists can contact Corporate Communications at <a href={`mailto:${headOffice.email}`} className="font-semibold underline">{headOffice.email}</a>.</p>
               <ul className="mt-4 flex flex-wrap gap-2">
@@ -299,7 +299,7 @@ export function Newsroom() {
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs text-gray-500">News items are placeholders until the newsroom is connected to the CMS.</p>
-          <Link to="/news" className="group inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#105D1D] px-5 font-semibold text-white transition hover:bg-[#14892A] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#FFD84D]">
+          <Link to="/news" className="group inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#3D403D] px-5 font-semibold text-white transition hover:bg-[#14892A] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#FFD84D]">
             Open the newsroom
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
           </Link>

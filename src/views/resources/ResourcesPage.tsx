@@ -240,16 +240,16 @@ function Hero({
                 <button
                   type="button"
                   onClick={() => jump(t.id)}
-                  className={cn("group flex w-full items-center gap-4 rounded-2xl bg-[#F6F8F3] p-3 text-left ring-1 ring-black/5 transition duration-300 hover:bg-[#105D1D] hover:text-white", focus)}
+                  className={cn("group flex w-full items-center gap-4 rounded-2xl bg-[#F6F8F3] p-3 text-left ring-1 ring-black/5 transition duration-300 hover:bg-[#3D403D] hover:text-white", focus)}
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#117F21] shadow-sm transition group-hover:bg-[#F4D27A] group-hover:text-[#1A1206]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#117F21] shadow-sm transition group-hover:bg-[#F0C88A] group-hover:text-[#1A1206]">
                     <t.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-bold">{t.label}</span>
                     <span className="block text-xs text-gray-500 transition group-hover:text-white/85">{t.note}</span>
                   </span>
-                  <span className="font-mono text-2xl font-bold text-[#105D1D] transition group-hover:text-[#F4D27A]">{t.n}</span>
+                  <span className="font-mono text-2xl font-bold text-[#105D1D] transition group-hover:text-[#F0C88A]">{t.n}</span>
                 </button>
               </motion.li>
             ))}

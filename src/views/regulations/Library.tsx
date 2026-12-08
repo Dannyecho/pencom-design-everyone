@@ -129,7 +129,7 @@ function Facets({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void }) 
                   layout
                   className={cn(
                     "block w-full rounded-t-[3px] transition-colors",
-                    on ? "bg-[#CB9615]" : f.years.length ? "bg-gray-200 group-hover:bg-[#14892A]/60" : "bg-[#14892A]/70 group-hover:bg-[#14892A]",
+                    on ? "bg-[#CA8D32]" : f.years.length ? "bg-gray-200 group-hover:bg-[#14892A]/60" : "bg-[#14892A]/70 group-hover:bg-[#14892A]",
                   )}
                   style={{ height: `${Math.max(n ? 6 : 2, (n / maxYear) * 100)}%` }}
                 />
@@ -160,7 +160,7 @@ function Facets({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void }) 
                   onClick={() => set({ years: toggle(f.years, y) })}
                   className={cn(
                     "min-h-8 rounded-lg px-2 font-mono text-xs font-semibold ring-1 transition disabled:opacity-40",
-                    on ? "bg-[#105D1D] text-white ring-[#105D1D]" : "bg-white text-[#164D20] ring-black/10 hover:ring-[#14892A]",
+                    on ? "bg-[#3D403D] text-white ring-[#105D1D]" : "bg-white text-[#164D20] ring-black/10 hover:ring-[#14892A]",
                   )}
                 >
                   {y} <span className={on ? "text-white/85" : "text-gray-600"}>({n})</span>
@@ -369,7 +369,7 @@ export default function Library({ f, set, onOpen }: { f: Filters; set: (p: Parti
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.8 }}
                       onClick={c.clear}
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#105D1D] pl-3 pr-2 text-xs font-semibold text-white transition hover:bg-[#B52026] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]"
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#3D403D] pl-3 pr-2 text-xs font-semibold text-white transition hover:bg-[#B52026] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]"
                     >
                       {c.label}
                       <X className="h-3.5 w-3.5" aria-hidden="true" />

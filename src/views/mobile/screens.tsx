@@ -349,7 +349,7 @@ export function GuideScreen({ onBack }: { onBack: () => void }) {
 
 /* ───────────────────────── Notifications ───────────────────────── */
 
-const toneDot: Record<Tone, string> = { critical: "bg-[#B52026]", warning: "bg-[#CB9615]", info: sk.solid, success: sk.solid };
+const toneDot: Record<Tone, string> = { critical: "bg-[#B52026]", warning: "bg-[#CA8D32]", info: sk.solid, success: sk.solid };
 const toneLabel: Record<Tone, string> = { critical: "Important", warning: "Reminder", info: "Update", success: "Update" };
 
 export function NotificationsScreen({ onBack, items, setItems }: { onBack: () => void; items: typeof seedNotifications; setItems: (f: (p: typeof seedNotifications) => typeof seedNotifications) => void }) {

@@ -93,7 +93,7 @@ function GuideDialog({ guide, onClose }: { guide: Guide | null; onClose: () => v
           <>
             <div className="relative overflow-hidden bg-gradient-to-br from-[#105D1D] via-[#105D1D] to-[#14892A] px-6 pb-7 pt-8 text-white sm:px-9">
               <Icon aria-hidden="true" className="absolute -right-6 -top-6 h-44 w-44 text-white/[0.06]" />
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F4D27A]">Guide · {guide.audience}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F0C88A]">Guide · {guide.audience}</p>
               <DialogTitle className="mt-2 pr-10 text-2xl font-bold leading-tight text-white sm:text-3xl">{guide.title}</DialogTitle>
               <DialogDescription className="mt-2 max-w-xl text-white/90">{guide.intro}</DialogDescription>
               <div className="mt-5 flex flex-wrap gap-2 text-sm">
@@ -103,7 +103,7 @@ function GuideDialog({ guide, onClose }: { guide: Guide | null; onClose: () => v
               {/* Reading aids */}
               <div className="mt-6 flex flex-wrap items-center gap-2">
                 {canSpeak && (
-                  <button type="button" onClick={listen} aria-pressed={speaking} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CB9615] px-4 text-sm font-semibold text-[#1A1206] transition hover:bg-[#E0AA22] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
+                  <button type="button" onClick={listen} aria-pressed={speaking} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CA8D32] px-4 text-sm font-semibold text-[#1A1206] transition hover:bg-[#D69B45] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
                     {speaking ? <Square className="h-4 w-4 fill-current" aria-hidden="true" /> : <Headphones className="h-4 w-4" aria-hidden="true" />}
                     {speaking ? "Stop" : "Listen"}
                     {speaking && (
@@ -174,11 +174,11 @@ function GuideDialog({ guide, onClose }: { guide: Guide | null; onClose: () => v
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" /> Back
                   </button>
                   {step < guide.steps.length - 1 ? (
-                    <button type="button" onClick={() => setStep((x) => x + 1)} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-[#14892A] px-4 text-sm font-semibold text-white hover:bg-[#105D1D]">
+                    <button type="button" onClick={() => setStep((x) => x + 1)} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-[#14892A] px-4 text-sm font-semibold text-white hover:bg-[#3D403D]">
                       Next step <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   ) : (
-                    <Link to={guide.link.href} onClick={onClose} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-[#CB9615] px-4 text-sm font-semibold text-[#1A1206] hover:bg-[#E0AA22]">
+                    <Link to={guide.link.href} onClick={onClose} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-[#CA8D32] px-4 text-sm font-semibold text-[#1A1206] hover:bg-[#D69B45]">
                       {guide.link.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   )}
@@ -215,7 +215,7 @@ export default function Guides({ openId, setOpenId }: { openId: string | null; s
                     onClick={() => setOpenId(g.id)}
                     className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl ring-1 ring-black/10/80 bg-white p-7 text-left transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(16,93,29,0.5)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#FFD84D]"
                   >
-                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#14892A] to-[#CB9615] transition-transform duration-500 group-hover:scale-x-100" />
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#14892A] to-[#CA8D32] transition-transform duration-500 group-hover:scale-x-100" />
                     <span className="flex items-start justify-between">
                       <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#117F21] transition duration-500 group-hover:rotate-[-6deg] group-hover:bg-[#14892A] group-hover:text-white">
                         <Icon className="h-6 w-6" aria-hidden="true" />

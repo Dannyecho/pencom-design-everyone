@@ -45,7 +45,7 @@ const initials = (n: string) =>
     .map((w) => w[0])
     .join("")
     .toUpperCase();
-const tones = ["bg-[#105D1D] text-[#F4D27A]", "bg-[#14892A] text-white", "bg-[#CB9615] text-[#1A1206]", "bg-[#E8F5E9] text-[#105D1D]"];
+const tones = ["bg-[#3D403D] text-[#F0C88A]", "bg-[#14892A] text-white", "bg-[#CA8D32] text-[#1A1206]", "bg-[#E8F5E9] text-[#105D1D]"];
 const tone = (id: string) => tones[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % tones.length];
 
 function Monogram({ o, size = "md" }: { o: Operator; size?: "md" | "lg" }) {
@@ -72,7 +72,7 @@ function ContactActions({ o, compact = false }: { o: Operator; compact?: boolean
           aria-label={it.label}
           title={it.text}
           {...(it.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className={cn("inline-flex items-center gap-1.5 rounded-xl font-semibold text-gray-700 ring-1 ring-black/10 transition hover:bg-[#105D1D] hover:text-white hover:ring-[#105D1D]", compact ? "h-10 w-10 justify-center" : "min-h-10 px-3 text-sm", focus)}
+          className={cn("inline-flex items-center gap-1.5 rounded-xl font-semibold text-gray-700 ring-1 ring-black/10 transition hover:bg-[#3D403D] hover:text-white hover:ring-[#105D1D]", compact ? "h-10 w-10 justify-center" : "min-h-10 px-3 text-sm", focus)}
         >
           <it.icon className="h-4 w-4" aria-hidden="true" />
           {!compact && it.text}
@@ -185,8 +185,8 @@ function Hero({ onOpen }: { onOpen: (id: string) => void }) {
                 <motion.ul key="found" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-2">
                   {matches.slice(0, 3).map((o) => (
                     <li key={o.id}>
-                      <button type="button" onClick={() => onOpen(o.id)} className={cn("group flex w-full items-center gap-3 rounded-2xl bg-[#E8F5E9] p-3 text-left transition hover:bg-[#105D1D] hover:text-white", focus)}>
-                        <ShieldCheck className="h-6 w-6 shrink-0 text-[#117F21] group-hover:text-[#F4D27A]" aria-hidden="true" />
+                      <button type="button" onClick={() => onOpen(o.id)} className={cn("group flex w-full items-center gap-3 rounded-2xl bg-[#E8F5E9] p-3 text-left transition hover:bg-[#3D403D] hover:text-white", focus)}>
+                        <ShieldCheck className="h-6 w-6 shrink-0 text-[#117F21] group-hover:text-[#F0C88A]" aria-hidden="true" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate font-bold">{o.name}</span>
                           <span className="block text-xs opacity-75">Licensed {typeInfo[o.type].label}</span>
@@ -264,7 +264,7 @@ function Directory({ onOpen, tabHint }: { onOpen: (id: string) => void; tabHint:
                   const on = tab === t.id;
                   return (
                     <button key={t.id} type="button" role="tab" aria-selected={on} aria-controls="ops-panel" onClick={() => setTab(t.id)} className={cn("relative flex min-h-11 shrink-0 items-center gap-2 rounded-2xl px-4 text-sm font-semibold transition", on ? "text-white" : "text-gray-700 hover:bg-[#F1F5EF]", focus)}>
-                      {on && <motion.span layoutId="ops-tab-pill" className="absolute inset-0 rounded-2xl bg-[#105D1D]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                      {on && <motion.span layoutId="ops-tab-pill" className="absolute inset-0 rounded-2xl bg-[#3D403D]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                       <span className="relative">{t.label}</span>
                       <span className={cn("relative rounded-full px-1.5 text-xs tabular-nums", on ? "bg-white/20" : "bg-gray-100 text-gray-600")}>{t.n}</span>
                     </button>
@@ -328,7 +328,7 @@ function Directory({ onOpen, tabHint }: { onOpen: (id: string) => void; tabHint:
                 <div className="rounded-3xl bg-white px-6 py-12 text-center ring-1 ring-black/10">
                   <Search className="mx-auto h-8 w-8 text-[#117F21]" aria-hidden="true" />
                   <p className="mt-3 font-bold">No operator matches</p>
-                  <button type="button" onClick={() => { setQ(""); setCity("All"); }} className={cn("mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#105D1D] px-5 font-semibold text-white hover:bg-[#14892A]", focus)}>
+                  <button type="button" onClick={() => { setQ(""); setCity("All"); }} className={cn("mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#3D403D] px-5 font-semibold text-white hover:bg-[#14892A]", focus)}>
                     Clear filters
                   </button>
                 </div>
@@ -410,12 +410,12 @@ function Details({ id, onClose }: { id: string | null; onClose: () => void }) {
     <Drawer open={!!o} onClose={onClose} labelledBy="op-name">
       {o && (
         <>
-          <div className="relative overflow-hidden bg-[#105D1D] px-6 pb-7 pt-8 text-white sm:px-8">
+          <div className="relative overflow-hidden bg-[#3D403D] px-6 pb-7 pt-8 text-white sm:px-8">
             <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#14892A] blur-3xl" />
             <div className="relative flex items-center gap-4 pr-12">
               <Monogram o={o} size="lg" />
               <div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#F4D27A] px-2.5 py-0.5 text-xs font-bold text-[#1A1206]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#F0C88A] px-2.5 py-0.5 text-xs font-bold text-[#1A1206]">
                   <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   Licensed
                 </span>
@@ -483,9 +483,9 @@ function HowItWorks() {
     <section id="how" aria-labelledby="how-title" className={cn(sectionCls, "bg-[#F6F8F3]")}>
       <div className="mx-auto max-w-7xl">
         <Headline id="how-title" n="02" kicker="How it works" title="Three safeguards around your savings" mark="Three safeguards" intro="The company that invests your money never holds it. A separate custodian keeps the assets, and PenCom supervises both." />
-        <Rise className="mt-10 rounded-[2rem] bg-[#105D1D] p-5 text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:p-7">
+        <Rise className="mt-10 rounded-[2rem] bg-[#3D403D] p-5 text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:p-7">
           <p className="flex items-center justify-center gap-2 text-center font-semibold">
-            <ShieldCheck className="h-5 w-5 text-[#F4D27A]" aria-hidden="true" />
+            <ShieldCheck className="h-5 w-5 text-[#F0C88A]" aria-hidden="true" />
             PenCom licenses, supervises and inspects every operator
           </p>
           <ol className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-0">
@@ -494,7 +494,7 @@ function HowItWorks() {
                 {i > 0 && (
                   <span aria-hidden="true" className="absolute -left-0 top-1/2 hidden h-[2px] w-12 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-white/25 md:block">
                     {!reduce && (
-                      <motion.span className="absolute inset-y-0 w-4 rounded-full bg-[#F4D27A]" initial={{ left: "-30%" }} whileInView={{ left: "110%" }} viewport={{ once: false }} transition={{ duration: 1.4, repeat: 3, ease: "easeInOut", delay: i * 0.3 }} />
+                      <motion.span className="absolute inset-y-0 w-4 rounded-full bg-[#F0C88A]" initial={{ left: "-30%" }} whileInView={{ left: "110%" }} viewport={{ once: false }} transition={{ duration: 1.4, repeat: 3, ease: "easeInOut", delay: i * 0.3 }} />
                     )}
                   </span>
                 )}
@@ -540,7 +540,7 @@ function Funds() {
               <legend className="font-bold">I am…</legend>
               <div className="mt-3 grid grid-cols-3 gap-2">
                 {([["working", "Working"], ["retired", "Retired"], ["ppp", "Self-employed (PPP)"]] as const).map(([v, l]) => (
-                  <label key={v} className={cn("flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-2 text-center text-sm font-semibold ring-1 transition has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-[#FFD84D]", status === v ? "bg-[#105D1D] text-white ring-[#105D1D]" : "text-gray-700 ring-black/10 hover:ring-[#14892A]")}>
+                  <label key={v} className={cn("flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-2 text-center text-sm font-semibold ring-1 transition has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-[#FFD84D]", status === v ? "bg-[#3D403D] text-white ring-[#105D1D]" : "text-gray-700 ring-black/10 hover:ring-[#14892A]")}>
                     <input type="radio" name="fund-status" value={v} checked={status === v} onChange={() => setStatus(v)} className="sr-only" />
                     {l}
                   </label>
@@ -576,11 +576,11 @@ function Funds() {
               const mine = f.key === yours;
               const open = options.includes(f.key);
               return (
-                <motion.li key={f.key} layout className={cn("relative rounded-3xl p-5 ring-1 transition-colors duration-300", mine ? "bg-[#105D1D] text-white ring-[#105D1D] shadow-[0_30px_60px_-30px_rgba(22,77,32,0.7)]" : open ? "bg-[#FFF8E1] ring-[#CB9615]/30" : "bg-white ring-black/10")}>
+                <motion.li key={f.key} layout className={cn("relative rounded-3xl p-5 ring-1 transition-colors duration-300", mine ? "bg-[#3D403D] text-white ring-[#105D1D] shadow-[0_30px_60px_-30px_rgba(22,77,32,0.7)]" : open ? "bg-[#FFF8E1] ring-[#CA8D32]/30" : "bg-white ring-black/10")}>
                   <div className="flex items-center justify-between">
-                    <span className={cn("font-mono text-3xl font-bold", mine ? "text-[#F4D27A]" : "text-[#105D1D]")}>Fund {f.key}</span>
-                    {mine && <span className="rounded-full bg-[#F4D27A] px-2.5 py-1 text-xs font-bold text-[#1A1206]">Your fund</span>}
-                    {open && <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#7A5200] ring-1 ring-[#CB9615]/30">You can choose this</span>}
+                    <span className={cn("font-mono text-3xl font-bold", mine ? "text-[#F0C88A]" : "text-[#105D1D]")}>Fund {f.key}</span>
+                    {mine && <span className="rounded-full bg-[#F0C88A] px-2.5 py-1 text-xs font-bold text-[#1A1206]">Your fund</span>}
+                    {open && <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#7A5200] ring-1 ring-[#CA8D32]/30">You can choose this</span>}
                   </div>
                   <p className={cn("mt-3 font-semibold", mine ? "text-white" : "text-[#1C4226]")}>{f.who}</p>
                   <p className={cn("mt-1 text-sm leading-relaxed", mine ? "text-white/80" : "text-gray-600")}>{f.note}</p>
@@ -600,13 +600,13 @@ function Performance() {
   return (
     <section id="performance" aria-labelledby="perf-title" className={cn(sectionCls, "pb-24")}>
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="relative overflow-hidden rounded-[2rem] bg-[#105D1D] p-7 text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:p-10 lg:col-span-8">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#3D403D] p-7 text-white shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:p-10 lg:col-span-8">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#14892A] blur-3xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-[#CB9615]/30 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-[#CA8D32]/30 blur-3xl" />
           <div className="relative">
             <Headline id="perf-title" n="04" kicker="Performance and reporting" title="Compare PFA performance and fees" mark="performance and fees" dark />
             <p className="mt-4 max-w-xl text-white/80">Returns by fund, assets under management and published fees, with the data to download. Past returns don’t guarantee future returns.</p>
-            <Link to="/performance" className={cn("group mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#F4D27A] px-5 font-semibold text-[#1A1206] transition hover:bg-white", focus)}>
+            <Link to="/performance" className={cn("group mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#F0C88A] px-5 font-semibold text-[#1A1206] transition hover:bg-white", focus)}>
               <BarChart3 className="h-5 w-5" aria-hidden="true" />
               See industry performance
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -620,7 +620,7 @@ function Performance() {
           <h2 className="mt-5 text-xl font-bold">Problem with an operator?</h2>
           <p className="mt-2 text-gray-600">Complain to the operator first. If it isn’t resolved, or someone unlicensed approaches you, tell PenCom.</p>
           <div className="mt-auto pt-6">
-          <Link to="/connect#report" className={cn("group inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-[#105D1D] px-4 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
+          <Link to="/connect#report" className={cn("group inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-[#3D403D] px-4 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
             <Building2 className="h-4 w-4" aria-hidden="true" />
             Report to PenCom
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />

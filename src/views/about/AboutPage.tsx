@@ -85,7 +85,7 @@ function Hero() {
           animate={reduce ? undefined : { x: [0, 60, 0], y: [0, 40, 0] }}
           transition={{ duration: 18, repeat: 2, ease: "easeInOut" }}
         />
-        <div className="absolute -right-32 top-24 h-[28rem] w-[28rem] rounded-full bg-[#F8E2A8]/70 blur-[110px]" />
+        <div className="absolute -right-32 top-24 h-[28rem] w-[28rem] rounded-full bg-white/70 blur-[110px]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(16,93,29,0.08)_1px,transparent_0)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
       </div>
 
@@ -120,7 +120,7 @@ function Hero() {
             <span className="relative inline-block max-w-full text-[#117F21] sm:inline sm:whitespace-nowrap">
               {heroTitle.mark}
               <svg aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full">
-                <motion.path d="M2 12 C 80 2, 200 2, 298 9" fill="none" stroke="#CB9615" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.5, ease }} />
+                <motion.path d="M2 12 C 80 2, 200 2, 298 9" fill="none" stroke="#CA8D32" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.5, ease }} />
               </svg>
             </span>
             {heroTitle.after}
@@ -129,7 +129,7 @@ function Hero() {
             The National Pension Commission licenses and supervises every pension operator in Nigeria, so that what workers save is invested safely and paid when they retire. Established in 2004, we now work under the Pension Reform Act 2014.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" onClick={() => scrollToId("history", !reduce)} className={cn("group inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#105D1D] px-5 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
+            <button type="button" onClick={() => scrollToId("history", !reduce)} className={cn("group inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#3D403D] px-5 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
               Explore our history
               <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
             </button>
@@ -146,7 +146,7 @@ function Hero() {
           transition={{ duration: 0.9, delay: 0.15, ease }}
           className="relative lg:col-span-6"
         >
-          <div aria-hidden="true" className="absolute -inset-3 -z-10 translate-x-3 translate-y-3 rounded-[2.2rem] bg-[#105D1D]" />
+          <div aria-hidden="true" className="absolute -inset-3 -z-10 translate-x-3 translate-y-3 rounded-[2.2rem] bg-[#3D403D]" />
           <div className="relative h-[28rem] overflow-hidden rounded-[2rem] bg-[#1C4226] shadow-[0_40px_80px_-40px_rgba(22,77,32,0.7)] sm:h-[32rem]">
             <img
               src="/images/site/board-meeting-1920.webp"
@@ -226,7 +226,7 @@ function SectionNav() {
                   aria-current={on ? "location" : undefined}
                   className={cn("relative flex min-h-10 items-center rounded-xl px-4 text-sm font-semibold transition", on ? "text-white" : "text-gray-700 hover:bg-[#F1F5EF]", focus)}
                 >
-                  {on && <motion.span layoutId="about-nav-pill" className="absolute inset-0 rounded-xl bg-[#105D1D]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                  {on && <motion.span layoutId="about-nav-pill" className="absolute inset-0 rounded-xl bg-[#3D403D]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                   <span className="relative">{s.label}</span>
                 </a>
               </li>

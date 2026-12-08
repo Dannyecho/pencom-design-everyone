@@ -25,8 +25,8 @@ export default function UpdatesDrawer() {
 
   return (
     <Drawer open={open} onClose={() => setOpen(false)} labelledBy="updates-drawer-title">
-      <div className="relative overflow-hidden bg-[#105D1D] px-6 pb-8 pt-8 text-white sm:px-8">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#F4D27A]/20 blur-3xl" />
+      <div className="relative overflow-hidden bg-[#3D403D] px-6 pb-8 pt-8 text-white sm:px-8">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#F0C88A]/20 blur-3xl" />
         <p className="relative inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] ring-1 ring-white/20">
           <Megaphone className="h-4 w-4" aria-hidden="true" /> Latest updates
         </p>

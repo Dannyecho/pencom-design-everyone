@@ -55,7 +55,7 @@ function Paras({ blocks }: { blocks: Para[] }) {
     <div className="space-y-3">
       {blocks.map((p, i) =>
         p.insight ? (
-          <aside key={i} className="relative overflow-hidden rounded-2xl border border-[#CB9615]/30 bg-gradient-to-br from-[#FFF8E1] to-white p-5">
+          <aside key={i} className="relative overflow-hidden rounded-2xl border border-[#CA8D32]/30 bg-gradient-to-br from-[#FFF8E1] to-white p-5">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#8A6100]"><Lightbulb className="h-4 w-4" aria-hidden="true" /> Further insight</p>
             <p className="mt-2 font-serif leading-[1.75] text-gray-800">{p.x}</p>
           </aside>
@@ -81,7 +81,7 @@ export default function ReportPage() {
   const cols = [
     { k: "What is working", icon: TrendingUp, tone: "from-[#14892A] to-[#36A045]", items: bullets.slice(0, 5) },
     { k: "What is at risk", icon: AlertTriangle, tone: "from-[#B52026] to-[#D9534F]", items: bullets.slice(5, 10) },
-    { k: "What we will do", icon: Target, tone: "from-[#9A6F06] to-[#CB9615]", items: bullets.slice(10) },
+    { k: "What we will do", icon: Target, tone: "from-[#9A6F06] to-[#CA8D32]", items: bullets.slice(10) },
   ];
   const domainChs = data?.filter((c) => ["04", "05", "06", "07", "08"].includes(c.n)) ?? [];
   const toc = [
@@ -122,12 +122,12 @@ export default function ReportPage() {
               <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {tiles.map((t, i) => (
                   <motion.li key={t.k} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 4) * 0.07, ease }}>
-                    <Spotlight color="rgba(244,210,122,0.2)" className="h-full rounded-3xl bg-[#105D1D] p-5 text-white">
+                    <Spotlight color="rgba(240,200,138,0.2)" className="h-full rounded-3xl bg-[#3D403D] p-5 text-white">
                       <div className="flex flex-col-reverse items-start gap-2">
                         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/85">{t.k}</p>
                         <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider", STATUS[t.s])}>{t.s}</span>
                       </div>
-                      <CountUp value={t.v} className="mt-3 block font-display text-3xl font-bold text-[#F4D27A]" />
+                      <CountUp value={t.v} className="mt-3 block font-display text-3xl font-bold text-[#F0C88A]" />
                       <p className="mt-2 text-sm leading-snug text-white/85">{t.note}</p>
                     </Spotlight>
                   </motion.li>
@@ -211,7 +211,7 @@ export default function ReportPage() {
                         <ol className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
                           {c.blocks.filter((b) => b.b).map((b, i) => (
                             <motion.li key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 6) * 0.04 }} className="flex gap-3 rounded-2xl bg-[#F6F8F3] p-4 text-sm leading-relaxed text-gray-700">
-                              <Flag className="mt-0.5 h-4 w-4 shrink-0 text-[#CB9615]" aria-hidden="true" />{b.x}
+                              <Flag className="mt-0.5 h-4 w-4 shrink-0 text-[#CA8D32]" aria-hidden="true" />{b.x}
                             </motion.li>
                           ))}
                         </ol>

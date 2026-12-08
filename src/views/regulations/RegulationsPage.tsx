@@ -148,7 +148,7 @@ function Hero({ onSearch, onType, onOpen }: { onSearch: (q: string) => void; onT
               placeholder="e.g. “RSA transfer”, “PPP”"
               className="min-h-12 w-full min-w-0 bg-transparent text-base placeholder:text-gray-400 focus:outline-none"
             />
-            <button type="submit" className={cn("min-h-12 shrink-0 rounded-xl bg-[#14892A] px-5 font-semibold text-white transition hover:bg-[#105D1D]", focus)}>
+            <button type="submit" className={cn("min-h-12 shrink-0 rounded-xl bg-[#14892A] px-5 font-semibold text-white transition hover:bg-[#3D403D]", focus)}>
               Search
             </button>
           </form>
@@ -162,7 +162,7 @@ function Hero({ onSearch, onType, onOpen }: { onSearch: (q: string) => void; onT
                   setQ(x);
                   onSearch(x);
                 }}
-                className={cn("rounded-full bg-white/80 px-3 py-1 font-medium text-[#105D1D] ring-1 ring-black/10 transition hover:bg-[#105D1D] hover:text-white", focus)}
+                className={cn("rounded-full bg-white/80 px-3 py-1 font-medium text-[#105D1D] ring-1 ring-black/10 transition hover:bg-[#3D403D] hover:text-white", focus)}
               >
                 {x}
               </button>
@@ -203,14 +203,14 @@ function Hero({ onSearch, onType, onOpen }: { onSearch: (q: string) => void; onT
                 <button
                   type="button"
                   onClick={() => onOpen(d.id)}
-                  className={cn("group flex w-full items-start gap-3 rounded-2xl bg-[#F6F8F3] p-3.5 text-left ring-1 ring-black/5 transition duration-300 hover:bg-[#105D1D] hover:text-white", focus)}
+                  className={cn("group flex w-full items-start gap-3 rounded-2xl bg-[#F6F8F3] p-3.5 text-left ring-1 ring-black/5 transition duration-300 hover:bg-[#3D403D] hover:text-white", focus)}
                 >
                   <span className={cn("mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider", typeStyle[d.type].chip)}>{d.type}</span>
                   <span className="min-w-0 flex-1">
                     <span className="line-clamp-2 font-semibold leading-snug">{d.title}</span>
                     <span className="mt-0.5 block font-mono text-xs text-gray-500 transition group-hover:text-white/85">{fmtDate(d.date)}</span>
                   </span>
-                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-gray-500 transition group-hover:translate-x-0.5 group-hover:text-[#F4D27A]" aria-hidden="true" />
+                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-gray-500 transition group-hover:translate-x-0.5 group-hover:text-[#F0C88A]" aria-hidden="true" />
                 </button>
               </motion.li>
             ))}
@@ -219,7 +219,7 @@ function Hero({ onSearch, onType, onOpen }: { onSearch: (q: string) => void; onT
             to="/regulations/pension-reform-act"
             className={cn("group mt-3 flex items-center gap-4 rounded-2xl bg-gradient-to-r from-[#105D1D] to-[#14892A] p-4 text-white transition hover:shadow-lg", focus)}
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F4D27A] text-[#1A1206]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0C88A] text-[#1A1206]">
               <Gavel className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1">

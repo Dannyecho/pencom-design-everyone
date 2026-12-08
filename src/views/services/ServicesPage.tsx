@@ -132,7 +132,7 @@ function Hero({ onPick }: { onPick: (anchor: string) => void }) {
             </select>
             <ArrowRight aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 rotate-90 text-gray-500" />
           </span>
-          <button type="submit" className={cn("group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#105D1D] px-5 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
+          <button type="submit" className={cn("group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#3D403D] px-5 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
             Show me how
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </button>
@@ -149,9 +149,9 @@ function Hero({ onPick }: { onPick: (anchor: string) => void }) {
                   <button
                     type="button"
                     onClick={() => onPick(j.anchor)}
-                    className={cn("group flex h-full w-full items-start gap-3 rounded-2xl bg-[#F6F8F3] p-3 text-left ring-1 ring-black/5 transition duration-300 hover:-translate-y-0.5 hover:bg-[#105D1D] hover:text-white", focus)}
+                    className={cn("group flex h-full w-full items-start gap-3 rounded-2xl bg-[#F6F8F3] p-3 text-left ring-1 ring-black/5 transition duration-300 hover:-translate-y-0.5 hover:bg-[#3D403D] hover:text-white", focus)}
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#117F21] shadow-sm transition group-hover:bg-[#F4D27A] group-hover:text-[#1A1206]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#117F21] shadow-sm transition group-hover:bg-[#F0C88A] group-hover:text-[#1A1206]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
@@ -235,7 +235,7 @@ function Panel({ j, onHandoff }: { j: Journey; onHandoff: (key: string) => void 
       className="overflow-hidden rounded-[2rem] bg-white shadow-[0_40px_80px_-50px_rgba(16,93,29,0.55)] ring-1 ring-black/10"
     >
       <header className="relative flex flex-col gap-5 border-b border-black/5 bg-[#F6F8F3] p-6 sm:flex-row sm:p-8">
-        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#105D1D] text-[#F4D27A] shadow-[0_14px_30px_-14px_rgba(16,93,29,0.9)]">
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#3D403D] text-[#F0C88A] shadow-[0_14px_30px_-14px_rgba(16,93,29,0.9)]">
           <Icon className="h-8 w-8" aria-hidden="true" />
         </span>
         <div className="min-w-0">
@@ -285,7 +285,7 @@ function Panel({ j, onHandoff }: { j: Journey; onHandoff: (key: string) => void 
         <div>
           <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-gray-500">Steps</h4>
           <ol className="relative mt-4 space-y-5 pl-12">
-            <motion.span aria-hidden="true" initial={{ scaleY: reduce ? 1 : 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.8, delay: 0.2, ease }} className="absolute bottom-3 left-[19px] top-3 w-[3px] origin-top rounded-full bg-gradient-to-b from-[#14892A] to-[#CB9615]" />
+            <motion.span aria-hidden="true" initial={{ scaleY: reduce ? 1 : 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.8, delay: 0.2, ease }} className="absolute bottom-3 left-[19px] top-3 w-[3px] origin-top rounded-full bg-gradient-to-b from-[#14892A] to-[#CA8D32]" />
             {j.steps.map((s, i) => (
               <motion.li key={s.title} initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.15 + i * 0.08, ease }} className="relative">
                 <span className="absolute -left-12 flex h-10 w-10 items-center justify-center rounded-full bg-white font-mono font-bold text-[#117F21] ring-[3px] ring-[#14892A]">{i + 1}</span>
@@ -295,19 +295,19 @@ function Panel({ j, onHandoff }: { j: Journey; onHandoff: (key: string) => void 
             ))}
           </ol>
 
-          <div className="mt-8 rounded-3xl bg-[#FFF8E1] p-5 ring-1 ring-[#CB9615]/25">
+          <div className="mt-8 rounded-3xl bg-[#FFF8E1] p-5 ring-1 ring-[#CA8D32]/25">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#7A5604]">Where to go next</p>
             {portal ? (
               <>
                 <p className="mt-2 font-semibold">{portal.full}</p>
                 <p className="text-sm text-gray-700">{portal.use}</p>
-                <button type="button" onClick={() => onHandoff(portal.key)} className={cn("mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#105D1D] px-4 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}>
+                <button type="button" onClick={() => onHandoff(portal.key)} className={cn("mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#3D403D] px-4 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}>
                   Go to {portal.name}
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </button>
               </>
             ) : (
-              <Link to={j.link.href.startsWith("#") ? `/services${j.link.href}` : j.link.href} className={cn("group mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#105D1D] px-4 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}>
+              <Link to={j.link.href.startsWith("#") ? `/services${j.link.href}` : j.link.href} className={cn("group mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#3D403D] px-4 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}>
                 {j.link.label}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
@@ -351,8 +351,8 @@ function Journeys({ active, onChoose, onHandoff }: { active: string; onChoose: (
                         onClick={() => onChoose(x.anchor)}
                         className={cn("relative isolate flex min-h-14 w-full items-center gap-3 rounded-2xl px-3 text-left text-sm font-semibold transition-colors", on ? "text-white" : "bg-white text-gray-800 ring-1 ring-black/5 hover:bg-[#F1F5EF] lg:bg-transparent lg:ring-0", focus)}
                       >
-                        {on && <motion.span layoutId="svc-rail-pill" className="absolute inset-0 -z-10 rounded-2xl bg-[#105D1D] shadow-[0_14px_30px_-14px_rgba(16,93,29,0.9)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
-                        <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl", on ? "bg-white/10 text-[#F4D27A]" : "bg-[#E8F5E9] text-[#117F21]")}>
+                        {on && <motion.span layoutId="svc-rail-pill" className="absolute inset-0 -z-10 rounded-2xl bg-[#3D403D] shadow-[0_14px_30px_-14px_rgba(16,93,29,0.9)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                        <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl", on ? "bg-white/10 text-[#F0C88A]" : "bg-[#E8F5E9] text-[#117F21]")}>
                           <I className="h-5 w-5" aria-hidden="true" />
                         </span>
                         <span className="whitespace-nowrap lg:whitespace-normal">{x.short}</span>
@@ -401,7 +401,7 @@ function Portals({ onHandoff }: { onHandoff: (key: string) => void }) {
                     className={cn("group flex h-full w-full flex-col rounded-3xl bg-white p-6 text-left ring-1 ring-black/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(22,77,32,0.55)] hover:ring-[#14892A]/30", focus)}
                   >
                     <span className="flex items-center justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#117F21] transition duration-500 group-hover:rotate-6 group-hover:bg-[#105D1D] group-hover:text-[#F4D27A]">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#117F21] transition duration-500 group-hover:rotate-6 group-hover:bg-[#3D403D] group-hover:text-[#F0C88A]">
                         <I className="h-6 w-6" aria-hidden="true" />
                       </span>
                       <ExternalLink className="h-5 w-5 text-gray-500 transition group-hover:text-[#117F21]" aria-hidden="true" />
@@ -433,9 +433,9 @@ function Handoff({ portalKey, onClose }: { portalKey: string | null; onClose: ()
     <Modal open={!!p} onClose={onClose} labelledBy="handoff-title" className="max-w-lg">
       {p && (
         <>
-          <div className="relative overflow-hidden bg-[#105D1D] p-7 pr-16 text-white">
+          <div className="relative overflow-hidden bg-[#3D403D] p-7 pr-16 text-white">
             <I aria-hidden="true" className="absolute -right-4 -top-4 h-36 w-36 text-white/[0.07]" />
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F4D27A]">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F0C88A]">
               <LogOut className="h-4 w-4" aria-hidden="true" />
               You’re about to leave this site
             </p>
@@ -472,7 +472,7 @@ function Handoff({ portalKey, onClose }: { portalKey: string | null; onClose: ()
             </p>
             <div className="flex flex-wrap gap-3">
               {p.url ? (
-                <a href={p.url} target="_blank" rel="noopener noreferrer" onClick={onClose} className={cn("inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#105D1D] px-5 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" onClick={onClose} className={cn("inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#3D403D] px-5 font-semibold text-white transition hover:bg-[#14892A]", focus)}>
                   Continue to {p.name}
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   <span className="sr-only">(opens in a new tab)</span>
@@ -507,12 +507,12 @@ function Help() {
           {cards.map((c, i) => {
             const cls = cn(
               "group flex h-full w-full flex-col rounded-3xl p-7 text-left transition duration-300 hover:-translate-y-1",
-              c.tone === "green" ? "bg-[#105D1D] text-white shadow-[0_30px_60px_-30px_rgba(22,77,32,0.7)]" : c.tone === "red" ? "bg-white ring-1 ring-[#B52026]/20" : "bg-[#FFF8E1] ring-1 ring-[#CB9615]/25",
+              c.tone === "green" ? "bg-[#3D403D] text-white shadow-[0_30px_60px_-30px_rgba(22,77,32,0.7)]" : c.tone === "red" ? "bg-white ring-1 ring-[#B52026]/20" : "bg-[#FFF8E1] ring-1 ring-[#CA8D32]/25",
               focus,
             );
             const inner = (
               <>
-                <span className={cn("flex h-12 w-12 items-center justify-center rounded-2xl", c.tone === "green" ? "bg-white/10 text-[#F4D27A]" : c.tone === "red" ? "bg-[#FCEBEB] text-[#B52026]" : "bg-white text-[#8A6100]")}>
+                <span className={cn("flex h-12 w-12 items-center justify-center rounded-2xl", c.tone === "green" ? "bg-white/10 text-[#F0C88A]" : c.tone === "red" ? "bg-[#FCEBEB] text-[#B52026]" : "bg-white text-[#8A6100]")}>
                   <c.icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <span className="mt-5 block text-xl font-bold">{c.title}</span>

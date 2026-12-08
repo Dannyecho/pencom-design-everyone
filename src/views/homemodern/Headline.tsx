@@ -48,10 +48,10 @@ export default function Headline({
     <header className={cn("grid grid-cols-1 gap-6", !stacked && "items-end lg:grid-cols-12 lg:gap-10")}>
       <div className={stacked ? undefined : "lg:col-span-7"}>
         <p className={cn("flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em]", dark ? "text-white/80" : "text-[#105D1D]")}>
-          <span className={cn("font-mono text-sm tracking-normal", dark ? "text-[#F4D27A]" : "text-[#8A6100]")}>{n}</span>
+          <span className={cn("font-mono text-sm tracking-normal", dark ? "text-[#F0C88A]" : "text-[#8A6100]")}>{n}</span>
           <motion.span
             aria-hidden="true"
-            className={cn("h-[2px] w-12 origin-left rounded-full", dark ? "bg-[#F4D27A]/70" : "bg-[#14892A]/50")}
+            className={cn("h-[2px] w-12 origin-left rounded-full", dark ? "bg-[#F0C88A]/70" : "bg-[#14892A]/50")}
             initial={{ scaleX: reduce ? 1 : 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={view}
@@ -70,8 +70,8 @@ export default function Headline({
               className={cn(
                 "box-decoration-clone rounded-md bg-no-repeat px-1",
                 dark
-                  ? "bg-[linear-gradient(transparent_58%,rgba(244,210,122,0.45)_58%)]"
-                  : "bg-[linear-gradient(transparent_58%,rgba(244,210,122,0.75)_58%)]",
+                  ? "bg-[linear-gradient(transparent_58%,rgba(240,200,138,0.45)_58%)]"
+                  : "bg-[linear-gradient(transparent_58%,rgba(240,200,138,0.75)_58%)]",
               )}
               initial={{ backgroundSize: reduce ? "100% 100%" : "0% 100%" }}
               whileInView={{ backgroundSize: "100% 100%" }}

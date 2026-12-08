@@ -28,7 +28,7 @@ function Segmented<T extends string>({ value, options, onChange, label, id, dark
     <div role="radiogroup" aria-label={label} className={cn("inline-flex flex-wrap gap-1 rounded-2xl p-1", dark ? "bg-white/10" : "bg-white shadow-sm ring-1 ring-gray-200")}>
       {options.map((o) => (
         <button key={o} type="button" role="radio" aria-checked={value === o} onClick={() => onChange(o)} className={cn("relative min-h-10 rounded-xl px-4 text-sm font-semibold transition-colors", ring, value === o ? (dark ? "text-[#105D1D]" : "text-white") : dark ? "text-white/85 hover:text-white" : "text-gray-600 hover:text-[#117F21]")}>
-          {value === o && <motion.span layoutId={`seg-${id}`} className={cn("absolute inset-0 rounded-xl", dark ? "bg-[#F4D27A]" : "bg-gradient-to-r from-[#105D1D] to-[#14892A]")} transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
+          {value === o && <motion.span layoutId={`seg-${id}`} className={cn("absolute inset-0 rounded-xl", dark ? "bg-[#F0C88A]" : "bg-gradient-to-r from-[#105D1D] to-[#14892A]")} transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
           <span className="relative">{o}</span>
         </button>
       ))}
@@ -91,7 +91,7 @@ export function PerfHero() {
           </p>
           <svg viewBox="0 0 300 80" className="mt-6 h-28 w-full overflow-visible" aria-hidden="true" preserveAspectRatio="none">
             <defs>
-              <linearGradient id="hero-spark" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#14892A" /><stop offset="1" stopColor="#CB9615" /></linearGradient>
+              <linearGradient id="hero-spark" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#14892A" /><stop offset="1" stopColor="#CA8D32" /></linearGradient>
               <linearGradient id="hero-fill" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#14892A" stopOpacity="0.18" /><stop offset="1" stopColor="#14892A" stopOpacity="0" /></linearGradient>
             </defs>
             <motion.polygon points={`0,80 ${pts} 300,80`} fill="url(#hero-fill)" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.8 }} />
@@ -189,7 +189,7 @@ export function FundsSection() {
   const reduce = useReducedMotion();
   const max = Math.max(...f.rows.map((r) => r.v));
   return (
-    <section id="funds" aria-labelledby="funds-title" className="relative isolate scroll-mt-[160px] overflow-hidden bg-[#105D1D] py-20 text-white sm:py-24">
+    <section id="funds" aria-labelledby="funds-title" className="relative isolate scroll-mt-[160px] overflow-hidden bg-[#3D403D] py-20 text-white sm:py-24">
       <div aria-hidden="true" className="absolute -right-40 top-10 -z-10 h-[460px] w-[460px] rounded-full bg-[#14892A]/40 blur-[140px]" />
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeading id="funds-title" dark eyebrow="Fund types" title="Savings by fund type" highlight="fund type" intro="Your PFA places your savings in a fund that matches your age and appetite for risk. Fund II holds the largest share." action={<Segmented dark value={p} options={fundTypes.map((x) => x.label)} onChange={setP} label="Reporting month" id="funds" />} />
@@ -206,7 +206,7 @@ export function FundsSection() {
                       <p className="text-xs text-white/85">{r.who}</p>
                     </div>
                     <div className="h-4 overflow-hidden rounded-full bg-white/10">
-                      <motion.div className="relative h-full rounded-full bg-gradient-to-r from-[#36A045] to-[#F4D27A]" initial={{ width: 0 }} whileInView={{ width: `${(r.v / max) * 100}%` }} viewport={{ once: true }} transition={{ duration: reduce ? 0 : 1, delay: reduce ? 0 : i * 0.1, ease }}>
+                      <motion.div className="relative h-full rounded-full bg-gradient-to-r from-[#36A045] to-[#F0C88A]" initial={{ width: 0 }} whileInView={{ width: `${(r.v / max) * 100}%` }} viewport={{ once: true }} transition={{ duration: reduce ? 0 : 1, delay: reduce ? 0 : i * 0.1, ease }}>
                       </motion.div>
                     </div>
                     <p className="font-display font-bold tabular-nums sm:text-right">{tn(r.v)} <span className="text-xs font-normal text-white/85">{((r.v / f.total) * 100).toFixed(0)}%</span></p>
@@ -218,7 +218,7 @@ export function FundsSection() {
             caption="Other funds are worked out as total assets minus the funds listed. Source: PenCom monthly portfolio reports."
           />
         </div>
-        <p className="mt-6 text-sm text-white/85">Not sure which fund you are in? <Link to="/resources/faq" className="font-semibold text-[#F4D27A] underline underline-offset-2">Read the FAQ</Link> or ask your PFA.</p>
+        <p className="mt-6 text-sm text-white/85">Not sure which fund you are in? <Link to="/resources/faq" className="font-semibold text-[#F0C88A] underline underline-offset-2">Read the FAQ</Link> or ask your PFA.</p>
       </div>
     </section>
   );
@@ -259,28 +259,28 @@ export function CoverageSection() {
             </div>
           </motion.div>
 
-          <motion.div {...reveal} className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#FFF8E1] to-white p-6 ring-1 ring-[#CB9615]/25 sm:p-8">
+          <motion.div {...reveal} className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#FFF8E1] to-white p-6 ring-1 ring-[#CA8D32]/25 sm:p-8">
             <div className="flex items-start justify-between gap-3"><h3 className="text-lg font-bold text-[#164D20]">Personal Pension Plan</h3><AsAt>{ppp.asAt}</AsAt></div>
             <div className="mt-6 flex flex-col items-center gap-8 sm:flex-row">
               <div className="relative h-36 w-36 shrink-0">
                 <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" role="img" aria-label={`${pct.toFixed(1)}% of Personal Pension Plan accounts have received a contribution`}>
                   <circle cx="60" cy="60" r={R} fill="none" stroke="#F3E6C2" strokeWidth="12" />
-                  <motion.circle cx="60" cy="60" r={R} fill="none" stroke="#CB9615" strokeWidth="12" strokeLinecap="round" strokeDasharray={C} initial={{ strokeDashoffset: C }} whileInView={{ strokeDashoffset: C * (1 - pct / 100) }} viewport={{ once: true }} transition={{ duration: reduce ? 0 : 1.4, ease }} />
+                  <motion.circle cx="60" cy="60" r={R} fill="none" stroke="#CA8D32" strokeWidth="12" strokeLinecap="round" strokeDasharray={C} initial={{ strokeDashoffset: C }} whileInView={{ strokeDashoffset: C * (1 - pct / 100) }} viewport={{ once: true }} transition={{ duration: reduce ? 0 : 1.4, ease }} />
                 </svg>
                 <span className="absolute inset-0 flex flex-col items-center justify-center"><span className="font-display text-2xl font-bold text-[#7A5600]">{pct.toFixed(1)}%</span><span className="text-[11px] text-gray-500">funded</span></span>
               </div>
               <div>
                 <p className="text-gray-700"><strong className="text-[#164D20]">{ppp.registered.toLocaleString("en-NG")}</strong> accounts opened, but only <strong className="text-[#164D20]">{ppp.funded.toLocaleString("en-NG")}</strong> have received a contribution.</p>
-                <Link to="/services#ppp" className={cn("group mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CB9615] px-4 font-semibold text-[#1A1206] hover:bg-[#E0AA22]", ring)}>Start saving in a PPP <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link>
+                <Link to="/services#ppp" className={cn("group mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CA8D32] px-4 font-semibold text-[#1A1206] hover:bg-[#D69B45]", ring)}>Start saving in a PPP <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link>
               </div>
             </div>
           </motion.div>
 
-          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.1 }} className="relative overflow-hidden rounded-[2rem] bg-[#105D1D] p-6 text-white sm:p-8">
+          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.1 }} className="relative overflow-hidden rounded-[2rem] bg-[#3D403D] p-6 text-white sm:p-8">
             <div className="relative flex items-start justify-between gap-3"><h3 className="text-lg font-bold">Retirees</h3><AsAt dark>July 2026</AsAt></div>
             <div className="relative mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <div><p className="font-display text-4xl font-bold text-[#F4D27A]"><Ticker value={headline.retirees} fmt={(v) => Math.round(v).toLocaleString("en-NG")} /></p><p className="mt-1 text-sm text-white/85">retirees receiving a monthly pension</p></div>
-              <div><p className="font-display text-4xl font-bold text-[#F4D27A]">₦{headline.benefitsPaid}tn</p><p className="mt-1 text-sm text-white/85">paid in retirement benefits since the scheme began</p></div>
+              <div><p className="font-display text-4xl font-bold text-[#F0C88A]"><Ticker value={headline.retirees} fmt={(v) => Math.round(v).toLocaleString("en-NG")} /></p><p className="mt-1 text-sm text-white/85">retirees receiving a monthly pension</p></div>
+              <div><p className="font-display text-4xl font-bold text-[#F0C88A]">₦{headline.benefitsPaid}tn</p><p className="mt-1 text-sm text-white/85">paid in retirement benefits since the scheme began</p></div>
             </div>
             <p className="relative mt-6 text-sm text-white/85">Up from 658,811 retirees and ₦2.3tn in July 2024.</p>
           </motion.div>
@@ -315,7 +315,7 @@ export function CompareSection() {
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeading id="cmp-title" eyebrow="Compare PFAs" title="How PFA funds have performed" highlight="performed" intro="Returns show how much a fund’s unit price has changed. Past returns do not guarantee future returns, and service quality matters too." />
 
-        <div role="note" className="mt-8 flex gap-3 rounded-2xl border-2 border-dashed border-[#CB9615] bg-[repeating-linear-gradient(135deg,#FFF8E1,#FFF8E1_12px,#FFF3CF_12px,#FFF3CF_24px)] p-4 text-sm text-[#5C4300]">
+        <div role="note" className="mt-8 flex gap-3 rounded-2xl border-2 border-dashed border-[#CA8D32] bg-[repeating-linear-gradient(135deg,#FFF8E1,#FFF8E1_12px,#FFF3CF_12px,#FFF3CF_24px)] p-4 text-sm text-[#5C4300]">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <p><strong>Sample figures for design review.</strong> The PFA names are real; the returns, unit prices and fund sizes are placeholders. PenCom’s Research and Statistics team will supply validated figures before this section goes live.</p>
         </div>
@@ -350,8 +350,8 @@ export function CompareSection() {
               chart={
                 <LayoutGroup id="pfa-race">
                   <div className="relative pt-6">
-                  <span aria-hidden="true" className="pointer-events-none absolute bottom-0 top-6 z-10 w-px bg-[#CB9615]" style={{ left: `calc(11.75rem + (100% - 16.25rem) * ${median / max})` }}>
-                    <span className="absolute -top-5 -translate-x-1/2 whitespace-nowrap rounded bg-[#F4D27A] px-1.5 text-[10px] font-bold text-[#0B1F10]">median {median.toFixed(1)}%</span>
+                  <span aria-hidden="true" className="pointer-events-none absolute bottom-0 top-6 z-10 w-px bg-[#CA8D32]" style={{ left: `calc(11.75rem + (100% - 16.25rem) * ${median / max})` }}>
+                    <span className="absolute -top-5 -translate-x-1/2 whitespace-nowrap rounded bg-[#F0C88A] px-1.5 text-[10px] font-bold text-[#0B1F10]">median {median.toFixed(1)}%</span>
                   </span>
                   <ul className="space-y-1.5" aria-label={`${fund} returns, ${period}, sample data`}>
                     {rows.map((r, i) => {
@@ -363,7 +363,7 @@ export function CompareSection() {
                             <span aria-hidden="true" className={cn("flex h-5 w-5 items-center justify-center rounded-md border-2 transition", on ? "border-[#14892A] bg-[#14892A] text-white" : "border-gray-300")}>{on && <Check className="h-3 w-3" strokeWidth={3} />}</span>
                             <span className="truncate text-sm font-medium text-gray-800" title={r.name}><span className="mr-1.5 text-xs text-gray-500">{i + 1}</span>{r.short}</span>
                             <span className="h-3 overflow-hidden rounded-full bg-gray-100">
-                              <motion.span className={cn("block h-full rounded-full", on ? "bg-gradient-to-r from-[#CB9615] to-[#F4D27A]" : "bg-gradient-to-r from-[#105D1D] to-[#36A045]")} initial={{ width: 0 }} animate={{ width: `${(r.ret / max) * 100}%` }} transition={{ duration: reduce ? 0 : 0.7, ease }} />
+                              <motion.span className={cn("block h-full rounded-full", on ? "bg-gradient-to-r from-[#CA8D32] to-[#F0C88A]" : "bg-gradient-to-r from-[#105D1D] to-[#36A045]")} initial={{ width: 0 }} animate={{ width: `${(r.ret / max) * 100}%` }} transition={{ duration: reduce ? 0 : 0.7, ease }} />
                             </span>
                             <span className="text-right text-sm font-bold tabular-nums text-[#164D20]">{r.ret.toFixed(1)}%</span>
                           </label>
@@ -381,8 +381,8 @@ export function CompareSection() {
           </div>
 
           <aside className="lg:col-span-4" aria-label="Your comparison">
-            <div className="sticky top-[calc(180px+var(--strip-h))] overflow-hidden rounded-[2rem] bg-[#105D1D] p-6 text-white">
-              <p className="relative text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">Your comparison</p>
+            <div className="sticky top-[calc(180px+var(--strip-h))] overflow-hidden rounded-[2rem] bg-[#3D403D] p-6 text-white">
+              <p className="relative text-xs font-bold uppercase tracking-[0.16em] text-[#F0C88A]">Your comparison</p>
               <AnimatePresence initial={false}>
                 {chosen.length === 0 ? (
                   <motion.p key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="relative mt-4 text-sm text-white/85">Tick up to three PFAs in the list to see them side by side.</motion.p>
@@ -395,11 +395,11 @@ export function CompareSection() {
                           <button type="button" onClick={() => toggle(c.id)} aria-label={`Remove ${c.name}`} className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-white/10", ring)}><X className="h-4 w-4" aria-hidden="true" /></button>
                         </div>
                         <dl className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
-                          <div><dt className="text-white/85">Return</dt><dd className="font-display text-base font-bold text-[#F4D27A]">{c.ret.toFixed(1)}%</dd></div>
+                          <div><dt className="text-white/85">Return</dt><dd className="font-display text-base font-bold text-[#F0C88A]">{c.ret.toFixed(1)}%</dd></div>
                           <div><dt className="text-white/85">vs median</dt><dd className={cn("font-bold", c.ret >= median ? "text-[#B9F0C2]" : "text-[#F2A7A7]")}>{c.ret >= median ? "+" : ""}{(c.ret - median).toFixed(1)}</dd></div>
                           <div><dt className="text-white/85">Size</dt><dd className="font-bold">₦{(c.size * 1000).toFixed(0)}bn</dd></div>
                         </dl>
-                        <Link to={`/operators?op=${c.id}`} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#F4D27A] hover:underline">Contact details <ArrowUpRight className="h-3 w-3" aria-hidden="true" /></Link>
+                        <Link to={`/operators?op=${c.id}`} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#F0C88A] hover:underline">Contact details <ArrowUpRight className="h-3 w-3" aria-hidden="true" /></Link>
                       </motion.li>
                     ))}
                   </motion.ul>
@@ -407,7 +407,7 @@ export function CompareSection() {
               </AnimatePresence>
               <div className="relative mt-6 border-t border-white/10 pt-5">
                 <p className="text-sm text-white/85">Want to move your savings?</p>
-                <Link to="/services#rsa-transfer" className={cn("group mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#CB9615] font-semibold text-[#1A1206] hover:bg-[#E0AA22]", ring)}>Transfer your RSA <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link>
+                <Link to="/services#rsa-transfer" className={cn("group mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#CA8D32] font-semibold text-[#1A1206] hover:bg-[#D69B45]", ring)}>Transfer your RSA <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link>
               </div>
             </div>
           </aside>
@@ -431,7 +431,7 @@ export function FeesSection() {
             return (
               <motion.li key={f.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.6, delay: i * 0.07, ease }}>
                 <Tilt className="h-full">
-                  <Spotlight color="rgba(203,150,21,0.16)" className="h-full rounded-3xl bg-white ring-1 ring-black/5 p-6 transition hover:shadow-[0_24px_50px_-28px_rgba(16,93,29,0.4)]">
+                  <Spotlight color="rgba(202,141,50,0.16)" className="h-full rounded-3xl bg-white ring-1 ring-black/5 p-6 transition hover:shadow-[0_24px_50px_-28px_rgba(16,93,29,0.4)]">
                     <div className="flex items-start justify-between gap-3">
                       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#117F21]"><Icon className="h-6 w-6" aria-hidden="true" /></span>
                       <span className="rounded-full bg-[#FFF8E1] px-2.5 py-1 text-xs font-bold text-[#7A5600]">{f.tag}</span>
@@ -445,9 +445,9 @@ export function FeesSection() {
           })}
           <motion.li {...reveal}>
             <Link to="/regulations?q=fees#library" className={cn("group flex h-full flex-col justify-between rounded-3xl bg-gradient-to-br from-[#105D1D] to-[#14892A] p-6 text-white", ring)}>
-              <FileText className="h-8 w-8 text-[#F4D27A]" aria-hidden="true" />
+              <FileText className="h-8 w-8 text-[#F0C88A]" aria-hidden="true" />
               <span><span className="mt-6 block text-lg font-bold">Read the fee regulations</span><span className="mt-1 block text-sm text-white/90">Regulation on Fees Structure and later circulars, in the library.</span></span>
-              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#F4D27A]">Open the library <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#F0C88A]">Open the library <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
             </Link>
           </motion.li>
         </ul>
@@ -501,11 +501,11 @@ export function MethodSection() {
           </ul>
         </div>
         <div className="space-y-5 lg:col-span-5">
-          <Spotlight color="rgba(244,210,122,0.22)" className="relative overflow-hidden rounded-[2rem] bg-[#105D1D] p-7 text-white">
-            <p className="relative text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">Open data</p>
+          <Spotlight color="rgba(240,200,138,0.22)" className="relative overflow-hidden rounded-[2rem] bg-[#3D403D] p-7 text-white">
+            <p className="relative text-xs font-bold uppercase tracking-[0.16em] text-[#F0C88A]">Open data</p>
             <p className="relative mt-2 text-xl font-bold">Download every series on this page</p>
             <p className="relative mt-1 text-sm text-white/85">One CSV file with assets, allocation, fund types, membership and contributions.</p>
-            <button type="button" onClick={everything} className={cn("relative mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#CB9615] px-5 font-semibold text-[#1A1206] hover:bg-[#E0AA22]", ring)}><Download className="h-4 w-4" aria-hidden="true" /> Download CSV</button>
+            <button type="button" onClick={everything} className={cn("relative mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#CA8D32] px-5 font-semibold text-[#1A1206] hover:bg-[#D69B45]", ring)}><Download className="h-4 w-4" aria-hidden="true" /> Download CSV</button>
             <div className="relative mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5 text-sm">
               <Link to="/resources#monthly-reports" className="rounded-full bg-white/10 px-3 py-1.5 font-semibold hover:bg-white/20">Monthly reports</Link>
               <Link to="/resources#quarterly-reports" className="rounded-full bg-white/10 px-3 py-1.5 font-semibold hover:bg-white/20">Quarterly reports</Link>
