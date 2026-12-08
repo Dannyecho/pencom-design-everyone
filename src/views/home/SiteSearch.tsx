@@ -111,7 +111,9 @@ export default function SiteSearch({ dark = false }: { dark?: boolean }) {
               } else if (e.key === "ArrowUp") {
                 e.preventDefault();
                 setActive((a) => Math.max(a - 1, 0));
-              } else if (e.key === "Escape") {
+              } else if (e.key === "Escape" && show) {
+                // Close the suggestions only; marking the key as handled stops an enclosing panel closing too.
+                e.preventDefault();
                 setOpen(false);
               }
             }}

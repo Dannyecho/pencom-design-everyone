@@ -5,7 +5,7 @@ import { Link, useNavigate } from "@/lib/router";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/motion";
 import {
-  ArrowRight, ArrowUpRight, Briefcase, Building2, ChevronLeft, ChevronRight, Megaphone, Pause, Play, Store, User, UserRoundCheck,
+  ArrowRight, ArrowUpRight, Briefcase, Search, Building2, ChevronLeft, ChevronRight, Megaphone, Pause, Play, Store, User, UserRoundCheck,
   type LucideIcon,
 } from "lucide-react";
 import { useI18n } from "@/i18n/context";
@@ -19,7 +19,7 @@ const icons: Record<string, LucideIcon> = { user: User, retiree: UserRoundCheck,
 
 /**
  * Opening area, following DES-19: (1) "I am a…" quick links with each audience's top tasks,
- * (2) search and commonly used services, beside a compact feature slider that stays out of the way
+ * (2) a compact feature slider that stays out of the way, then search and commonly used services in a floating band
  * (DES-18/19: no large distracting slider). Soft animated colour fields sit behind it.
  */
 export default function Hero() {
@@ -30,6 +30,7 @@ export default function Hero() {
   const has = H1.includes(M1);
   const [b1, a1] = has ? H1.split(M1) : [H1, ""];
   return (
+    <>
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#F6F8F3]">
       {/* Ambient colour fields */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -46,7 +47,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(16,93,29,0.08)_1px,transparent_0)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-24 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-28">
         <div className="lg:col-span-6">
           <motion.p initial={{ opacity: 0, y: reduce ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-[#105D1D] shadow-sm ring-1 ring-black/5 backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-[#14892A]" aria-hidden="true" />
@@ -72,24 +73,61 @@ export default function Hero() {
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-700">Tell us who you are and we’ll show you the services people like you use most.</p>
 
           <AudiencePicker />
-
-          <div className="mt-8">
-            <SiteSearch />
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-gray-500">Popular</span>
-              {popularTasks.map((tk) => (
-                <Link key={tk.label} to={tk.href} className={cn("inline-flex min-h-9 items-center rounded-full bg-white px-3.5 text-sm font-medium text-[#1C4226] ring-1 ring-black/10 transition hover:bg-[#3D403D] hover:text-white", focus)}>
-                  {tk.label}
-                </Link>
-              ))}
-            </div>
-          </div>
         </div>
 
         <div className="lg:col-span-6">
           <FeatureCard />
         </div>
       </div>
+    </section>
+    <QuickFind />
+    </>
+  );
+}
+
+/* ─────────────────────────── Search band ─────────────────────────── */
+
+/** Search and popular tasks in a floating white band that overlaps the hero's lower edge (as in the classic theme). */
+function QuickFind() {
+  const reduce = useReducedMotion();
+  return (
+    <section aria-labelledby="find-title" className="relative z-20 -mt-14 px-4">
+      <motion.div
+        initial={{ opacity: 0, y: reduce ? 0 : 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, ease }}
+        className="relative mx-auto max-w-6xl rounded-3xl bg-white p-5 shadow-[0_40px_80px_-40px_rgba(28,66,38,0.55)] ring-1 ring-black/10 sm:p-7"
+      >
+        <span aria-hidden="true" className="absolute inset-x-10 -top-px h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#CA8D32] to-transparent" />
+        <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#117F21]">
+              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              {"Search PenCom"}
+            </p>
+            <h2 id="find-title" className="mt-1.5 text-xl font-bold text-[#1C4226] sm:text-2xl">
+              What do you need to do today?
+            </h2>
+            <p className="mt-1 text-sm text-gray-600">Search tasks, services, regulations and answers.</p>
+          </div>
+          <div className="lg:col-span-8">
+            <SiteSearch />
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-600">Popular</span>
+              {popularTasks.map((tk) => (
+                <Link
+                  key={tk.label}
+                  to={tk.href}
+                  className={cn("inline-flex min-h-11 items-center rounded-full border border-gray-200 bg-[#F6F8F3] px-4 text-sm font-medium text-[#1C4226] transition hover:border-[#14892A] hover:bg-[#E8F5E9] hover:text-[#117F21]", focus)}
+                >
+                  {tk.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </motion.div>
     </section>
   );
 }

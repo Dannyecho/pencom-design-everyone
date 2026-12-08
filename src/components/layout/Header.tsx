@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "@/lib/router";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -16,6 +16,8 @@ import ReportGovBadge from "@/components/ReportGovBadge";
 import UpdatesTicker from "@/components/UpdatesTicker";
 import A11yMenu, { A11yOptions } from "@/components/A11yControls";
 import MegaPanel from "./MegaPanel";
+import SiteSearch from "@/views/home/SiteSearch";
+import { useReducedMotion } from "@/lib/motion";
 
 const iconMap: Record<string, React.ReactNode> = {
   Home: <Home className="w-4 h-4" />,
@@ -50,7 +52,10 @@ export default function Header() {
   const [activeMega, setActiveMega] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [a11yOpen, setA11yOpen] = useState(false);
+  const searchBox = useRef<HTMLDivElement>(null);
+  const searchBtn = useRef<HTMLButtonElement>(null);
   const location = useLocation();
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -61,7 +66,25 @@ export default function Header() {
   useEffect(() => {
     setMobileOpen(false);
     setActiveMega(null);
+    setSearchOpen(false);
   }, [location.pathname]);
+
+  // Search panel: focus the field when it opens; Escape closes it and returns focus to the button.
+  useEffect(() => {
+    if (!searchOpen) return;
+    setMobileOpen(false);
+    const t = window.setTimeout(() => searchBox.current?.querySelector<HTMLInputElement>("input")?.focus(), 60);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      setSearchOpen(false);
+      searchBtn.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      window.clearTimeout(t);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [searchOpen]);
 
   // Escape closes an open mega menu.
   useEffect(() => {
@@ -95,13 +118,6 @@ export default function Header() {
             </Link>
             <span className="hidden sm:block"><A11yMenu /></span>
             <LanguageSwitcher />
-            <button
-              onClick={() => setSearchOpen(!searchOpen)}
-              className="opacity-80 hover:opacity-100 transition-opacity"
-              aria-label="Search"
-            >
-              <Search className="w-3.5 h-3.5" />
-            </button>
           </div>
         </div>
       </div>
@@ -183,6 +199,20 @@ export default function Header() {
 
             {/* Right actions */}
             <div className="flex items-center gap-2">
+              <button
+                ref={searchBtn}
+                type="button"
+                onClick={() => setSearchOpen((o) => !o)}
+                aria-expanded={searchOpen}
+                aria-controls="header-search"
+                aria-label={searchOpen ? "Close search" : undefined}
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2.5 text-sm font-semibold transition-colors sm:px-3.5 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#FFD84D] ${
+                  searchOpen ? "bg-[#3D403D] text-white" : "border border-[#14892A]/25 text-[#117F21] hover:border-[#14892A] hover:bg-[#E8F5E9]"
+                }`}
+              >
+                {searchOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
+                <span className="sr-only sm:not-sr-only">{searchOpen ? "Close" : "Search"}</span>
+              </button>
               <Link
                 to="/services"
                 className="hidden md:inline-flex items-center gap-2 whitespace-nowrap px-4 py-2 bg-[#14892A] text-white text-sm font-semibold rounded-lg hover:bg-[#3D403D] transition-colors"
@@ -191,7 +221,7 @@ export default function Header() {
                 e-Services
               </Link>
               <button
-                onClick={() => setMobileOpen(!mobileOpen)}
+                onClick={() => { setMobileOpen(!mobileOpen); setSearchOpen(false); }}
                 className="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100"
                 aria-label="Toggle menu"
               >
@@ -205,31 +235,22 @@ export default function Header() {
       {/* Latest updates strip (replaces the notices bell); its height is --strip-h in globals.css */}
       <UpdatesTicker />
 
-      {/* Search overlay */}
+      {/* Site search: the same typeahead as the homepage (tasks, services, regulations, FAQs) */}
       <AnimatePresence>
         {searchOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="bg-white border-b shadow-lg"
+            id="header-search"
+            role="region"
+            aria-label="Search"
+            initial={{ opacity: 0, y: reduce ? 0 : -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: reduce ? 0 : -8 }}
+            transition={{ duration: 0.2 }}
+            className="border-b border-gray-200 bg-gradient-to-b from-white to-[#F6F8F3] shadow-[0_24px_40px_-30px_rgba(16,93,29,0.6)]"
           >
-            <div className="max-w-7xl mx-auto px-4 py-4">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
-                <input
-                  type="text"
-                  placeholder="Search pension services, forms, FAQs..."
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#14892A] focus:ring-2 focus:ring-[#14892A]/20 outline-none text-base"
-                  autoFocus
-                />
-                <button
-                  onClick={() => setSearchOpen(false)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
+            <div ref={searchBox} className="mx-auto max-w-3xl px-4 py-5">
+              <p className="mb-3 text-lg font-bold text-[#1C4226]">What are you looking for?</p>
+              <SiteSearch />
             </div>
           </motion.div>
         )}

@@ -1796,6 +1796,8 @@ const yo: Record<string, string> = {
   "Large cursor": "Àmì asin ńlá",
   "A bigger mouse pointer": "Àmì asin tó tóbi sí i",
   "Reset to default": "Dá padà sí bí ó ṣe wà",
+  "What are you looking for?": "Kí ni ẹ ń wá?",
+  "Close search": "Pa ìwádìí dé",
 };
 
 export default yo;

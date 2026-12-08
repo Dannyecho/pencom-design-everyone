@@ -1796,6 +1796,8 @@ const ha: Record<string, string> = {
   "Large cursor": "Babban kibiyar linzami",
   "A bigger mouse pointer": "Kibiyar linzami mafi girma",
   "Reset to default": "Mayar da yadda yake a da",
+  "What are you looking for?": "Me kuke nema?",
+  "Close search": "Rufe bincike",
 };
 
 export default ha;

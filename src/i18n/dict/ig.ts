@@ -1796,6 +1796,8 @@ const ig: Record<string, string> = {
   "Large cursor": "Nnukwu akara ntụaka",
   "A bigger mouse pointer": "Akara ntụaka òké buru ibu",
   "Reset to default": "Laghachi na ntọala mbụ",
+  "What are you looking for?": "Gịnị ka ị na-achọ?",
+  "Close search": "Mechie nchọta",
 };
 
 export default ig;
