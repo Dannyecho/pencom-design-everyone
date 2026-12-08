@@ -1,10 +1,10 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 import { Link } from "@/lib/router";
 import { AnimatePresence, motion } from "framer-motion";
 import { MotionConfig } from "@/lib/motion";
-import { AlertTriangle, ArrowRight, BookOpenText, Calendar, Download, FileText, Scale, Search, Tag, Users, X } from "lucide-react";
+import { AlertTriangle, ArrowRight, BookOpenText, Calendar, Download, FileText, GitBranch, Scale, Search, Tag, Users, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ease } from "@/views/about/primitives";
 import { library, type RegDoc } from "@/views/regulations/library";
@@ -71,6 +71,102 @@ function Related({ title, docs }: { title: string; docs: RegDoc[] }) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** Every document linked to this one by amendment or revision, oldest first. */
+function versionChain(d: RegDoc) {
+  const seen = new Map<string, RegDoc>();
+  const walk = (x: RegDoc | undefined) => {
+    if (!x || seen.has(x.id)) return;
+    seen.set(x.id, x);
+    [x.amends, x.revises, x.revisedBy, ...x.amendedBy].forEach((id) => id && walk(byId(id)));
+  };
+  walk(d);
+  return [...seen.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+const kindOf = (x: RegDoc) => (x.amends ? "Addendum" : x.revises ? "Revised version" : "Original");
+const toLib = (k: string, v: string) => `/regulations?${k}=${encodeURIComponent(v)}#library`;
+
+function FactChip({ to, children, className }: { to: string; children: ReactNode; className?: string }) {
+  return (
+    <Link to={to} className={cn("inline-flex min-h-9 items-center rounded-full px-3 text-sm font-semibold ring-1 ring-black/10 transition hover:-translate-y-0.5 hover:ring-[#14892A]", ring, className)}>
+      {children}
+    </Link>
+  );
+}
+
+/** At a glance: type, status, who it applies to and subjects (each opens the library filtered), plus the version history. */
+function Facts({ d }: { d: RegDoc }) {
+  const chain = versionChain(d);
+  const subjects = d.subjects.filter((s) => s !== "General");
+  return (
+    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 pt-8 lg:grid-cols-12">
+      <section aria-labelledby="facts-title" className={cn("rounded-3xl bg-white p-5 ring-1 ring-black/10 sm:p-6", chain.length > 1 ? "lg:col-span-7" : "lg:col-span-12")}>
+        <h2 id="facts-title" className="text-xs font-bold uppercase tracking-[0.16em] text-gray-600">At a glance</h2>
+        <dl className="mt-4 space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <dt className="w-28 shrink-0 text-sm text-gray-600">Type and status</dt>
+            <dd className="flex flex-wrap gap-2">
+              <FactChip to={toLib("type", d.type)} className={typeStyle[d.type].chip}>
+                <span aria-hidden="true" className={cn("mr-2 h-2 w-2 rounded-full", typeStyle[d.type].dot)} />
+                {d.type}
+                <span className="sr-only">: see all {d.type.toLowerCase()}s</span>
+              </FactChip>
+              <FactChip to={toLib("status", d.status)} className={statusStyle[d.status]}>{d.status}</FactChip>
+            </dd>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <dt className="w-28 shrink-0 text-sm text-gray-600">Applies to</dt>
+            <dd className="flex flex-wrap gap-2">
+              {d.appliesTo.length ? d.appliesTo.map((w) => <FactChip key={w} to={toLib("who", w)} className="bg-[#F4F7F2] text-[#105D1D]"><Users className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />{w}</FactChip>) : <span className="text-sm font-semibold text-[#164D20]">All</span>}
+            </dd>
+          </div>
+          {subjects.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <dt className="w-28 shrink-0 text-sm text-gray-600">Subjects</dt>
+              <dd className="flex flex-wrap gap-2">
+                {subjects.map((s) => <FactChip key={s} to={toLib("subject", s)} className="bg-white text-gray-700"><Tag className="mr-1.5 h-3.5 w-3.5 text-[#117F21]" aria-hidden="true" />{s}</FactChip>)}
+              </dd>
+            </div>
+          )}
+        </dl>
+      </section>
+
+      {chain.length > 1 && (
+        <section aria-labelledby="versions-title" className="relative overflow-hidden rounded-3xl bg-[#3D403D] p-5 text-white sm:p-6 lg:col-span-5">
+          <div aria-hidden="true" className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#14892A]/60 blur-3xl" />
+          <h2 id="versions-title" className="relative flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F0C88A]">
+            <GitBranch className="h-4 w-4" aria-hidden="true" /> Version history
+          </h2>
+          <ol className="relative mt-4 space-y-1">
+            {chain.map((x, i) => {
+              const me = x.id === d.id;
+              return (
+                <motion.li key={x.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.07, duration: 0.4, ease }} className="relative pl-8">
+                  {i < chain.length - 1 && <span aria-hidden="true" className="absolute left-[11px] top-7 h-[calc(100%-12px)] w-0.5 bg-white/25" />}
+                  <span aria-hidden="true" className={cn("absolute left-0 top-3 flex h-6 w-6 items-center justify-center rounded-full ring-2", me ? "bg-[#F0C88A] ring-[#F0C88A]/40" : "bg-[#3D403D] ring-white/50")}>
+                    <span className={cn("h-2 w-2 rounded-full", me ? "bg-[#3D403D]" : "bg-white/80")} />
+                  </span>
+                  {me ? (
+                    <div className="rounded-2xl bg-white/10 p-3" aria-current="page">
+                      <p className="text-xs font-semibold text-[#F0C88A]">{kindOf(x)} · {fmtDate(x.date)} · You are reading this</p>
+                      <p className="mt-0.5 line-clamp-2 text-sm font-semibold">{x.title}</p>
+                    </div>
+                  ) : (
+                    <Link to={`/regulations/doc/${x.id}`} className={cn("group block rounded-2xl p-3 transition hover:bg-white/10", ring)}>
+                      <p className="text-xs font-semibold text-white/85">{kindOf(x)} · {fmtDate(x.date)}</p>
+                      <p className="mt-0.5 line-clamp-2 text-sm font-semibold group-hover:underline">{x.title}</p>
+                    </Link>
+                  )}
+                </motion.li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
     </div>
   );
 }
@@ -143,6 +239,8 @@ function Doc({ d }: { d: RegDoc }) {
         </div>
       )}
 
+      <div className="bg-[#F6F8F3]"><Facts d={d} /></div>
+
       <div id="doc-body" className="scroll-mt-24 bg-[#F6F8F3]">
         <div className="mx-auto max-w-7xl px-4 pt-8">
           <div role="tablist" aria-label="Document views" className="inline-flex rounded-2xl bg-white p-1 shadow-sm ring-1 ring-gray-200">
@@ -177,6 +275,7 @@ function Doc({ d }: { d: RegDoc }) {
                   {data && <DocText blocks={blocks} q={dq} />}
                 </article>
                 <VerifyNote />
+                {more.length > 0 && <div className="rounded-3xl bg-white p-5 ring-1 ring-black/10 sm:p-6"><Related title="Related documents" docs={more} /></div>}
               </div>
             </motion.div>
           ) : (

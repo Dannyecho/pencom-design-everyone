@@ -44,6 +44,7 @@ export default function RegulationsPage() {
       subjects: list(params.get("subject")),
       status: params.get("status") ?? "",
       sort: (params.get("sort") as Filters["sort"]) || "new",
+      view: params.get("view") === "grid" ? "grid" : "list",
     }),
     [params],
   );
@@ -59,6 +60,7 @@ export default function RegulationsPage() {
       if (n.subjects.length) next.set("subject", n.subjects.join(","));
       if (n.status) next.set("status", n.status);
       if (n.sort !== "new") next.set("sort", n.sort);
+      if (n.view === "grid") next.set("view", "grid");
       const doc = params.get("doc");
       if (doc) next.set("doc", doc);
       setParams(next, { replace: true, preventScrollReset: true });
@@ -199,7 +201,7 @@ function Hero({ onSearch, onType, onOpen }: { onSearch: (q: string) => void; onT
           </div>
           <ul className="mt-3 space-y-2">
             {latest.slice(0, 4).map((d, i) => (
-              <motion.li key={d.id} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: 0.3 + i * 0.06, ease }}>
+              <motion.li key={d.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.3 + i * 0.06, ease }}>
                 <button
                   type="button"
                   onClick={() => onOpen(d.id)}
