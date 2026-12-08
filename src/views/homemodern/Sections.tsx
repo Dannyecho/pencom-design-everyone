@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/motion";
 import {
   AlertTriangle, ArrowRight, ArrowUpRight, BadgeCheck, Banknote, BookOpen, Building2, Calculator, CalendarDays, ChevronDown, ExternalLink,
-  Heart, Info, Mail, MessageCircle, MessageSquareWarning, Phone, RefreshCw, Scale, ShieldAlert, UserSearch, type LucideIcon,
+  Heart, Info, Mail, MessageCircle, MessageSquareWarning, Phone, Play, RefreshCw, Scale, ShieldAlert, UserSearch, type LucideIcon,
 } from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import { levelName, openUpdates, siteNotices, type NoticeLevel } from "@/lib/alerts";
@@ -15,6 +15,7 @@ import { CountUp } from "@/views/about/primitives";
 import { headOffice } from "@/views/connect/data";
 import { externalPortals, faqs, figures } from "@/views/home/data";
 import { openChat } from "@/views/home/SiteSearch";
+import { officialVideos, thumb } from "@/views/media/data";
 import { news, newsPath } from "@/views/news/data";
 import { library } from "@/views/regulations/library";
 import Headline from "./Headline";
@@ -468,8 +469,82 @@ export function NewsEvents() {
             </motion.div>
           )}
         </AnimatePresence>
+        <VideoFeature />
       </div>
     </section>
+  );
+}
+
+/**
+ * "PenCom at Work" (pencom-design2 model), closing section 03: one large player beside a short intro. The video is
+ * PenCom's own explainer from pencom.gov.ng/category/news-events/videos/. The YouTube player loads only after a click
+ * (light on the network, no third-party cookies until then); the poster is YouTube's own thumbnail.
+ */
+function VideoFeature() {
+  const { t, lang } = useI18n();
+  const reduce = useReducedMotion();
+  const [playing, setPlaying] = useState(false);
+  const v = officialVideos.find((x) => x.id === "DkkrlqKNgvc")!;
+  const T = t("PenCom at Work");
+  const M = t("at Work");
+  const at = T.toLowerCase().indexOf(M.toLowerCase());
+  const [before, hl, after] = at >= 0 ? [T.slice(0, at), T.slice(at, at + M.length), T.slice(at + M.length)] : [T, "", ""];
+
+  return (
+    <Rise className="mt-12 grid grid-cols-1 overflow-hidden rounded-3xl bg-[#F6F8F3] ring-1 ring-black/5 lg:grid-cols-12">
+      <div className="relative aspect-video bg-black lg:col-span-7 lg:aspect-auto lg:min-h-[24rem]">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1`}
+            title={v.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full"
+          />
+        ) : (
+          <button type="button" onClick={() => setPlaying(true)} aria-label={`${t("Play video")}: ${v.title}`} className={cn("group absolute inset-0 text-left", focus)}>
+            {/* Photo and shade grow together on hover. */}
+            <span aria-hidden="true" className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.06] group-focus-visible:scale-[1.06]">
+              <img src={thumb(v.id)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+            </span>
+            <span aria-hidden="true" className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+              {!reduce && <span className="absolute inset-0 animate-ping rounded-full bg-white/30 [animation-iteration-count:3]" />}
+              <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-[#FFD84D] text-[#1C4226] shadow-2xl transition group-hover:scale-110">
+                <Play className="ml-1 h-8 w-8 fill-current" />
+              </span>
+            </span>
+            <span className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
+              <span className="text-sm font-semibold text-white/85">PenCom · {fmt(v.date, { month: "long", year: "numeric" })}</span>
+              <span className="mt-1 block text-lg font-bold leading-snug sm:text-2xl">{v.title}</span>
+            </span>
+          </button>
+        )}
+      </div>
+      <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-5">
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#105D1D]">{t("Video")}</p>
+        <h3 data-i18n-done={lang !== "en" ? "" : undefined} className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#1C4226] sm:text-4xl">
+          {before}
+          {hl && (
+            <motion.span
+              className="box-decoration-clone rounded-md bg-[linear-gradient(transparent_58%,rgba(240,200,138,0.75)_58%)] bg-no-repeat px-1"
+              initial={{ backgroundSize: reduce ? "100% 100%" : "0% 100%" }}
+              whileInView={{ backgroundSize: "100% 100%" }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.9, delay: 0.25, ease: [0.65, 0, 0.35, 1] }}
+            >
+              {hl}
+            </motion.span>
+          )}
+          {after}
+        </h3>
+        <p className="mt-3 text-base leading-relaxed text-gray-600 sm:text-lg">{t("See how the Commission protects retirement savings for millions of Nigerians. Watch more in the video archive.")}</p>
+        <Link to="/media#videos" className={cn(linkBtn, "mt-6 self-start")}>
+          {t("Video archive")}
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </Link>
+      </div>
+    </Rise>
   );
 }
 

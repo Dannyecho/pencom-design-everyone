@@ -1887,6 +1887,29 @@ const yo: Record<string, string> = {
   "We aim to resolve complaints within 14 working days": "A ń gbìyànjú láti yanjú ẹ̀sùn láàárín ọjọ́ iṣẹ́ mẹ́rìnlá",
   "Still not sure?": "Ṣé o ṣì ń ṣiyèméjì?",
 
+  // Homepage video section (round 2)
+  "PenCom at Work": "PenCom lẹ́nu iṣẹ́",
+  "at Work": "lẹ́nu iṣẹ́",
+  "See how the Commission protects retirement savings for millions of Nigerians. Watch more in the video archive.": "Wo bí Àjọ náà ṣe ń dáàbò bo owó ìfẹ̀yìntì àwọn ọmọ Nàìjíríà tí wọ́n jẹ́ mílíọ̀nù. Wo púpọ̀ sí i nínú àkójọ fídíò.",
+  "Video archive": "Àkójọ fídíò",
+  // Home updates popup
+  "{a} of {b}": "{a} nínú {b}",
+  "Choose an update": "Yan ìròyìn kan",
+  "Update {a} of {b}: {title}": "Ìròyìn {a} nínú {b}: {title}",
+  "Up next": "Èyí tó kàn",
+  "Don't show this again": "Má ṣe fi èyí hàn mọ́",
+  "From the Director General": "Láti ọ̀dọ̀ Olùdarí Àgbà",
+  "Faster, simpler service for retirees": "Iṣẹ́ tó yára tó sì rọrùn fún àwọn tó ti fẹ̀yìntì",
+  "A message from the Director General on our priorities for retirees and contributors this year.": "Ọ̀rọ̀ láti ọ̀dọ̀ Olùdarí Àgbà nípa ohun tí a fi ṣáájú fún àwọn tó ti fẹ̀yìntì àti àwọn olùdáwó lọ́dún yìí.",
+  "Pencare enrolment for retirees": "Ìforúkọsílẹ̀ Pencare fún àwọn tó ti fẹ̀yìntì",
+  "PFAs must now get each retiree's consent before enrolling them in Pencare health insurance.": "Àwọn PFA gbọ́dọ̀ gba àṣẹ olúkúlùkù ẹni tó ti fẹ̀yìntì báyìí kí wọ́n tó forúkọ rẹ̀ sílẹ̀ fún ìbánigbófò ìlera Pencare.",
+  "PenCom will never ask for your PIN": "PenCom kò ní béèrè PIN rẹ láéláé",
+  "Do not share your RSA PIN, password or bank details with anyone who calls or messages you.": "Má ṣe fi RSA PIN, ọ̀rọ̀ aṣínà tàbí àlàyé ilé ìfowópamọ́ rẹ han ẹnikẹ́ni tó pè ọ́ tàbí tó fi ọ̀rọ̀ ránṣẹ́ sí ọ.",
+  "Self-employed? Start saving today": "Ṣé o ń ṣiṣẹ́ ara rẹ? Bẹ̀rẹ̀ sí í fi owó pamọ́ lónìí",
+  "Traders, artisans and small business owners can now save for retirement in amounts that suit them.": "Àwọn oníṣòwò, oníṣẹ́-ọwọ́ àti àwọn tó ní iṣẹ́ òwò kékeré lè fi owó pamọ́ fún ìfẹ̀yìntì báyìí ní iye tó bá wọn mu.",
+  "Read the message": "Ka ọ̀rọ̀ náà",
+  "Find out more": "Mọ̀ sí i",
+
   /* Resources page: publications library (E8) */
   "Browse every publication": "Wo gbogbo ìwé tí a tẹ̀ jáde",
   "Quick filter by type": "Ṣàyẹ̀wò kíákíá nípa irú",

@@ -1887,6 +1887,29 @@ const ha: Record<string, string> = {
   "We aim to resolve complaints within 14 working days": "Muna ƙoƙarin warware ƙorafi cikin kwanakin aiki 14",
   "Still not sure?": "Har yanzu ba ka da tabbas?",
 
+  // Homepage video section (round 2)
+  "PenCom at Work": "PenCom a bakin aiki",
+  "at Work": "a bakin aiki",
+  "See how the Commission protects retirement savings for millions of Nigerians. Watch more in the video archive.": "Duba yadda Hukumar ke kare ajiyar ritaya ta miliyoyin 'yan Najeriya. Kalli ƙarin bidiyo a ma'ajiyar bidiyo.",
+  "Video archive": "Ma'ajiyar bidiyo",
+  // Home updates popup
+  "{a} of {b}": "{a} cikin {b}",
+  "Choose an update": "Zaɓi bayani",
+  "Update {a} of {b}: {title}": "Bayani na {a} cikin {b}: {title}",
+  "Up next": "Na gaba",
+  "Don't show this again": "Kada a sake nuna wannan",
+  "From the Director General": "Daga Darakta Janar",
+  "Faster, simpler service for retirees": "Sabis mai sauri da sauƙi ga masu ritaya",
+  "A message from the Director General on our priorities for retirees and contributors this year.": "Saƙo daga Darakta Janar game da abubuwan da muka sa a gaba ga masu ritaya da masu bayar da gudummawa a wannan shekara.",
+  "Pencare enrolment for retirees": "Rajistar Pencare ga masu ritaya",
+  "PFAs must now get each retiree's consent before enrolling them in Pencare health insurance.": "Yanzu dole ne PFA su sami izinin kowane mai ritaya kafin su yi masa rajista a inshorar lafiya ta Pencare.",
+  "PenCom will never ask for your PIN": "PenCom ba za ta taɓa neman PIN ɗinka ba",
+  "Do not share your RSA PIN, password or bank details with anyone who calls or messages you.": "Kada ka ba da RSA PIN, kalmar sirri ko bayanan bankinka ga duk wanda ya kira ka ko ya aiko maka da saƙo.",
+  "Self-employed? Start saving today": "Kana sana'ar kanka? Fara ajiya yau",
+  "Traders, artisans and small business owners can now save for retirement in amounts that suit them.": "Yanzu 'yan kasuwa, masu sana'a da masu ƙananan kasuwanci za su iya yin ajiyar ritaya a adadin da ya dace da su.",
+  "Read the message": "Karanta saƙon",
+  "Find out more": "Ƙara sani",
+
   /* Resources page: publications library (E8) */
   "Browse every publication": "Duba duk wallafe-wallafe",
   "Quick filter by type": "Tace da sauri bisa iri",

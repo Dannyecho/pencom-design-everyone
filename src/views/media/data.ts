@@ -82,3 +82,14 @@ export const videos: Video[] = [
 
 export const channelUrl = "https://www.youtube.com/channel/UCK7FCj7J1GMk6hrnDDInq9w";
 export const thumb = (id: string, hi = false) => `https://i.ytimg.com/vi/${id}/${hi ? "maxresdefault" : "hqdefault"}.jpg`;
+
+/** PenCom's own explainer videos, as listed on pencom.gov.ng/category/news-events/videos/ (YouTube IDs and dates from that page). */
+export type OfficialVideo = { id: string; title: string; date: string; page: string };
+export const officialVideos: OfficialVideo[] = [
+  { id: "QTLVJh3rrgY", title: "Accessing Money from the Contributory Pension Scheme", date: "2017-10-25", page: "https://www.pencom.gov.ng/accessing-money-from-the-contributory-pension-scheme/" },
+  { id: "lDwr5wRm9Bs", title: "Transition from the Defined Benefit to the Contributory Pension Scheme", date: "2017-10-25", page: "https://www.pencom.gov.ng/transition-from-the-defined-benefit-to-the-contributory-pension-scheme/" },
+  { id: "4jCYxQJGtVY", title: "Investment of Pension Funds – Part 1", date: "2017-10-25", page: "https://www.pencom.gov.ng/investment-of-pension-funds-part-1/" },
+  { id: "NHb_3tcGPBM", title: "Activities of the Surveillance Department", date: "2017-10-25", page: "https://www.pencom.gov.ng/activities-of-the-surveillance-department/" },
+  { id: "DkkrlqKNgvc", title: "Micro Pension Drama", date: "2019-07-04", page: "https://www.pencom.gov.ng/micro-pension-drama/" },
+  { id: "JAZ8eXzKrJk", title: "PenCom Day at Abuja Trade Fair", date: "2017-10-25", page: "https://www.pencom.gov.ng/pencom-day-at-abuja-trade-fair/" },
+];

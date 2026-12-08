@@ -218,7 +218,7 @@ function AudiencePicker() {
 /* ─────────────────────────── Compact feature slider ─────────────────────────── */
 
 const SLIDE_MS = 8000;
-
+  
 function FeatureCard() {
   const { t } = useI18n();
   const reduce = useReducedMotion();

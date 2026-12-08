@@ -1887,6 +1887,29 @@ const ig: Record<string, string> = {
   "We aim to resolve complaints within 14 working days": "Anyị na-agbalị idozi mkpesa n'ime ụbọchị ọrụ 14",
   "Still not sure?": "Ọ ka na-esi gị ike ịma?",
 
+  // Homepage video section (round 2)
+  "PenCom at Work": "PenCom na-arụ ọrụ",
+  "at Work": "na-arụ ọrụ",
+  "See how the Commission protects retirement savings for millions of Nigerians. Watch more in the video archive.": "Hụ otú Ọrụ Nchekwa a si echekwa ego ezumike nka nde ndị Naịjirịa. Lelee ndị ọzọ n'ebe nchekwa vidiyo.",
+  "Video archive": "Ebe nchekwa vidiyo",
+  // Home updates popup
+  "{a} of {b}": "{a} n'ime {b}",
+  "Choose an update": "Họrọ ozi",
+  "Update {a} of {b}: {title}": "Ozi {a} n'ime {b}: {title}",
+  "Up next": "Na-esote",
+  "Don't show this again": "Egosila nke a ọzọ",
+  "From the Director General": "Site n'aka Onye Isi Nchịkwa",
+  "Faster, simpler service for retirees": "Ọrụ ngwa ngwa na nke dị mfe maka ndị lara ezumike nka",
+  "A message from the Director General on our priorities for retirees and contributors this year.": "Ozi sitere n'aka Onye Isi Nchịkwa gbasara ihe anyị bu ụzọ maka ndị lara ezumike nka na ndị na-atụ ụtụ n'afọ a.",
+  "Pencare enrolment for retirees": "Ndebanye aha Pencare maka ndị lara ezumike nka",
+  "PFAs must now get each retiree's consent before enrolling them in Pencare health insurance.": "Ugbu a, ndị PFA ga-enweta nkwenye onye ọ bụla lara ezumike nka tupu ha edenye ya aha na mkpuchi ahụike Pencare.",
+  "PenCom will never ask for your PIN": "PenCom agaghị arịọ PIN gị",
+  "Do not share your RSA PIN, password or bank details with anyone who calls or messages you.": "Enyela onye ọ bụla kpọrọ gị ma ọ bụ zitere gị ozi RSA PIN gị, okwuntughe ma ọ bụ nkọwa ụlọ akụ gị.",
+  "Self-employed? Start saving today": "Ị na-arụ ọrụ nke onwe gị? Malite ịchekwa ego taa",
+  "Traders, artisans and small business owners can now save for retirement in amounts that suit them.": "Ndị ahịa, ndị ọrụ aka na ndị nwe obere azụmahịa nwere ike ịchekwa ego maka ezumike nka ugbu a, n'ego dabara ha.",
+  "Read the message": "Gụọ ozi ahụ",
+  "Find out more": "Mụtakwuo",
+
   /* Resources page: publications library (E8) */
   "Browse every publication": "Lelee akwụkwọ niile e bipụtara",
   "Quick filter by type": "Họpụta ngwa ngwa site n'ụdị",
