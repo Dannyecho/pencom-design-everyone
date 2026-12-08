@@ -13,7 +13,7 @@ import { news } from "@/views/news/data";
 export type Page = { title: string; text: string; node: ReactNode };
 
 const Folio = ({ n, dark }: { n: number; dark?: boolean }) => (
-  <div className={`absolute inset-x-8 bottom-5 flex items-center justify-between text-[9px] uppercase tracking-[0.2em] ${dark ? "text-white/50" : "text-gray-400"}`}>
+  <div className={`absolute inset-x-8 bottom-5 flex items-center justify-between text-[9px] uppercase tracking-[0.2em] ${dark ? "text-white/85" : "text-gray-500"}`}>
     <span>PenCom Chronicles · Issue 01</span>
     <span>{n}</span>
   </div>
@@ -40,7 +40,7 @@ export const previewPages: Page[] = [
           <p className="mt-3 font-serif text-[64px] font-bold leading-[0.85] tracking-tight">PenCom</p>
           <p className="font-serif text-[46px] italic leading-none text-[#F4D27A]">Chronicles</p>
           <div className="mt-3 h-px w-full bg-gradient-to-r from-[#F4D27A] to-transparent" />
-          <p className="mt-2 text-[9px] uppercase tracking-[0.3em] text-white/70">The magazine of the National Pension Commission</p>
+          <p className="mt-2 text-[9px] uppercase tracking-[0.3em] text-white/85">The magazine of the National Pension Commission</p>
         </div>
         <div className="absolute inset-x-7 bottom-8 space-y-3">
           <p className="inline-block bg-[#CB9615] px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.2em] text-[#1A1206]">Inaugural edition</p>
@@ -91,7 +91,7 @@ export const previewPages: Page[] = [
             ["11", "Share your story", "Write for the next edition"],
           ].map(([n, t, s]) => (
             <li key={n} className="flex gap-4 py-2.5">
-              <span className="font-serif text-[22px] font-bold leading-none text-[#CB9615]">{n}</span>
+              <span className="font-serif text-[22px] font-bold leading-none text-[#8A6100]">{n}</span>
               <span><span className="block text-[12px] font-bold text-[#164D20]">{t}</span><span className="block text-[10px] text-gray-500">{s}</span></span>
             </li>
           ))}
@@ -122,7 +122,7 @@ export const previewPages: Page[] = [
       <div className="relative h-full w-full overflow-hidden bg-[#105D1D] px-8 pt-9 text-white">
         <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#14892A]/50 blur-3xl" />
         <Kicker gold>The industry in numbers</Kicker>
-        <p className="relative mt-3 font-serif text-[30px] font-bold leading-tight">₦31.80<span className="text-[18px] text-white/60"> trillion</span></p>
+        <p className="relative mt-3 font-serif text-[30px] font-bold leading-tight">₦31.80<span className="text-[18px] text-white/85"> trillion</span></p>
         <p className="relative text-[11px] text-[#B9F0C2]">Total pension assets, August 2026 · ▲ 13.41% since January</p>
         <div className="relative mt-7 grid grid-cols-2 gap-3">
           {[
@@ -133,14 +133,14 @@ export const previewPages: Page[] = [
           ].map(([v, l]) => (
             <div key={l} className="rounded-lg border border-white/10 bg-white/[0.06] p-3">
               <p className="font-serif text-[22px] font-bold text-[#F4D27A]">{v}</p>
-              <p className="mt-1 text-[10px] leading-snug text-white/70">{l}</p>
+              <p className="mt-1 text-[10px] leading-snug text-white/85">{l}</p>
             </div>
           ))}
         </div>
         <svg viewBox="0 0 300 70" className="relative mt-6 h-16 w-full" aria-hidden="true">
           <polyline points="0,62 25,58 50,57 75,55 100,50 125,48 150,46 175,40 200,28 225,27 250,14 275,9 300,6" fill="none" stroke="#F4D27A" strokeWidth="2.5" />
         </svg>
-        <p className="relative text-[9px] text-white/50">Assets, Jan 2025 to Aug 2026. Unaudited. *As at July 2026.</p>
+        <p className="relative text-[9px] text-white/85">Assets, Jan 2025 to Aug 2026. Unaudited. *As at July 2026.</p>
         <Folio n={5} dark />
       </div>
     ),
@@ -201,7 +201,7 @@ export const previewPages: Page[] = [
             <li key={a.cat} className="flex items-center gap-4 rounded-lg bg-white p-3 shadow-sm ring-1 ring-[#CB9615]/25">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F4D27A] to-[#CB9615] text-[18px]">★</span>
               <span>
-                <span className="block text-[9px] font-bold uppercase tracking-[0.18em] text-[#9A6F06]">{a.cat}</span>
+                <span className="block text-[9px] font-bold uppercase tracking-[0.18em] text-[#8A6100]">{a.cat}</span>
                 <span className="block text-[13px] font-bold text-[#164D20]">{a.name}</span>
                 {a.outlet && <span className="block text-[10px] text-gray-500">{a.outlet}</span>}
               </span>
@@ -222,7 +222,7 @@ export const previewPages: Page[] = [
         <p className="mt-2 font-serif text-[22px] font-bold leading-tight text-[#164D20]">219,316 accounts opened. 18,811 funded.</p>
         <p className="mt-3 font-serif text-[12px] leading-[1.7]">The Personal Pension Plan lets traders, artisans, farmers and other self-employed Nigerians save for retirement in any amount, as often as their income allows. Opening an account is the easy part: by March 2026, fewer than one in ten accounts had received a contribution.</p>
         <div className="mt-4 flex items-center gap-3 rounded-lg bg-[#FFF8E1] p-3">
-          <span className="font-serif text-[28px] font-bold text-[#9A6F06]">8.6%</span>
+          <span className="font-serif text-[28px] font-bold text-[#8A6100]">8.6%</span>
           <span className="text-[10.5px] leading-snug text-[#5C4300]">of PPP accounts had received money by March 2026</span>
         </div>
         <Folio n={9} />
@@ -271,10 +271,10 @@ export const previewPages: Page[] = [
         <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(rgba(244,210,122,0.35) 1px, transparent 1px)", backgroundSize: "16px 16px" }} />
         <img src="/pencom-logo.png" alt="" className="relative h-16 w-16 rounded-full bg-white object-contain p-1" />
         <p className="relative mt-5 font-serif text-[34px] font-bold leading-none">PenCom <span className="italic text-[#F4D27A]">Chronicles</span></p>
-        <p className="relative mt-3 text-[11px] text-white/70">Read the full printed edition at pencom.gov.ng</p>
+        <p className="relative mt-3 text-[11px] text-white/85">Read the full printed edition at pencom.gov.ng</p>
         <div className="relative mt-8 h-px w-24 bg-[#F4D27A]/60" />
-        <p className="relative mt-4 text-[10px] uppercase tracking-[0.2em] text-white/60">X @PenComNig · Facebook · Instagram · LinkedIn · YouTube</p>
-        <p className="absolute bottom-6 text-[9px] text-white/40">National Pension Commission · pencom.gov.ng</p>
+        <p className="relative mt-4 text-[10px] uppercase tracking-[0.2em] text-white/85">X @PenComNig · Facebook · Instagram · LinkedIn · YouTube</p>
+        <p className="absolute bottom-6 text-[9px] text-white/85">National Pension Commission · pencom.gov.ng</p>
       </div>
     ),
   },

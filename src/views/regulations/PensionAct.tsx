@@ -28,7 +28,7 @@ function Blocks({ blocks, q }: { blocks: Block[]; q: string }) {
     <div className="space-y-3">
       {blocks.map((b, i) => (
         <p key={i} className={cn("font-serif leading-[1.75] text-gray-800", b.sub ? "pl-8 sm:pl-12" : b.m ? "pl-8" : "")}>
-          {b.m && <span className={cn("-ml-8 inline-block w-8 font-sans text-sm font-bold", b.sub ? "text-gray-400" : "text-[#117F21]")}>{b.m}</span>}
+          {b.m && <span className={cn("-ml-8 inline-block w-8 font-sans text-sm font-bold", b.sub ? "text-gray-500" : "text-[#117F21]")}>{b.m}</span>}
           <Mark text={b.x} q={q} />
         </p>
       ))}
@@ -54,7 +54,7 @@ function SectionCard({ s, q, partN }: { s: Section; q: string; partN: string }) 
         <div className="flex items-start gap-4">
           <span className="flex h-12 min-w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#105D1D] to-[#14892A] px-2 font-display text-lg font-bold text-white shadow-[0_10px_24px_-10px_rgba(20,137,42,0.8)]">{s.n}</span>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gray-400">Part {partN} · Section {s.n}</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gray-500">Part {partN} · Section {s.n}</p>
             <h3 id={`s-${s.n}-t`} className="mt-0.5 text-lg font-bold leading-snug text-[#164D20] sm:text-xl"><Mark text={s.title} q={q} /></h3>
           </div>
         </div>
@@ -138,7 +138,7 @@ export default function PensionAct() {
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center">
           <label className="relative flex-1">
             <span className="sr-only">Search the Act</span>
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500" aria-hidden="true" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the Act, e.g. “retirement savings account”, “penalty”, “death”" className="min-h-12 w-full rounded-2xl border border-gray-300 bg-white pl-12 pr-12 focus:border-[#14892A] focus:outline-none focus:ring-4 focus:ring-[#14892A]/15" />
             {q && <button type="button" onClick={() => setQ("")} aria-label="Clear search" className={cn("absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full hover:bg-gray-100", ring)}><X className="h-4 w-4" aria-hidden="true" /></button>}
           </label>
@@ -192,7 +192,7 @@ export default function PensionAct() {
                         <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-8 select-none font-serif text-[8rem] font-bold leading-none text-white/[0.06]">{p.n}</span>
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F4D27A]">Part {p.n}</p>
                         <h2 id={`part-${p.n}-t`} className="relative mt-1 text-2xl font-bold">{p.title}</h2>
-                        <p className="relative mt-1 text-sm text-white/60">Sections {p.sections[0].n}–{p.sections[p.sections.length - 1].n}</p>
+                        <p className="relative mt-1 text-sm text-white/85">Sections {p.sections[0].n}–{p.sections[p.sections.length - 1].n}</p>
                       </div>
                       <div className="mt-4 space-y-4">
                         {secs.map((s) => <SectionCard key={s.n} s={s} q={dq} partN={p.n} />)}

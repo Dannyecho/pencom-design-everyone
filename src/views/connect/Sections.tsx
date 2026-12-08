@@ -56,7 +56,7 @@ export function Tracker({ prefill }: { prefill: string | null }) {
               <Search className="h-4 w-4" aria-hidden="true" /> Track
             </button>
           </form>
-          <p className="mt-3 text-sm text-white/55">
+          <p className="mt-3 text-sm text-white/85">
             Want to see how it works?{" "}
             <button type="button" onClick={() => { setRef("PC-SAMPLE"); look("PC-SAMPLE"); }} className="font-semibold text-[#F4D27A] underline underline-offset-2">Try a sample case</button>
           </p>
@@ -65,14 +65,14 @@ export function Tracker({ prefill }: { prefill: string | null }) {
         <div className="lg:col-span-7" aria-live="polite">
           <AnimatePresence mode="wait">
             {result === null && (
-              <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex h-full min-h-56 items-center justify-center rounded-[2rem] border border-dashed border-white/20 p-8 text-center text-white/50">
+              <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex h-full min-h-56 items-center justify-center rounded-[2rem] border border-dashed border-white/20 p-8 text-center text-white/85">
                 Your case progress will appear here.
               </motion.div>
             )}
             {result === "none" && (
               <motion.div key="none" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-[2rem] border border-[#B52026]/50 bg-[#B52026]/15 p-8">
                 <p className="text-lg font-bold">We couldn’t find that reference.</p>
-                <p className="mt-1 text-white/70">Check it matches the one in your confirmation, including the dashes. Still stuck? Call {headOffice.phone}.</p>
+                <p className="mt-1 text-white/85">Check it matches the one in your confirmation, including the dashes. Still stuck? Call {headOffice.phone}.</p>
               </motion.div>
             )}
             {result && result !== "none" && (
@@ -80,7 +80,7 @@ export function Tracker({ prefill }: { prefill: string | null }) {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-mono text-xl font-bold text-[#F4D27A]">{result.ref}</p>
-                    <p className="text-sm text-white/65">{result.topic} · opened {fmt(result.date)}</p>
+                    <p className="text-sm text-white/85">{result.topic} · opened {fmt(result.date)}</p>
                   </div>
                   {result.sample && <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider">Sample</span>}
                 </div>
@@ -94,19 +94,19 @@ export function Tracker({ prefill }: { prefill: string | null }) {
                             <motion.span className="block w-full origin-top bg-[#F4D27A]" initial={{ height: 0 }} animate={{ height: i < result.stage ? "100%" : "0%" }} transition={{ duration: reduce ? 0 : 0.5, delay: 0.2 + i * 0.25 }} />
                           </span>
                         )}
-                        <motion.span initial={{ scale: reduce ? 1 : 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.1 + i * 0.2 }} className={cn("relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2", state === "done" ? "border-[#F4D27A] bg-[#F4D27A] text-[#105D1D]" : state === "now" ? "border-[#F4D27A] bg-[#105D1D] text-[#F4D27A]" : "border-white/20 text-white/40")}>
+                        <motion.span initial={{ scale: reduce ? 1 : 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.1 + i * 0.2 }} className={cn("relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2", state === "done" ? "border-[#F4D27A] bg-[#F4D27A] text-[#105D1D]" : state === "now" ? "border-[#F4D27A] bg-[#105D1D] text-[#F4D27A]" : "border-white/20 text-white/85")}>
                           {state === "done" ? <Check className="h-4 w-4" strokeWidth={3} aria-hidden="true" /> : state === "now" ? <Clock className="h-4 w-4" aria-hidden="true" /> : <span className="text-xs font-bold">{i + 1}</span>}
                           {state === "now" && !reduce && <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full border-2 border-[#F4D27A]/60 [animation-iteration-count:3]" />}
                         </motion.span>
                         <div className="pt-1.5">
-                          <p className={cn("font-semibold", state === "next" && "text-white/45")}>{s}</p>
-                          <p className="text-sm text-white/55">{state === "done" ? "Complete" : state === "now" ? "In progress" : "Not started"}</p>
+                          <p className={cn("font-semibold", state === "next" && "text-white/85")}>{s}</p>
+                          <p className="text-sm text-white/85">{state === "done" ? "Complete" : state === "now" ? "In progress" : "Not started"}</p>
                         </div>
                       </li>
                     );
                   })}
                 </ol>
-                {result.sample && <p className="mt-6 text-xs text-white/50">This is example data. Real case statuses will come from PenCom’s case management system.</p>}
+                {result.sample && <p className="mt-6 text-xs text-white/85">This is example data. Real case statuses will come from PenCom’s case management system.</p>}
               </motion.div>
             )}
           </AnimatePresence>
@@ -207,7 +207,7 @@ export function Offices() {
                     </li>
                   )}
                 </ul>
-                <p className="relative mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-white/50">Serves</p>
+                <p className="relative mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-white/85">Serves</p>
                 <ul className="relative mt-2 flex flex-wrap gap-1.5">
                   {card.states.map((s) => (
                     <li key={s} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", s === state ? "bg-[#F4D27A] text-[#105D1D]" : "bg-white/10 text-white/85")}>{s}</li>
@@ -266,9 +266,9 @@ export function Newsroom() {
               <img src={lead.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-[1.2s] group-hover:scale-105" />
               <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#105D1D] via-[#105D1D]/50 to-transparent" />
               <span className="absolute inset-x-0 bottom-0 p-7 sm:p-9">
-                <span className="flex items-center gap-3 text-xs"><span className="rounded-full bg-[#CB9615] px-2.5 py-1 font-bold uppercase tracking-wider text-[#1A1206]">{lead.category}</span><span className="text-white/70">{fmt(lead.date)}</span></span>
+                <span className="flex items-center gap-3 text-xs"><span className="rounded-full bg-[#CB9615] px-2.5 py-1 font-bold uppercase tracking-wider text-[#1A1206]">{lead.category}</span><span className="text-white/85">{fmt(lead.date)}</span></span>
                 <span className="mt-4 block text-2xl font-bold leading-tight sm:text-3xl">{lead.title}</span>
-                <span className="mt-3 block max-w-xl text-white/75">{lead.excerpt}</span>
+                <span className="mt-3 block max-w-xl text-white/90">{lead.excerpt}</span>
               </span>
             </Link>
           </motion.article>
@@ -288,7 +288,7 @@ export function Newsroom() {
             ))}
             <Spotlight color="rgba(244,210,122,0.2)" className="rounded-3xl bg-gradient-to-br from-[#105D1D] to-[#14892A] p-6 text-white">
               <p className="font-bold">Media enquiries</p>
-              <p className="mt-1 text-sm text-white/75">Journalists can contact Corporate Communications at <a href={`mailto:${headOffice.email}`} className="font-semibold underline">{headOffice.email}</a>.</p>
+              <p className="mt-1 text-sm text-white/90">Journalists can contact Corporate Communications at <a href={`mailto:${headOffice.email}`} className="font-semibold underline">{headOffice.email}</a>.</p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {social.map((s) => (
                   <li key={s.name}><a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1 rounded-full bg-white/10 px-3 text-xs font-semibold hover:bg-white/20">{s.name}<ArrowRight className="h-3 w-3 -rotate-45" aria-hidden="true" /></a></li>

@@ -150,7 +150,7 @@ function Hero() {
                 <dt className="sr-only">{l}</dt>
                 <dd>
                   <span className="block font-mono text-3xl font-bold text-[#F4D27A]">{v}</span>
-                  <span className="block text-xs text-white/70">{u}</span>
+                  <span className="block text-xs text-white/85">{u}</span>
                   <span className="mt-2 block text-sm leading-snug">{l}</span>
                 </dd>
               </div>
@@ -328,7 +328,7 @@ function Complaints() {
             <li key={k} className="relative">
               <Rise delay={i * 0.08} className="h-full rounded-3xl bg-white p-5 ring-1 ring-black/10">
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#105D1D] font-mono text-lg font-bold text-[#F4D27A] ring-4 ring-[#F6F8F3]">{i + 1}</span>
-                <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-[#9A6F06]">{k}</p>
+                <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-[#8A6100]">{k}</p>
                 <p className="mt-1 font-bold">{t}</p>
                 <p className="mt-1 text-sm leading-relaxed text-gray-600">{b}</p>
               </Rise>
@@ -341,7 +341,7 @@ function Complaints() {
               <Phone className="h-6 w-6" aria-hidden="true" />
             </span>
             <span>
-              <span className="block text-sm text-white/70">0700 CALL PENCOM</span>
+              <span className="block text-sm text-white/85">0700 CALL PENCOM</span>
               <span className="block text-lg font-bold">02094603955</span>
             </span>
           </a>
@@ -384,7 +384,7 @@ function OurPromise() {
               return (
                 <li key={k}>
                   <Rise delay={i * 0.05} className="group h-full rounded-3xl bg-white p-5 ring-1 ring-black/10 transition hover:-translate-y-0.5 hover:ring-[#CB9615]/40">
-                    <span className="font-mono text-sm font-bold text-[#CB9615]">0{i + 1}</span>
+                    <span className="font-mono text-sm font-bold text-[#8A6100]">0{i + 1}</span>
                     <p className="mt-1 text-lg font-bold">{k}</p>
                     <p className="mt-1 text-sm leading-relaxed text-gray-600">{rest.join(":").trim()}</p>
                   </Rise>
@@ -437,7 +437,7 @@ function FullText() {
                       }}
                       className={cn("flex gap-2 rounded-xl px-2 py-1.5 text-sm text-gray-700 hover:bg-[#F6F8F3] hover:text-[#105D1D]", focus)}
                     >
-                      <span className="w-6 shrink-0 font-mono text-xs font-bold text-[#CB9615]">{s.n}</span>
+                      <span className="w-6 shrink-0 font-mono text-xs font-bold text-[#8A6100]">{s.n}</span>
                       {s.title}
                     </a>
                   </li>
@@ -448,7 +448,7 @@ function FullText() {
 
           <article className="rounded-[2rem] bg-white p-6 ring-1 ring-black/10 sm:p-10" style={{ fontSize: sizes[size] }}>
             <div className="rounded-3xl bg-[#FFF8E1] p-5 ring-1 ring-[#CB9615]/25 sm:p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A6F06]">Foreword</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8A6100]">Foreword</p>
               <p className="mt-2 leading-[1.75] text-gray-800">{charter.foreword.split(" the provision")[0]}</p>
               <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                 {charter.forewordList.map((f) => (
@@ -464,13 +464,13 @@ function FullText() {
               {narrative.map((s) => (
                 <section key={s.n} id={`c-${s.n}`} aria-labelledby={`c-${s.n}-h`} className="scroll-mt-[170px]">
                   <h3 id={`c-${s.n}-h`} className="flex items-baseline gap-3 text-[1.25em] font-bold">
-                    <span className="font-mono text-[0.7em] text-[#CB9615]">{s.n}.0</span>
+                    <span className="font-mono text-[0.7em] text-[#8A6100]">{s.n}.0</span>
                     {s.title}
                   </h3>
                   <div className="mt-3 space-y-2.5">
                     {s.blocks.map((b, i) => (
                       <p key={i} className={cn("leading-[1.75] text-gray-800", b.sub ? "pl-14" : b.m ? "pl-12" : "")}>
-                        {b.m && <span className={cn("-ml-12 inline-block w-12 text-[0.85em] font-bold", b.sub ? "-ml-8 w-8 text-gray-400" : "text-[#117F21]")}>{b.m}</span>}
+                        {b.m && <span className={cn("-ml-12 inline-block w-12 text-[0.85em] font-bold", b.sub ? "-ml-8 w-8 text-gray-500" : "text-[#117F21]")}>{b.m}</span>}
                         {b.x}
                       </p>
                     ))}

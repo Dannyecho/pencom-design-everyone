@@ -521,7 +521,7 @@ export function MediaDesk() {
           />
           <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
             <div className="rounded-3xl bg-white/10 p-5 ring-1 ring-white/15">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">Press enquiries</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FFE7A8]">Press enquiries</p>
               <p className="mt-2 font-semibold">Corporate Communications Department</p>
               <ul className="mt-4 space-y-2 text-sm">
                 <li>
@@ -539,13 +539,13 @@ export function MediaDesk() {
               </ul>
             </div>
             <div className="rounded-3xl bg-white/10 p-5 ring-1 ring-white/15">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">Verified accounts</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FFE7A8]">Verified accounts</p>
               <ul className="mt-3 space-y-1.5">
                 {social.map((s) => (
                   <li key={s.name}>
                     <a href={s.href} target="_blank" rel="noopener noreferrer" className={cn("group flex items-center justify-between gap-3 rounded-xl px-2 py-1.5 text-sm transition hover:bg-white/10", focus)}>
-                      <span><span className="font-semibold">{s.name}</span> <span className="text-white/70">{s.handle}</span></span>
-                      <Link2 className="h-4 w-4 text-white/60 group-hover:text-[#F4D27A]" aria-hidden="true" />
+                      <span><span className="font-semibold">{s.name}</span> <span className="text-white/85">{s.handle}</span></span>
+                      <Link2 className="h-4 w-4 text-white/85 group-hover:text-[#F4D27A]" aria-hidden="true" />
                       <span className="sr-only">{t("(opens in a new tab)")}</span>
                     </a>
                   </li>
@@ -553,7 +553,7 @@ export function MediaDesk() {
               </ul>
             </div>
             <div className="flex flex-col gap-3 rounded-3xl bg-white/10 p-5 ring-1 ring-white/15">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">Data and documents</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FFE7A8]">Data and documents</p>
               {[
                 { label: "Industry figures and charts", to: "/performance" },
                 { label: "Reports and publications", to: "/resources#publications" },

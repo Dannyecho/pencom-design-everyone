@@ -241,10 +241,11 @@ html.a11y-contrast {
 }
 html.a11y-contrast body { color: #000; }
 html.a11y-contrast :is(.text-gray-500, .text-gray-600, .text-gray-700, .text-gray-800, .text-slate-500, .text-slate-600) { color: #111 !important; }
-html.a11y-contrast main :is(.text-gray-400) { color: #1f2937 !important; }
+html.a11y-contrast main :is(.text-gray-500) { color: #1f2937 !important; }
 html.a11y-contrast :is(.text-\[\#117F21\], .text-\[\#14892A\]) { color: #0A4A14 !important; }
-html.a11y-contrast :is(.text-\[\#CB9615\], .text-\[\#B07E0C\], .text-\[\#9A6F06\]) { color: #5C4300 !important; }
-html.a11y-contrast [class*="text-white\/"] { color: #fff !important; }
+html.a11y-contrast :is(.text-\[\#CB9615\], .text-\[\#B07E0C\], .text-\[\#9A6F06\], .text-\[\#8A6100\]) { color: #5C4300 !important; }
+/* Only the plain utility (text-white/NN), not variants such as group-hover:text-white/90 on light cards. */
+html.a11y-contrast :is([class^="text-white\/"], [class*=" text-white\/"]) { color: #fff !important; }
 html.a11y-contrast header :is(.opacity-50, .opacity-60, .opacity-70, .opacity-80) { opacity: 1 !important; }
 html.a11y-contrast :is([class*="border-gray-"], [class*="border-black\/"]) { border-color: #555 !important; }
 html.a11y-contrast [class*="ring-black\/"] { --tw-ring-color: rgb(0 0 0 / 0.55) !important; }

@@ -85,7 +85,7 @@ export default function MobilePage() {
                 className={cn("group relative flex h-full w-full items-center gap-3 overflow-hidden rounded-2xl p-3 text-left transition-colors", !on && "hover:bg-[#F6F8F3]", focus)}
               >
                 {on && <motion.span layoutId="feature-pill" transition={{ type: "spring", stiffness: 380, damping: 34 }} className="absolute inset-0 rounded-2xl bg-[#E8F5E9] ring-2 ring-[#14892A]" />}
-                <span aria-hidden="true" className={cn("relative w-6 shrink-0 font-mono text-sm font-bold tabular-nums", on ? "text-[#105D1D]" : "text-[#B07E0C]")}>{String(i + 1).padStart(2, "0")}</span>
+                <span aria-hidden="true" className={cn("relative w-6 shrink-0 font-mono text-sm font-bold tabular-nums", on ? "text-[#105D1D]" : "text-[#8A6100]")}>{String(i + 1).padStart(2, "0")}</span>
                 <span className={cn("relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-rotate-6", on ? "bg-[#105D1D] text-[#F4D27A]" : "bg-[#E8F5E9] text-[#105D1D]")}>
                   <f.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
@@ -152,7 +152,7 @@ export default function MobilePage() {
             transition={{ duration: 0.3, ease }}
             className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-bold text-[#1C4226] shadow-[0_14px_30px_-14px_rgba(16,93,29,0.6)] ring-1 ring-black/10"
           >
-            <span className="font-mono text-[#B07E0C]">{String(Math.max(at, 0) + 1).padStart(2, "0")}</span>
+            <span className="font-mono text-[#8A6100]">{String(Math.max(at, 0) + 1).padStart(2, "0")}</span>
             <span className="relative isolate">
               {titles[screen]}
               <span className="absolute inset-x-[-2px] bottom-0 -z-10 h-2 rounded-sm bg-[#F4D27A]/80" />
@@ -198,7 +198,7 @@ export default function MobilePage() {
                           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#105D1D] text-[#F4D27A]">
                             <b.icon className="h-6 w-6" aria-hidden="true" />
                           </span>
-                          <span aria-hidden="true" className="font-mono text-sm font-bold text-[#B07E0C]">{String(i + 1).padStart(2, "0")}</span>
+                          <span aria-hidden="true" className="font-mono text-sm font-bold text-[#8A6100]">{String(i + 1).padStart(2, "0")}</span>
                         </span>
                         <h3 className="mt-5 text-xl font-bold text-[#1C4226]">{b.title}</h3>
                         <p className="mt-2 flex-1 text-base leading-relaxed text-gray-700">{b.body}</p>

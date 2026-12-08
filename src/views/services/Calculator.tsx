@@ -138,7 +138,7 @@ export default function Calculator() {
             <p className="mt-2" aria-live="polite">
               <Money value={r.total} className="text-5xl font-black tracking-tight sm:text-6xl" />
             </p>
-            <p className="mt-2 text-sm text-white/70">
+            <p className="mt-2 text-sm text-white/85">
               After {r.years} years of contributions. That could pay roughly <Money value={r.total / 240} compact={false} className="font-semibold text-white" /> a month over 20 years, before any further returns.
             </p>
 
@@ -155,7 +155,7 @@ export default function Calculator() {
                 <motion.path initial={false} d={toPath(r.series, false)} fill="none" stroke="#F4D27A" strokeWidth="3" animate={{ d: toPath(r.series, false) }} transition={{ duration: reduce ? 0 : 0.6, ease }} />
                 <motion.path initial={false} d={toPath(r.paidIn, false)} fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="2" strokeDasharray="6 6" animate={{ d: toPath(r.paidIn, false) }} transition={{ duration: reduce ? 0 : 0.6, ease }} />
               </svg>
-              <figcaption className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-white/60">
+              <figcaption className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-white/85">
                 <span>Age {age}</span>
                 <span className="flex items-center gap-3">
                   <span className="flex items-center gap-1.5"><span className="h-0.5 w-5 bg-[#F4D27A]" /> Balance</span>
@@ -175,13 +175,13 @@ export default function Calculator() {
               <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
                 {parts.filter((p) => p.v > 0).map((p) => (
                   <div key={p.k}>
-                    <dt className="flex items-center gap-2 text-white/60"><span className={`h-2.5 w-2.5 rounded-full ${p.c}`} aria-hidden="true" />{p.k}</dt>
+                    <dt className="flex items-center gap-2 text-white/85"><span className={`h-2.5 w-2.5 rounded-full ${p.c}`} aria-hidden="true" />{p.k}</dt>
                     <dd className="mt-0.5 font-bold"><Money value={p.v} /></dd>
                   </div>
                 ))}
               </dl>
             </div>
-            <p className="mt-6 flex gap-2 rounded-2xl bg-white/5 p-3 text-xs text-white/60">
+            <p className="mt-6 flex gap-2 rounded-2xl bg-white/5 p-3 text-xs text-white/85">
               <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
               Assumes the minimum 18% contribution every month, the return and pay rise you chose, and no withdrawals or fees. Your PFA can give you your actual balance and projections.
             </p>

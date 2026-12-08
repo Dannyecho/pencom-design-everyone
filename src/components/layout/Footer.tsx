@@ -81,7 +81,7 @@ function Kicker({ n, children, dark = false }: { n: string; children: string; da
   const reduce = useReducedMotion();
   return (
     <p className={cn("flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] sm:gap-3 sm:tracking-[0.2em] lg:whitespace-nowrap", dark ? "text-white/80" : "text-[#105D1D]")}>
-      <span className={cn("font-mono text-sm tracking-normal", dark ? "text-[#F4D27A]" : "text-[#B07E0C]")}>{n}</span>
+      <span className={cn("font-mono text-sm tracking-normal", dark ? "text-[#F4D27A]" : "text-[#8A6100]")}>{n}</span>
       <motion.span
         aria-hidden="true"
         className={cn("h-[2px] w-8 shrink-0 origin-left rounded-full", dark ? "bg-[#F4D27A]/70" : "bg-[#14892A]/50")}
@@ -165,7 +165,7 @@ export default function Footer() {
                 <h3 className="mt-4 text-[1.8rem] font-bold leading-[1.15] tracking-tight sm:text-4xl">
                   Pension news, straight to <Mark dark>your inbox</Mark>
                 </h3>
-                <p className="mt-3 max-w-xl text-white/75">Circulars, deadlines and new services, about once a month. No spam, unsubscribe at any time.</p>
+                <p className="mt-3 max-w-xl text-white/90">Circulars, deadlines and new services, about once a month. No spam, unsubscribe at any time.</p>
 
                 <form onSubmit={subscribe} className="mt-6">
                   <label htmlFor="footer-email" className="sr-only">
@@ -327,8 +327,8 @@ export default function Footer() {
                     className={cn("group flex min-h-12 items-center gap-3 rounded-2xl bg-[#F6F8F3] px-4 ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:bg-[#105D1D] hover:text-white", focus)}
                   >
                     <span className="font-bold">{p.name}</span>
-                    <span className="hidden truncate text-sm text-gray-500 transition group-hover:text-white/75 sm:inline">{p.note}</span>
-                    <ExternalLink className="ml-auto h-4 w-4 shrink-0 text-gray-400 transition group-hover:text-[#F4D27A]" aria-hidden="true" />
+                    <span className="hidden truncate text-sm text-gray-500 transition group-hover:text-white/90 sm:inline">{p.note}</span>
+                    <ExternalLink className="ml-auto h-4 w-4 shrink-0 text-gray-500 transition group-hover:text-[#F4D27A]" aria-hidden="true" />
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 </li>

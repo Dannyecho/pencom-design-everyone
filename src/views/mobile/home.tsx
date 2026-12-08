@@ -71,7 +71,7 @@ export function HomeScreen({ go, items, unread }: { go: (s: ScreenName) => void;
             <button type="button" onClick={() => go("services")} className={cn("group relative flex w-full items-center gap-3 rounded-2xl bg-white p-4 text-left ring-1 ring-black/10 transition active:translate-x-1 active:translate-y-1", focus)}>
               <span className={cn(sk.tile, "h-12 w-12", sk.tileHover)}><FileCheck className="h-6 w-6" aria-hidden="true" /></span>
               <span className="min-w-0 flex-1">
-                <span className="block font-mono text-xs font-bold text-[#B07E0C]">{String(journeys.length).padStart(2, "0")} services</span>
+                <span className="block font-mono text-xs font-bold text-[#8A6100]">{String(journeys.length).padStart(2, "0")} services</span>
                 <span className="block text-lg font-bold leading-tight text-[#0E2414]">Services</span>
                 <span className="block text-sm leading-snug text-gray-700">Open an RSA, transfer, retire and more</span>
               </span>
@@ -80,7 +80,7 @@ export function HomeScreen({ go, items, unread }: { go: (s: ScreenName) => void;
           </motion.div>
           {small.map((a, i) => (
             <motion.button key={a.label} {...stagger(i + 1)} type="button" onClick={() => go(a.screen)} className={cn(sk.card, sk.cardHover, "group relative flex min-h-[6rem] flex-col items-start justify-between gap-2 p-3.5 text-left", focus)}>
-              <span aria-hidden="true" className="absolute right-3 top-3 font-mono text-[11px] font-bold text-[#B07E0C]">{String(i + 2).padStart(2, "0")}</span>
+              <span aria-hidden="true" className="absolute right-3 top-3 font-mono text-[11px] font-bold text-[#8A6100]">{String(i + 2).padStart(2, "0")}</span>
               <span className={cn("flex h-10 w-10 items-center justify-center rounded-xl", sk.softColors, "transition-transform group-hover:-rotate-6")}><a.icon className="h-5 w-5" aria-hidden="true" /></span>
               <span className="text-base font-bold leading-snug text-[#0E2414]">{a.label}</span>
             </motion.button>

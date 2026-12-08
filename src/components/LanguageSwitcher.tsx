@@ -96,7 +96,7 @@ export default function LanguageSwitcher() {
             <div className="relative overflow-hidden bg-gradient-to-br from-[#11421A] to-[#14892A] px-4 py-3 text-white">
               <div aria-hidden="true" className="absolute -right-6 -top-10 h-28 w-28 rounded-full bg-[#CB9615]/30 blur-2xl" />
               <p className="relative text-sm font-bold">{t("Choose a language")}</p>
-              <p className="relative mt-0.5 text-xs text-white/75">{t("Translations are drafts being checked by PenCom.")}</p>
+              <p className="relative mt-0.5 text-xs text-white/90">{t("Translations are drafts being checked by PenCom.")}</p>
             </div>
             <div className="p-1.5">
               {LANGS.map((l, i) => {

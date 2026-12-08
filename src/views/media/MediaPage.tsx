@@ -136,7 +136,7 @@ function Videos({ initial }: { initial: string | null }) {
           action={
             <div role="radiogroup" aria-label="Filter videos by topic" className="flex flex-wrap gap-2">
             {topics.map((t) => (
-              <button key={t} type="button" role="radio" aria-checked={topic === t} onClick={() => setTopic(t)} className={cn("relative min-h-10 rounded-full px-4 text-sm font-semibold transition", ring, topic === t ? "text-[#105D1D]" : "text-white/70 ring-1 ring-white/15 hover:text-white")}>
+              <button key={t} type="button" role="radio" aria-checked={topic === t} onClick={() => setTopic(t)} className={cn("relative min-h-10 rounded-full px-4 text-sm font-semibold transition", ring, topic === t ? "text-[#105D1D]" : "text-white/85 ring-1 ring-white/15 hover:text-white")}>
                 {topic === t && <motion.span layoutId="vid-topic" className="absolute inset-0 rounded-full bg-[#F4D27A]" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
                 <span className="relative">{t}</span>
               </button>
@@ -179,8 +179,8 @@ function Videos({ initial }: { initial: string | null }) {
             <div className="mt-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
               <div>
                 <h3 className="text-xl font-bold">{v.title}</h3>
-                <p className="mt-1 max-w-2xl text-white/70">{v.blurb}</p>
-                <p className="mt-2 text-xs text-white/50">Video by {v.channel}. Published {v.month}.</p>
+                <p className="mt-1 max-w-2xl text-white/85">{v.blurb}</p>
+                <p className="mt-2 text-xs text-white/85">Video by {v.channel}. Published {v.month}.</p>
               </div>
               <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className={cn("inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-white/20 px-4 text-sm font-semibold hover:bg-white/10", ring)}>
                 <Youtube className="h-4 w-4" aria-hidden="true" /> Watch on YouTube<span className="sr-only"> (opens in a new tab)</span>
@@ -189,7 +189,7 @@ function Videos({ initial }: { initial: string | null }) {
           </div>
 
           <div className="lg:col-span-4">
-            <p className="mb-3 flex items-center justify-between text-sm text-white/60"><span>Playlist</span><span aria-live="polite">{list.length} videos</span></p>
+            <p className="mb-3 flex items-center justify-between text-sm text-white/85"><span>Playlist</span><span aria-live="polite">{list.length} videos</span></p>
             <ul ref={railRef} className="max-h-[560px] space-y-2 overflow-y-auto pr-1 [scrollbar-width:thin]">
               <AnimatePresence initial={false}>
                 {list.map((x, i) => {
@@ -207,7 +207,7 @@ function Videos({ initial }: { initial: string | null }) {
                         </span>
                         <span className="min-w-0 py-1">
                           <span className={cn("line-clamp-2 text-sm font-semibold leading-snug", on ? "text-[#F4D27A]" : "text-white")}>{x.title}</span>
-                          <span className="mt-1 block text-xs text-white/50">{x.channel} · {x.month}</span>
+                          <span className="mt-1 block text-xs text-white/85">{x.channel} · {x.month}</span>
                         </span>
                       </button>
                     </motion.li>
@@ -257,7 +257,7 @@ function Photos({ album, setAlbum, open }: { album: string; setAlbum: (a: string
                   <span className={cn("absolute inset-0 transition", on ? "bg-gradient-to-t from-[#105D1D] via-[#105D1D]/60 to-[#105D1D]/20" : "bg-gradient-to-t from-black/80 via-black/30 to-transparent")} />
                   <span className="absolute inset-x-0 bottom-0 p-3">
                     <span className="block text-sm font-bold leading-tight">{c.title}</span>
-                    <span className="block text-xs text-white/70">{c.n} photos</span>
+                    <span className="block text-xs text-white/85">{c.n} photos</span>
                   </span>
                 </button>
               </li>
@@ -376,7 +376,7 @@ function Lightbox({ id, list, onChange, onClose }: { id: string | null; list: ty
         {ph && (
           <>
             <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
-              <p className="text-sm text-white/60" aria-live="polite">{idx + 1} / {list.length}</p>
+              <p className="text-sm text-white/85" aria-live="polite">{idx + 1} / {list.length}</p>
               <button type="button" data-autofocus onClick={onClose} className={cn("flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/20", ring)} aria-label="Close"><X className="h-5 w-5" aria-hidden="true" /></button>
             </div>
             <div
@@ -399,7 +399,7 @@ function Lightbox({ id, list, onChange, onClose }: { id: string | null; list: ty
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">{albums.find((x) => x.id === ph.album)?.title}</p>
               <h2 id="lightbox-title" className="mx-auto mt-1 max-w-3xl text-base font-semibold leading-snug sm:text-lg">{ph.caption}</h2>
               <p id="lightbox-desc" className="sr-only">{ph.alt}. Use the left and right arrow keys to move between photos.</p>
-              <p className="mt-1 text-xs text-white/45">Photo: National Pension Commission · PenCom Chronicles, Issue 1</p>
+              <p className="mt-1 text-xs text-white/85">Photo: National Pension Commission · PenCom Chronicles, Issue 1</p>
               <ul ref={stripRef} className="mx-auto mt-4 flex max-w-5xl gap-2 overflow-x-auto pb-1" aria-label="All photos">
                 {list.map((p) => (
                   <li key={p.id} data-id={p.id} className="shrink-0">
@@ -438,7 +438,7 @@ function Follow() {
         </ul>
         <motion.div {...reveal} className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           <Link to="/news" className={cn("group flex items-center justify-between gap-4 rounded-3xl bg-[#105D1D] p-6 text-white", ring)}>
-            <span className="flex items-center gap-4"><Clapperboard className="h-8 w-8 text-[#F4D27A]" aria-hidden="true" /><span><span className="block font-bold">Newsroom</span><span className="block text-sm text-white/65">Press releases and statements</span></span></span>
+            <span className="flex items-center gap-4"><Clapperboard className="h-8 w-8 text-[#F4D27A]" aria-hidden="true" /><span><span className="block font-bold">Newsroom</span><span className="block text-sm text-white/85">Press releases and statements</span></span></span>
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
           <Link to="/chronicles" className={cn("group flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#CB9615] to-[#E0AA22] p-6 text-[#1A1206]", ring)}>

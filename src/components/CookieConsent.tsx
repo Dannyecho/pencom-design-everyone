@@ -81,7 +81,7 @@ export default function CookieConsent() {
                         className="md:hidden p-1 hover:bg-gray-100 rounded-full transition-colors"
                         aria-label="Close cookie consent"
                       >
-                        <X className="w-5 h-5 text-gray-400" />
+                        <X className="w-5 h-5 text-gray-500" />
                       </button>
                     </div>
                     <p className="text-sm text-gray-600 leading-relaxed">
@@ -116,7 +116,7 @@ export default function CookieConsent() {
                       className="hidden md:block self-end p-1 hover:bg-gray-100 rounded-full transition-colors mb-1"
                       aria-label="Close cookie consent"
                     >
-                      <X className="w-5 h-5 text-gray-400" />
+                      <X className="w-5 h-5 text-gray-500" />
                     </button>
 
                     <button
@@ -151,7 +151,7 @@ export default function CookieConsent() {
                       onClick={() => setShowManage(false)}
                       className="p-1 hover:bg-gray-100 rounded-full transition-colors"
                     >
-                      <X className="w-5 h-5 text-gray-400" />
+                      <X className="w-5 h-5 text-gray-500" />
                     </button>
                   </div>
 

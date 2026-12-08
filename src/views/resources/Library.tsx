@@ -50,7 +50,7 @@ function Cover({ p, label, big, tone }: { p: Publication; label: string; big: st
         <span className={cn("absolute inset-0 overflow-hidden rounded-r-2xl rounded-l-md bg-gradient-to-br p-6 text-white shadow-[20px_30px_60px_-20px_rgba(0,0,0,0.55)]", bg)}>
           <span aria-hidden="true" className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/30 to-transparent" />
           <span className="relative flex h-full flex-col">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">National Pension Commission</span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/85">National Pension Commission</span>
             <span className="mt-auto block text-6xl font-black leading-none tracking-tighter text-white/95">{big}</span>
             <span className="mt-3 block text-lg font-bold leading-tight">{label}</span>
             <span className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
@@ -88,8 +88,8 @@ function DocRow({ p }: { p: Publication }) {
       <a href={p.pdf} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-2xl border border-gray-200 bg-white px-5 py-4 transition hover:-translate-y-0.5 hover:border-[#14892A]/40 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
         <FileText className="h-5 w-5 shrink-0 text-[#117F21]" aria-hidden="true" />
         <span className="flex-1 font-semibold text-[#164D20] group-hover:text-[#117F21]">{p.title}</span>
-        <span className="hidden font-mono text-xs text-gray-400 sm:block">{fmt(p.date)}</span>
-        <Download className="h-4 w-4 text-gray-400 group-hover:text-[#117F21]" aria-hidden="true" />
+        <span className="hidden font-mono text-xs text-gray-500 sm:block">{fmt(p.date)}</span>
+        <Download className="h-4 w-4 text-gray-500 group-hover:text-[#117F21]" aria-hidden="true" />
         <span className="sr-only">(PDF, opens in a new tab)</span>
       </a>
     </li>
@@ -114,7 +114,7 @@ export function Publications({ highlight }: { highlight: string | null }) {
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeading id="pub-title" eyebrow="Publications" title="Reports on the pension industry" highlight="pension industry" intro={`${publications.length} reports and publications, from monthly figures to annual reports. Every one is the official PDF.`} />
         <Link to="/resources/reports/q1-2026" className="group mt-8 flex flex-col justify-between gap-3 rounded-3xl bg-gradient-to-r from-[#105D1D] to-[#14892A] p-6 text-white transition hover:shadow-xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D] sm:flex-row sm:items-center">
-          <span><span className="block text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">New · Read online</span><span className="mt-1 block text-lg font-bold">Q1 2026 Quarterly Industry Report</span><span className="block text-sm text-white/70">The dashboard, the Director-General’s read and the priorities for Q2, as a web page.</span></span>
+          <span><span className="block text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">New · Read online</span><span className="mt-1 block text-lg font-bold">Q1 2026 Quarterly Industry Report</span><span className="block text-sm text-white/85">The dashboard, the Director-General’s read and the priorities for Q2, as a web page.</span></span>
           <span className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#CB9615] px-4 py-2.5 font-semibold text-[#1A1206]">Read the report <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></span>
         </Link>
 
@@ -159,7 +159,7 @@ export function Publications({ highlight }: { highlight: string | null }) {
                                 <span className="sr-only">{r.title}, PDF, opens in a new tab</span>
                               </a>
                             ) : (
-                              <span className="flex aspect-[4/3] flex-col justify-between rounded-2xl border-2 border-dashed border-gray-200 p-5 text-gray-400">
+                              <span className="flex aspect-[4/3] flex-col justify-between rounded-2xl border-2 border-dashed border-gray-200 p-5 text-gray-500">
                                 <span className="text-5xl font-black">Q{n}</span>
                                 <span className="text-sm">Not published</span>
                               </span>
@@ -186,7 +186,7 @@ export function Publications({ highlight }: { highlight: string | null }) {
                                 <span className="sr-only">{r.title}, PDF, opens in a new tab</span>
                               </a>
                             ) : (
-                              <span className="flex aspect-square flex-col items-center justify-center rounded-2xl border border-dashed border-gray-200 text-gray-300" aria-label={`${m} ${mYear}: not available`}>
+                              <span className="flex aspect-square flex-col items-center justify-center rounded-2xl border border-dashed border-gray-200 text-gray-500" aria-label={`${m} ${mYear}: not available`}>
                                 <span className="text-xl font-black">{m}</span>
                               </span>
                             )}
@@ -203,7 +203,7 @@ export function Publications({ highlight }: { highlight: string | null }) {
                       <motion.li key={a.pdf} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: i * 0.03, ease }}>
                         <a href={a.pdf} target="_blank" rel="noopener noreferrer" className="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-r-xl rounded-l-sm bg-gradient-to-br from-[#1D3323] to-[#105D1D] p-4 text-white shadow-md transition hover:-translate-y-1 hover:rotate-[-1deg] hover:shadow-xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
                           <span aria-hidden="true" className="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-[#CB9615] to-transparent" />
-                          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/60">Annual report</span>
+                          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/85">Annual report</span>
                           <span className="text-3xl font-black text-[#F4D27A]">{a.year}</span>
                           <span className="sr-only">{a.title}, PDF, opens in a new tab</span>
                         </a>
@@ -241,7 +241,7 @@ export function Downloads() {
                   <a href={f.pdf} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-2xl border border-gray-200 bg-white px-5 py-4 transition hover:border-[#14892A]/40 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
                     <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-mono text-[11px] font-bold", f.ext === "PDF" ? "bg-[#FDE8E8] text-[#B52026]" : "bg-[#E3F2FD] text-[#0B4F8A]")}>{f.ext}</span>
                     <span className="flex-1 font-semibold text-[#164D20] group-hover:text-[#117F21]">{f.title}</span>
-                    <Download className="h-4 w-4 text-gray-400 transition group-hover:translate-y-0.5 group-hover:text-[#117F21]" aria-hidden="true" />
+                    <Download className="h-4 w-4 text-gray-500 transition group-hover:translate-y-0.5 group-hover:text-[#117F21]" aria-hidden="true" />
                     <span className="sr-only">({f.ext}, opens in a new tab)</span>
                   </a>
                 </motion.li>
@@ -254,13 +254,13 @@ export function Downloads() {
             <Spotlight color="rgba(244,210,122,0.2)" className="h-full rounded-3xl bg-gradient-to-br from-[#105D1D] via-[#105D1D] to-[#14892A] p-7 text-white">
               <Globe2 className="relative h-9 w-9 text-[#F4D27A]" aria-hidden="true" />
               <h3 className="relative mt-4 text-2xl font-bold">In your language</h3>
-              <p className="relative mt-2 text-white/75">Micro Pension questions and answers in Nigerian languages.</p>
+              <p className="relative mt-2 text-white/90">Micro Pension questions and answers in Nigerian languages.</p>
               <ul className="relative mt-6 grid grid-cols-2 gap-3">
                 {booklets.filter((b) => b.lang).map((b) => (
                   <li key={b.pdf}>
                     <a href={b.pdf} target="_blank" rel="noopener noreferrer" lang={b.lang === "Hausa" ? "ha" : b.lang === "Yoruba" ? "yo" : b.lang === "Igbo" ? "ig" : "pcm"} className="group flex min-h-20 flex-col justify-between rounded-2xl border border-white/15 bg-white/10 p-4 transition hover:-translate-y-0.5 hover:border-[#F4D27A]/60 hover:bg-white/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
                       <span className="text-lg font-bold">{langNames[b.lang!]}</span>
-                      <span className="flex items-center gap-1 text-xs text-white/70"><Download className="h-3.5 w-3.5" aria-hidden="true" /> PDF</span>
+                      <span className="flex items-center gap-1 text-xs text-white/85"><Download className="h-3.5 w-3.5" aria-hidden="true" /> PDF</span>
                     </a>
                   </li>
                 ))}
@@ -316,17 +316,17 @@ export function Learning({ openGuides }: { openGuides: () => void }) {
                   </span>
                   <span className="absolute inset-x-0 bottom-0 p-6">
                     <span className="block text-2xl font-bold">{v.title}</span>
-                    <span className="mt-1 block text-white/75">{v.body}</span>
+                    <span className="mt-1 block text-white/90">{v.body}</span>
                   </span>
                   <span className="sr-only">Play video</span>
                 </button>
               )}
             </div>
-            <p className="mt-3 text-xs text-white/50">Captions and transcripts will be added before launch.</p>
+            <p className="mt-3 text-xs text-white/85">Captions and transcripts will be added before launch.</p>
           </div>
 
           <div className="space-y-3 lg:col-span-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Playlist</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/85">Playlist</p>
             {videos.map((x, i) => (
               <button key={x.src} type="button" aria-current={i === current ? "true" : undefined} onClick={() => { setCurrent(i); setPlaying(true); }} className={cn("flex w-full items-center gap-4 rounded-2xl border p-3 text-left transition focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]", i === current ? "border-[#F4D27A]/50 bg-white/10" : "border-white/10 hover:bg-white/5")}>
                 <span className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl">
@@ -335,14 +335,14 @@ export function Learning({ openGuides }: { openGuides: () => void }) {
                 </span>
                 <span>
                   <span className="block font-semibold">{x.title}</span>
-                  <span className="mt-0.5 line-clamp-2 block text-xs text-white/60">{x.body}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-xs text-white/85">{x.body}</span>
                 </span>
               </button>
             ))}
 
             <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
               <p className="font-semibold">Reading aids in every guide</p>
-              <ul className="mt-3 space-y-2 text-sm text-white/75">
+              <ul className="mt-3 space-y-2 text-sm text-white/90">
                 <li className="flex items-center gap-2"><Headphones className="h-4 w-4 text-[#F4D27A]" aria-hidden="true" /> Listen to the guide read aloud</li>
                 <li className="flex items-center gap-2"><Type className="h-4 w-4 text-[#F4D27A]" aria-hidden="true" /> Make the text bigger</li>
                 <li className="flex items-center gap-2"><Printer className="h-4 w-4 text-[#F4D27A]" aria-hidden="true" /> Print a checklist to take with you</li>

@@ -43,7 +43,7 @@ export function FaqSection({ openQ, setOpenQ }: { openQ: string | null; setOpenQ
               <div className="mt-8 rounded-3xl bg-gradient-to-br from-[#105D1D] to-[#14892A] p-6 text-white">
                 <MessageCircle className="h-8 w-8 text-[#F4D27A]" aria-hidden="true" />
                 <p className="mt-3 font-bold">Still have a question?</p>
-                <p className="mt-1 text-sm text-white/75">PenCom Assistant answers from our published guidance.</p>
+                <p className="mt-1 text-sm text-white/90">PenCom Assistant answers from our published guidance.</p>
                 <button type="button" onClick={() => document.getElementById("chat-trigger")?.click()} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#CB9615] px-4 text-sm font-semibold text-[#1A1206] hover:bg-[#E0AA22] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
                   Ask PenCom Assistant
                 </button>
@@ -64,7 +64,7 @@ export function FaqSection({ openQ, setOpenQ }: { openQ: string | null; setOpenQ
                 </div>
               </LayoutGroup>
               <label className="flex flex-1 items-center gap-2 rounded-2xl bg-white px-3 shadow-sm ring-1 ring-gray-200 focus-within:ring-2 focus-within:ring-[#14892A]/40">
-                <Search className="h-4 w-4 text-gray-400" aria-hidden="true" />
+                <Search className="h-4 w-4 text-gray-500" aria-hidden="true" />
                 <span className="sr-only">Search questions</span>
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search questions" className="min-h-12 w-full bg-transparent text-sm focus:outline-none" />
               </label>

@@ -36,13 +36,13 @@ export function DataPanel({
   caption?: ReactNode;
 }) {
   const [view, setView] = useState<"chart" | "table">("chart");
-  const btn = cn("inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition", ring, dark ? "text-white/75 hover:bg-white/10 hover:text-white" : "text-gray-600 hover:bg-gray-100 hover:text-[#117F21]");
+  const btn = cn("inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition", ring, dark ? "text-white/90 hover:bg-white/10 hover:text-white" : "text-gray-600 hover:bg-gray-100 hover:text-[#117F21]");
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div role="group" aria-label={`${title}: view as`} className={cn("inline-flex rounded-xl p-1", dark ? "bg-white/10" : "bg-gray-100")}>
           {(["chart", "table"] as const).map((v) => (
-            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={cn("relative inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold capitalize transition", ring, view === v ? (dark ? "text-[#105D1D]" : "text-white") : dark ? "text-white/70" : "text-gray-600")}>
+            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={cn("relative inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold capitalize transition", ring, view === v ? (dark ? "text-[#105D1D]" : "text-white") : dark ? "text-white/85" : "text-gray-600")}>
               {view === v && <motion.span layoutId={`view-${name}`} className={cn("absolute inset-0 -z-0 rounded-lg", dark ? "bg-[#F4D27A]" : "bg-[#14892A]")} transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
               <span className="relative flex items-center gap-1.5">{v === "chart" ? <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" /> : <Table2 className="h-3.5 w-3.5" aria-hidden="true" />}{v}</span>
             </button>
@@ -60,7 +60,7 @@ export function DataPanel({
           </motion.div>
         </AnimatePresence>
       </div>
-      {caption && <div className={cn("mt-3 text-xs", dark ? "text-white/50" : "text-gray-500")}>{caption}</div>}
+      {caption && <div className={cn("mt-3 text-xs", dark ? "text-white/85" : "text-gray-500")}>{caption}</div>}
     </div>
   );
 }
@@ -251,7 +251,7 @@ export function Columns({ data, fmt, color = "#14892A", dark, highlightLast = tr
         return (
           <div key={d.label} className="group flex h-full flex-1 flex-col items-center justify-end">
             <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: inView ? 1 : 0, y: 0 }} transition={{ delay: reduce ? 0 : 0.5 + i * 0.08 }} className={cn("mb-1.5 whitespace-nowrap text-[11px] font-bold tabular-nums sm:text-xs", dark ? "text-white" : "text-[#164D20]")}>
-              {fmt(d.v)}{d.note && <sup className="ml-0.5 text-[#CB9615]">*</sup>}
+              {fmt(d.v)}{d.note && <sup className="ml-0.5 text-[#8A6100]">*</sup>}
             </motion.span>
             <motion.span
               className={cn("relative w-full max-w-[64px] overflow-hidden rounded-t-xl", d.note && "opacity-70")}
@@ -260,7 +260,7 @@ export function Columns({ data, fmt, color = "#14892A", dark, highlightLast = tr
             >
               <span aria-hidden="true" className="absolute inset-0 -translate-y-full bg-gradient-to-b from-white/30 to-transparent transition duration-700 group-hover:translate-y-0" />
             </motion.span>
-            <span className={cn("mt-2 text-center text-[11px] leading-tight sm:text-xs", dark ? "text-white/60" : "text-gray-500")}>{d.label}</span>
+            <span className={cn("mt-2 text-center text-[11px] leading-tight sm:text-xs", dark ? "text-white/85" : "text-gray-500")}>{d.label}</span>
           </div>
         );
       })}

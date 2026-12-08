@@ -34,7 +34,8 @@ function DocText({ blocks, q }: { blocks: B[]; q: string }) {
           return (
             <figure key={i} className="my-6 overflow-hidden rounded-2xl border border-gray-200">
               {b.cap && <figcaption className="bg-[#F4FAF3] px-4 py-2 text-sm font-semibold text-[#105D1D]">{b.cap}</figcaption>}
-              <div className="overflow-x-auto">
+              {/* Focusable so keyboard users can scroll a wide table on phones (WCAG 2.1.1). */}
+              <div className="overflow-x-auto focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#FFD84D]" tabIndex={0} role="region" aria-label={b.cap || "Table"}>
                 <table className="w-full min-w-[480px] text-left text-sm">
                   <thead className="bg-gray-50"><tr>{b.head.map((h, k) => <th key={k} scope="col" className="px-3 py-2.5 font-semibold text-gray-700">{h}</th>)}</tr></thead>
                   <tbody>{b.rows.map((r, k) => <tr key={k} className="border-t border-gray-100 align-top">{r.map((c, j) => <td key={j} className="px-3 py-2.5 text-gray-700"><Mark text={c} q={q} /></td>)}</tr>)}</tbody>
@@ -163,7 +164,7 @@ function Doc({ d }: { d: RegDoc }) {
                 <div className="sticky top-[calc(var(--hdr-h)+3px+var(--strip-h))] z-10 flex flex-col gap-3 rounded-2xl bg-white/90 p-3 ring-1 ring-black/10 backdrop-blur-xl sm:flex-row sm:items-center print:hidden">
                   <label className="relative flex-1">
                     <span className="sr-only">Search this document</span>
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden="true" />
                     <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search this document" className="min-h-11 w-full rounded-xl border border-gray-300 pl-9 pr-10 focus:border-[#14892A] focus:outline-none focus:ring-4 focus:ring-[#14892A]/15" />
                     {q && <button type="button" onClick={() => setQ("")} aria-label="Clear search" className={cn("absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full hover:bg-gray-100", ring)}><X className="h-4 w-4" aria-hidden="true" /></button>}
                   </label>

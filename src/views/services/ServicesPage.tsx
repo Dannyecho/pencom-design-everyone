@@ -156,7 +156,7 @@ function Hero({ onPick }: { onPick: (anchor: string) => void }) {
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-bold leading-snug">{j.short}</span>
-                      <span className="block text-xs text-gray-500 transition group-hover:text-white/70">{j.audience}</span>
+                      <span className="block text-xs text-gray-500 transition group-hover:text-white/85">{j.audience}</span>
                     </span>
                   </button>
                 </motion.li>
@@ -356,7 +356,7 @@ function Journeys({ active, onChoose, onHandoff }: { active: string; onChoose: (
                           <I className="h-5 w-5" aria-hidden="true" />
                         </span>
                         <span className="whitespace-nowrap lg:whitespace-normal">{x.short}</span>
-                        <span className={cn("ml-auto hidden rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider lg:inline", on ? "bg-white/15 text-white/80" : "bg-gray-100 text-gray-500")}>{x.audience}</span>
+                        <span className={cn("ml-auto hidden rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider lg:inline", on ? "bg-white/15 text-white/80" : "bg-gray-100 text-gray-600")}>{x.audience}</span>
                       </button>
                     </li>
                   );
@@ -404,7 +404,7 @@ function Portals({ onHandoff }: { onHandoff: (key: string) => void }) {
                       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#117F21] transition duration-500 group-hover:rotate-6 group-hover:bg-[#105D1D] group-hover:text-[#F4D27A]">
                         <I className="h-6 w-6" aria-hidden="true" />
                       </span>
-                      <ExternalLink className="h-5 w-5 text-gray-300 transition group-hover:text-[#117F21]" aria-hidden="true" />
+                      <ExternalLink className="h-5 w-5 text-gray-500 transition group-hover:text-[#117F21]" aria-hidden="true" />
                     </span>
                     <span className="mt-5 block text-xl font-bold">{p.name}</span>
                     <span className="block text-xs text-gray-500">{p.full}</span>
@@ -512,11 +512,11 @@ function Help() {
             );
             const inner = (
               <>
-                <span className={cn("flex h-12 w-12 items-center justify-center rounded-2xl", c.tone === "green" ? "bg-white/10 text-[#F4D27A]" : c.tone === "red" ? "bg-[#FCEBEB] text-[#B52026]" : "bg-white text-[#9A6F06]")}>
+                <span className={cn("flex h-12 w-12 items-center justify-center rounded-2xl", c.tone === "green" ? "bg-white/10 text-[#F4D27A]" : c.tone === "red" ? "bg-[#FCEBEB] text-[#B52026]" : "bg-white text-[#8A6100]")}>
                   <c.icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <span className="mt-5 block text-xl font-bold">{c.title}</span>
-                <span className={cn("mt-1 block", c.tone === "green" ? "text-white/75" : "text-gray-600")}>{c.body}</span>
+                <span className={cn("mt-1 block", c.tone === "green" ? "text-white/90" : "text-gray-600")}>{c.body}</span>
                 <span className="mt-auto block pt-6">
                   <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>

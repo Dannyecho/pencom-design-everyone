@@ -216,7 +216,7 @@ export default function Header() {
           >
             <div className="max-w-7xl mx-auto px-4 py-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
                 <input
                   type="text"
                   placeholder="Search pension services, forms, FAQs..."
@@ -225,7 +225,7 @@ export default function Header() {
                 />
                 <button
                   onClick={() => setSearchOpen(false)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600"
                 >
                   <X className="w-5 h-5" />
                 </button>

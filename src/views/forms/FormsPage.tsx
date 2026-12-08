@@ -144,9 +144,9 @@ export default function FormsPage() {
                         <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold", on ? "bg-[#F4D27A] text-[#105D1D]" : "bg-[#E8F5E9] text-[#117F21]")}>{n === l.items.length ? <Check className="h-5 w-5" aria-hidden="true" /> : l.items.length}</span>
                         <span className="min-w-0 flex-1">
                           <span className="block font-semibold leading-snug">{l.title}</span>
-                          <span className={cn("block text-xs", on ? "text-white/60" : "text-gray-500")}>{l.who.join(" · ")}{n > 0 && ` · ${n} of ${l.items.length} ready`}</span>
+                          <span className={cn("block text-xs", on ? "text-white/85" : "text-gray-500")}>{l.who.join(" · ")}{n > 0 && ` · ${n} of ${l.items.length} ready`}</span>
                         </span>
-                        <ArrowRight className={cn("h-4 w-4 shrink-0 transition", on ? "text-[#F4D27A]" : "text-gray-300 group-hover:translate-x-1 group-hover:text-[#117F21]")} aria-hidden="true" />
+                        <ArrowRight className={cn("h-4 w-4 shrink-0 transition", on ? "text-[#F4D27A]" : "text-gray-500 group-hover:translate-x-1 group-hover:text-[#117F21]")} aria-hidden="true" />
                       </button>
                     </motion.li>
                   );
@@ -166,7 +166,7 @@ export default function FormsPage() {
                       </div>
                       <div className="min-w-0">
                         <h3 id="cl-cur" className="text-xl font-bold leading-snug">{cur.title}</h3>
-                        <p className="mt-1 text-sm text-white/65">{cur.std.dept}</p>
+                        <p className="mt-1 text-sm text-white/85">{cur.std.dept}</p>
                         {cur.std.time && <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold"><Clock className="h-3.5 w-3.5 text-[#F4D27A]" aria-hidden="true" />PenCom’s service standard: {cur.std.time}</p>}
                       </div>
                     </div>
@@ -211,7 +211,7 @@ export default function FormsPage() {
             action={
               <label className="relative w-full max-w-sm">
               <span className="sr-only">Find a form</span>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500" aria-hidden="true" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a form" className="min-h-12 w-full rounded-2xl border border-gray-300 pl-12 pr-4 focus:border-[#14892A] focus:outline-none focus:ring-4 focus:ring-[#14892A]/15" />
             </label>
             }
@@ -222,8 +222,8 @@ export default function FormsPage() {
                 <Tilt className="h-full">
                   <a href={f.pdf} target="_blank" rel="noopener noreferrer" className={cn("group flex h-full flex-col rounded-3xl bg-white p-6 ring-1 ring-black/5 transition hover:ring-[#14892A]/40 hover:shadow-[0_24px_50px_-30px_rgba(16,93,29,0.45)]", ring)}>
                     <span className="flex items-center justify-between">
-                      <span className={cn("flex h-12 w-11 flex-col items-center justify-center rounded-lg text-[10px] font-black text-white shadow", f.ext === "PDF" ? "bg-[#B52026]" : "bg-[#2E7DAF]")}><FileType className="h-4 w-4" aria-hidden="true" />{f.ext}</span>
-                      <Download className="h-5 w-5 text-gray-300 transition group-hover:-translate-y-0.5 group-hover:text-[#117F21]" aria-hidden="true" />
+                      <span className={cn("flex h-12 w-11 flex-col items-center justify-center rounded-lg text-[10px] font-black text-white shadow", f.ext === "PDF" ? "bg-[#B52026]" : "bg-[#1F6E9A]")}><FileType className="h-4 w-4" aria-hidden="true" />{f.ext}</span>
+                      <Download className="h-5 w-5 text-gray-500 transition group-hover:-translate-y-0.5 group-hover:text-[#117F21]" aria-hidden="true" />
                     </span>
                     <span className="mt-5 block flex-1 font-semibold leading-snug text-[#164D20] group-hover:text-[#117F21]">{f.title}</span>
                     <span className="mt-3 block text-xs text-gray-500">Published {new Date(f.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}</span>
@@ -236,7 +236,7 @@ export default function FormsPage() {
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
             <VerifyNote>Checklists reproduce the documentation requirements in the revised Service Charter (May 2026). Your PFA or the relevant PenCom department may ask for more in particular cases.</VerifyNote>
             <Link to="/services#portals" className={cn("group flex items-center justify-between gap-4 rounded-3xl bg-[#105D1D] p-6 text-white", ring)}>
-              <span><span className="block font-bold">Applying online?</span><span className="block text-sm text-white/65">Find the right portal: eHub, PCRS, PENCAP and more</span></span>
+              <span><span className="block font-bold">Applying online?</span><span className="block text-sm text-white/85">Find the right portal: eHub, PCRS, PENCAP and more</span></span>
               <ArrowRight className="h-5 w-5 text-[#F4D27A] transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>

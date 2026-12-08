@@ -77,7 +77,7 @@ export function LatestRail({ onOpen }: { onOpen: (id: string) => void }) {
                 <span className={cn("rounded-full px-2.5 py-0.5 font-bold uppercase tracking-wider", i === 0 ? "bg-white/15 text-[#F4D27A]" : typeStyle[d.type].chip)}>
                   {d.type}
                 </span>
-                <span className={cn("font-mono", i === 0 ? "text-white/60" : "text-gray-400")}>{fmtDate(d.date)}</span>
+                <span className={cn("font-mono", i === 0 ? "text-white/85" : "text-gray-500")}>{fmtDate(d.date)}</span>
               </span>
               <span className={cn("relative mt-5 line-clamp-4 text-lg font-bold leading-snug", i === 0 ? "text-white" : "text-[#164D20] group-hover:text-[#117F21]")}>
                 {d.title}
@@ -216,7 +216,7 @@ export function ActSpotlight({ set }: { set: (p: Partial<Filters>) => void }) {
                   }}
                   className={cn(
                     "relative isolate flex min-h-14 shrink-0 items-center gap-3 rounded-2xl px-4 text-left font-semibold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]",
-                    on ? "text-[#105D1D]" : "text-white/70 hover:bg-white/5 hover:text-white",
+                    on ? "text-[#105D1D]" : "text-white/85 hover:bg-white/5 hover:text-white",
                   )}
                 >
                   {on && (
@@ -276,7 +276,7 @@ export function ActSpotlight({ set }: { set: (p: Partial<Filters>) => void }) {
                 </div>
               </motion.div>
             </AnimatePresence>
-            <p className="mt-4 text-xs text-white/50">
+            <p className="mt-4 text-xs text-white/85">
               A plain-language summary. The wording of the Pension Reform Act 2014 is the legal text and takes precedence.
             </p>
           </div>
@@ -327,7 +327,7 @@ export function Compliance({ set }: { set: (p: Partial<Filters>) => void }) {
           <div className="rounded-3xl border border-gray-200 bg-white p-6 sm:p-8 lg:col-span-8">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#9A6F06]">
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#8A6100]">
                   <Building2 className="h-4 w-4" aria-hidden="true" /> For employers
                 </p>
                 <h3 className="mt-2 text-2xl font-bold text-[#164D20]">Your pension duties: a self-check</h3>
@@ -383,7 +383,7 @@ export function Compliance({ set }: { set: (p: Partial<Filters>) => void }) {
                     </span>
                     <span className="flex-1">
                       <span className="flex items-center gap-2 font-semibold text-[#164D20]">
-                        <span className="font-mono text-xs text-gray-400">0{i + 1}</span>
+                        <span className="font-mono text-xs text-gray-500">0{i + 1}</span>
                         {d.title}
                       </span>
                       <span className="mt-1 block text-sm leading-relaxed text-gray-600">{d.body}</span>
@@ -495,7 +495,7 @@ export function Policies() {
                 color={it.tone === "green" ? "rgba(20,137,42,0.12)" : "rgba(203,150,21,0.16)"}
                 className="h-full rounded-3xl border border-gray-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(16,93,29,0.35)]"
               >
-                <span className={cn("flex h-14 w-14 items-center justify-center rounded-2xl", it.tone === "green" ? "bg-[#E8F5E9] text-[#117F21]" : "bg-[#FFF8E1] text-[#9A6F06]")}>
+                <span className={cn("flex h-14 w-14 items-center justify-center rounded-2xl", it.tone === "green" ? "bg-[#E8F5E9] text-[#117F21]" : "bg-[#FFF8E1] text-[#8A6100]")}>
                   <it.icon className="h-7 w-7" aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 text-xl font-bold text-[#164D20]">{it.title}</h3>

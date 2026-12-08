@@ -211,7 +211,7 @@ function Hero({
                               <span className="block truncate font-semibold">{h.label}</span>
                               <span className="block text-xs text-gray-500">{h.kind}</span>
                             </span>
-                            <ArrowRight className="h-4 w-4 text-gray-300 transition group-hover:translate-x-0.5 group-hover:text-[#117F21]" aria-hidden="true" />
+                            <ArrowRight className="h-4 w-4 text-gray-500 transition group-hover:translate-x-0.5 group-hover:text-[#117F21]" aria-hidden="true" />
                           </button>
                         </li>
                       );
@@ -247,7 +247,7 @@ function Hero({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-bold">{t.label}</span>
-                    <span className="block text-xs text-gray-500 transition group-hover:text-white/70">{t.note}</span>
+                    <span className="block text-xs text-gray-500 transition group-hover:text-white/85">{t.note}</span>
                   </span>
                   <span className="font-mono text-2xl font-bold text-[#105D1D] transition group-hover:text-[#F4D27A]">{t.n}</span>
                 </button>

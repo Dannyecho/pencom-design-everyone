@@ -68,7 +68,7 @@ export default function DocDrawer({ id, onClose, onOpen }: { id: string | null; 
                 <span className={cn("rounded-full px-2.5 py-0.5 font-semibold ring-1", statusStyle[d.status])}>{d.status}</span>
               </div>
               <h2 id="doc-drawer-title" className="mt-4 text-2xl font-bold leading-snug text-white">{d.title}</h2>
-              <p className="mt-2 text-sm text-white/65">
+              <p className="mt-2 text-sm text-white/85">
                 Issued {fmtDate(d.date)} by the National Pension Commission
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
@@ -128,7 +128,7 @@ export default function DocDrawer({ id, onClose, onOpen }: { id: string | null; 
                       <m.icon className="h-3.5 w-3.5" aria-hidden="true" />
                       {m.k}
                     </dt>
-                    <dd className={cn("mt-1 font-semibold text-[#164D20]", !m.v && "font-normal italic text-gray-400")}>
+                    <dd className={cn("mt-1 font-semibold text-[#164D20]", !m.v && "font-normal italic text-gray-500")}>
                       {m.v ?? "To be added from the CMS"}
                     </dd>
                   </div>

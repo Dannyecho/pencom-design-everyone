@@ -86,7 +86,7 @@ export default function LanguageNotice() {
                 </span>
                 <div className="min-w-0 flex-1 text-sm">
                   <p className="font-semibold">{headline}</p>
-                  <p className="mt-0.5 text-xs text-white/75">
+                  <p className="mt-0.5 text-xs text-white/90">
                     {t("Translations are drafts being checked by PenCom.")}
                     {legal && (
                       <span className="ml-1 inline-flex items-center gap-1 text-[#F4D27A]">

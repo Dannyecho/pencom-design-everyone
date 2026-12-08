@@ -68,7 +68,7 @@ function ShareRail({ a, vertical }: { a: A; vertical?: boolean }) {
   const btn = "group relative flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 transition hover:-translate-y-0.5 hover:border-[#14892A] hover:bg-[#14892A] hover:text-white";
   return (
     <div className={cn("flex items-center gap-2", vertical && "flex-col")}>
-      <span className={cn("text-[11px] font-bold uppercase tracking-[0.16em] text-gray-400", vertical ? "mb-1" : "mr-1")}>Share</span>
+      <span className={cn("text-[11px] font-bold uppercase tracking-[0.16em] text-gray-500", vertical ? "mb-1" : "mr-1")}>Share</span>
       {links.map((l) => (
         <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className={cn(btn, focusRing)} aria-label={`Share on ${l.name} (opens in a new tab)`}>
           <l.icon className="h-4 w-4" aria-hidden="true" />
@@ -101,7 +101,7 @@ function Facts({ items }: { items: { value: string; label: string }[] }) {
           <Spotlight color="rgba(244,210,122,0.22)" className="relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#105D1D] via-[#105D1D] to-[#14892A] p-5 text-white">
             <span aria-hidden="true" className="absolute -right-6 -top-6 h-20 w-20 rounded-full border-[10px] border-white/[0.06]" />
             <CountUp value={f.value} className="block break-words font-display text-[1.6rem] font-bold leading-none text-[#F4D27A] sm:text-[1.75rem]" />
-            <span className="mt-3 block text-sm leading-snug text-white/75">{f.label}</span>
+            <span className="mt-3 block text-sm leading-snug text-white/90">{f.label}</span>
           </Spotlight>
         </motion.div>
       ))}
@@ -130,7 +130,7 @@ function BlockView({ b, first }: { b: Block; first: boolean }) {
           <Quote aria-hidden="true" className="absolute -left-2 -top-3 h-24 w-24 rotate-180 text-[#CB9615]/20" />
           <span aria-hidden="true" className="absolute inset-y-6 left-0 w-1 rounded-r-full bg-gradient-to-b from-[#CB9615] to-[#14892A]" />
           <blockquote className="relative font-serif text-[1.45em] italic leading-snug text-[#164D20]">{b.text}</blockquote>
-          {b.by && <figcaption className="relative mt-4 text-sm font-semibold text-[#9A6F06]">{b.by}</figcaption>}
+          {b.by && <figcaption className="relative mt-4 text-sm font-semibold text-[#8A6100]">{b.by}</figcaption>}
         </motion.figure>
       );
     case "list":
@@ -209,7 +209,7 @@ function Contents({ items, progress }: { items: { id: string; text: string }[]; 
           </defs>
         </svg>
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-gray-400">In this story</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-gray-500">In this story</p>
           <p className="text-sm font-semibold text-[#164D20]">{Math.round(progress * 100)}% read</p>
         </div>
       </div>
@@ -354,7 +354,7 @@ function Story({ a }: { a: A }) {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#11421A]/80 via-transparent to-transparent" />
         <motion.div style={{ opacity: fade }} className="mx-auto w-full max-w-7xl px-4 pb-14 pt-10 sm:pb-20">
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/65">
+            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/85">
               <li><Link to="/" className="hover:text-white">Home</Link></li>
               <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
               <li><Link to="/connect" className="hover:text-white">Connect</Link></li>
@@ -366,8 +366,8 @@ function Story({ a }: { a: A }) {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CB9615] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1A1206]">
               <Icon className="h-3.5 w-3.5" aria-hidden="true" /> {a.category}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-white/75"><Calendar className="h-4 w-4" aria-hidden="true" /><time dateTime={a.date}>{fmt(a.date)}</time></span>
-            <span className="inline-flex items-center gap-1.5 text-white/75"><Clock className="h-4 w-4" aria-hidden="true" />{a.readMins} min read</span>
+            <span className="inline-flex items-center gap-1.5 text-white/90"><Calendar className="h-4 w-4" aria-hidden="true" /><time dateTime={a.date}>{fmt(a.date)}</time></span>
+            <span className="inline-flex items-center gap-1.5 text-white/90"><Clock className="h-4 w-4" aria-hidden="true" />{a.readMins} min read</span>
           </motion.p>
           <h1 id="story-title" data-no-translate className="mt-6 max-w-4xl text-[2.1rem] font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.6rem]">
             {words.map((w, i) => (
@@ -435,7 +435,7 @@ function Story({ a }: { a: A }) {
                   <span className="relative min-w-0 flex-1">
                     <span className="block text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">Read the full document</span>
                     <span className="mt-1 block font-semibold leading-snug">{a.attachment.title}</span>
-                    {a.attachment.size && <span className="mt-0.5 block text-sm text-white/60">{a.attachment.size}</span>}
+                    {a.attachment.size && <span className="mt-0.5 block text-sm text-white/85">{a.attachment.size}</span>}
                   </span>
                   <span className="relative hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#CB9615] text-[#1A1206] transition group-hover:scale-110 sm:flex"><Download className="h-5 w-5" aria-hidden="true" /></span>
                   <span className="sr-only">(opens in a new tab)</span>
@@ -445,7 +445,7 @@ function Story({ a }: { a: A }) {
               {/* Related + sources */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-3xl border border-gray-200 bg-white p-6">
-                  <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-gray-400">Related on this site</h2>
+                  <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-gray-500">Related on this site</h2>
                   <ul className="mt-3 space-y-1">
                     {a.related.map((r) => (
                       <li key={r.to}><Link to={r.to} className="group flex min-h-10 items-center justify-between gap-2 rounded-lg font-semibold text-[#117F21] hover:underline">{r.label}<ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link></li>
@@ -453,7 +453,7 @@ function Story({ a }: { a: A }) {
                   </ul>
                 </div>
                 <div className="rounded-3xl border border-gray-200 bg-white p-6">
-                  <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-gray-400">Sources</h2>
+                  <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-gray-500">Sources</h2>
                   <ul className="mt-3 space-y-1">
                     {a.sources.map((s) => (
                       <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-10 items-start justify-between gap-2 py-2 text-sm text-gray-700 hover:text-[#117F21]">{s.label}<ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span></a></li>
@@ -489,9 +489,9 @@ function Story({ a }: { a: A }) {
               <Contents items={toc} progress={pct} />
               <Spotlight color="rgba(244,210,122,0.2)" className="rounded-3xl bg-gradient-to-br from-[#105D1D] to-[#14892A] p-6 text-white">
                 <p className="font-bold">Media enquiries</p>
-                <p className="mt-1 text-sm text-white/75">Corporate Communications Department</p>
+                <p className="mt-1 text-sm text-white/90">Corporate Communications Department</p>
                 <a href="mailto:info@pencom.gov.ng" className="mt-3 block text-sm font-semibold text-[#F4D27A] underline-offset-2 hover:underline">info@pencom.gov.ng</a>
-                <p className="mt-5 text-xs text-white/55">Follow PenCom</p>
+                <p className="mt-5 text-xs text-white/85">Follow PenCom</p>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {social.map((s) => (
                     <li key={s.name}><a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center rounded-full bg-white/10 px-2.5 text-xs font-semibold hover:bg-white/20">{s.name}<span className="sr-only"> (opens in a new tab)</span></a></li>
@@ -513,7 +513,7 @@ function Story({ a }: { a: A }) {
                   {dir === -1 ? <ArrowLeft className="h-5 w-5" aria-hidden="true" /> : <ArrowRight className="h-5 w-5" aria-hidden="true" />}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-xs font-bold uppercase tracking-[0.16em] text-gray-400">{label}</span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.16em] text-gray-500">{label}</span>
                   <span className="mt-1 block font-semibold leading-snug text-[#164D20] group-hover:text-[#117F21]">{s.title}</span>
                 </span>
               </Link>
@@ -546,7 +546,7 @@ function Missing() {
       <div className="mx-auto max-w-xl px-4">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F4D27A]">Newsroom</p>
         <h1 className="mt-4 text-4xl font-bold">We can’t find that story</h1>
-        <p className="mt-4 text-white/70">It may have been moved or archived. Browse the latest news instead.</p>
+        <p className="mt-4 text-white/85">It may have been moved or archived. Browse the latest news instead.</p>
         <Link to="/news" className={cn("mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#CB9615] px-6 font-semibold text-[#1A1206] hover:bg-[#E0AA22]", focusRing)}>
           Go to the newsroom <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>

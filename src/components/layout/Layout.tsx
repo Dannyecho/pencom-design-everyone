@@ -8,8 +8,9 @@ import Chatbot from "@/components/chat/Chatbot";
 import QuickLinks from "@/components/QuickLinks";
 import LanguageNotice from "@/components/LanguageNotice";
 import UpdatesDrawer from "@/components/UpdatesDrawer";
+import FocusGuard from "@/components/FocusGuard";
 
-/** Page frame shared by every route: skip link, header, language notice, footer, assistant, quick links. */
+/** Page frame shared by every route: skip link, header, language notice, footer, assistant, quick links, focus guard. */
 export default function Layout({ children }: { children: ReactNode }) {
   const { pathname, hash, search } = useLocation();
   const navigate = useNavigate();
@@ -39,6 +40,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <Chatbot />
       <QuickLinks />
       <UpdatesDrawer />
+      <FocusGuard />
     </div>
   );
 }

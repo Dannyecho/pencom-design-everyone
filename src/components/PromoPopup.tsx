@@ -307,7 +307,7 @@ export default function PromoPopup({ items = promos }: { items?: Promo[] }) {
                       onClick={() => jump(i)}
                       aria-label={t("Show banner {n}", { n: i + 1 })}
                       aria-current={i === index ? "true" : undefined}
-                      className={cn("grid h-8 place-items-center rounded-full", focus)}
+                      className={cn("grid h-8 min-w-6 place-items-center rounded-full", focus)}
                     >
                       <span
                         className={cn(

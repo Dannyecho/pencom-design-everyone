@@ -146,8 +146,8 @@ export default function CaseForm({ topic, setTopic, onSubmitted }: { topic: Topi
               <ol className="grid grid-cols-3 border-b border-gray-100" aria-label="Progress">
                 {steps.map((s, i) => (
                   <li key={s} aria-current={i === step ? "step" : undefined} className="relative px-4 py-4 sm:px-6">
-                    <span className={cn("flex items-center gap-2 text-xs font-semibold sm:text-sm", i <= step ? "text-[#105D1D]" : "text-gray-400")}>
-                      <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs transition", i < step ? "bg-[#14892A] text-white" : i === step ? "bg-[#105D1D] text-[#F4D27A]" : "bg-gray-100 text-gray-400")}>
+                    <span className={cn("flex items-center gap-2 text-xs font-semibold sm:text-sm", i <= step ? "text-[#105D1D]" : "text-gray-500")}>
+                      <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs transition", i < step ? "bg-[#14892A] text-white" : i === step ? "bg-[#105D1D] text-[#F4D27A]" : "bg-gray-100 text-gray-500")}>
                         {i < step ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : i + 1}
                       </span>
                       <span className="hidden sm:inline">{s}</span>
@@ -196,7 +196,7 @@ export default function CaseForm({ topic, setTopic, onSubmitted }: { topic: Topi
                       </button>
                       <button type="button" onClick={reset} className="min-h-11 rounded-xl border border-gray-200 px-5 font-semibold text-gray-700 hover:border-gray-400">Send another</button>
                     </div>
-                    <p className="mt-6 text-xs text-gray-400">Prototype: nothing is sent to PenCom yet. The reference is saved in this browser so you can try the tracker.</p>
+                    <p className="mt-6 text-xs text-gray-500">Prototype: nothing is sent to PenCom yet. The reference is saved in this browser so you can try the tracker.</p>
                   </motion.div>
                 ) : step === 0 ? (
                   <motion.fieldset key="s0" initial={{ opacity: 0, x: reduce ? 0 : 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: reduce ? 0 : -30 }} transition={{ duration: 0.3, ease }}>
@@ -261,7 +261,7 @@ export default function CaseForm({ topic, setTopic, onSubmitted }: { topic: Topi
                     )}
                     <Field id={`${uid}-message`} label={topic === "enquiry" ? "Your question" : "What happened?"} error={errors.message}>
                       <textarea id={`${uid}-message`} rows={5} maxLength={2000} value={v.message} onChange={(e) => set("message", e.target.value)} aria-invalid={!!errors.message} className={cn(inputCls(errors.message), "py-3")} />
-                      <p className="mt-1 text-right text-xs text-gray-400" aria-hidden="true">{v.message.length} / 2000</p>
+                      <p className="mt-1 text-right text-xs text-gray-500" aria-hidden="true">{v.message.length} / 2000</p>
                     </Field>
                     <Field id={`${uid}-file`} label="Attach a document" hint="Optional. PDF, JPG or PNG, up to 5 MB" error={errors.file}>
                       <label className={cn("flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed px-4 transition hover:border-[#14892A] has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-[#FFD84D]", errors.file ? "border-[#B52026]" : "border-gray-300")}>

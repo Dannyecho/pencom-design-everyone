@@ -189,14 +189,14 @@ export default function ChroniclesPage() {
                 <span aria-hidden="true" className="absolute -left-4 -top-6 font-serif text-7xl text-[#CB9615]/40">“</span>
                 The beginning of a platform through which PenCom will tell its story.
               </blockquote>
-              <figcaption className="mt-4 text-sm text-white/65">Omolola Oloworaran, Director-General, at the launch on {issue.launched}</figcaption>
+              <figcaption className="mt-4 text-sm text-white/85">Omolola Oloworaran, Director-General, at the launch on {issue.launched}</figcaption>
             </figure>
-            <p className="mt-6 leading-relaxed text-white/75">The Director-General said the magazine would help close gaps in public understanding of the pension sector and set the editorial and digital direction for future editions.</p>
+            <p className="mt-6 leading-relaxed text-white/90">The Director-General said the magazine would help close gaps in public understanding of the pension sector and set the editorial and digital direction for future editions.</p>
             <a href={launchSource.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#F4D27A] hover:underline">Read NAN’s report of the launch <ArrowUpRight className="h-4 w-4" aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span></a>
           </div>
           <div className="lg:col-span-6">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F4D27A]">PenCom Media Excellence Awards 2026</p>
-            <p className="mt-2 text-white/70">Presented at the launch to journalists whose reporting helps Nigerians understand their pensions.</p>
+            <p className="mt-2 text-white/85">Presented at the launch to journalists whose reporting helps Nigerians understand their pensions.</p>
             <ul className="mt-6 space-y-3">
               {awards.map((a, i) => (
                 <motion.li key={a.cat} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.12, ease }}>
@@ -207,7 +207,7 @@ export default function ChroniclesPage() {
                     <span>
                       <span className="block text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">{a.cat}</span>
                       <span className="block text-lg font-bold">{a.name}</span>
-                      {a.outlet && <span className="block text-sm text-white/60">{a.outlet}</span>}
+                      {a.outlet && <span className="block text-sm text-white/85">{a.outlet}</span>}
                     </span>
                   </div>
                 </motion.li>
@@ -235,12 +235,12 @@ export default function ChroniclesPage() {
                   </a>
                 ) : (
                   <div aria-label={`${s.label}, coming soon`}>
-                    <span className="flex h-[272px] w-48 flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 bg-white/60 text-center text-gray-400">
+                    <span className="flex h-[272px] w-48 flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 bg-white/60 text-center text-gray-500">
                       <Lock className="h-6 w-6" aria-hidden="true" />
                       <span className="mt-2 text-sm font-semibold">Next edition</span>
                     </span>
                     <span className="mt-4 block font-bold text-gray-500">{s.label}</span>
-                    <span className="block text-sm text-gray-400">{s.date}</span>
+                    <span className="block text-sm text-gray-500">{s.date}</span>
                   </div>
                 )}
               </motion.li>
@@ -285,7 +285,7 @@ function Subscribe() {
           <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#F4D27A]/20 blur-3xl" />
           <Mail className="relative h-8 w-8 text-[#F4D27A]" aria-hidden="true" />
           <h2 id="sub-title" className="relative mt-5 text-3xl font-bold">Get new issues by email</h2>
-          <p className="relative mt-2 text-white/75">We’ll email you when a new edition of PenCom Chronicles is published. Nothing else.</p>
+          <p className="relative mt-2 text-white/90">We’ll email you when a new edition of PenCom Chronicles is published. Nothing else.</p>
           <AnimatePresence mode="wait" initial={false}>
             {done ? (
               <motion.p key="ok" role="status" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="relative mt-6 flex items-center gap-3 rounded-2xl bg-white/15 p-4 font-semibold">
@@ -304,7 +304,7 @@ function Subscribe() {
                   <span>I agree that PenCom may use my email address to tell me about new issues. I can unsubscribe at any time. <Link to="/regulations#policies" className="font-semibold text-[#F4D27A] underline">Privacy notice</Link></span>
                 </label>
                 {err && <p role="alert" className="rounded-lg bg-[#B52026]/30 px-3 py-2 text-sm font-semibold">{err}</p>}
-                <p className="text-xs text-white/50">Prototype: no email is sent yet.</p>
+                <p className="text-xs text-white/85">Prototype: no email is sent yet.</p>
               </motion.form>
             )}
           </AnimatePresence>

@@ -184,7 +184,7 @@ export function Toc({ items, title = "Contents", className }: { items: { id: str
   }, [active]);
   return (
     <nav aria-label={title} className={cn("rounded-3xl bg-white p-4 ring-1 ring-black/10", className)}>
-      <p className="px-2 text-xs font-bold uppercase tracking-[0.16em] text-gray-400">{title}</p>
+      <p className="px-2 text-xs font-bold uppercase tracking-[0.16em] text-gray-500">{title}</p>
       <ol ref={listRef} className="mt-2 max-h-[60vh] space-y-0.5 overflow-y-auto border-l-2 border-gray-100 pr-1 [scrollbar-width:thin]">
         {items.map((i) => (
           <li key={i.id} data-id={i.id}>
@@ -213,7 +213,7 @@ export function PdfCard({ href, title, meta }: { href: string; title: string; me
       <span className="relative min-w-0 flex-1">
         <span className="block text-xs font-bold uppercase tracking-[0.16em] text-[#F4D27A]">Official signed copy</span>
         <span className="mt-1 block font-semibold leading-snug">{title}</span>
-        <span className="mt-0.5 block text-sm text-white/60">{meta}</span>
+        <span className="mt-0.5 block text-sm text-white/85">{meta}</span>
       </span>
       <span className="relative hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#CB9615] text-[#1A1206] transition group-hover:scale-110 sm:flex"><Download className="h-5 w-5" aria-hidden="true" /></span>
       <span className="sr-only">(opens in a new tab)</span>

@@ -157,7 +157,7 @@ export default function Chatbot() {
                 </div>
                 <div>
                   <div className="text-white font-semibold text-sm">PenCom AI Assistant</div>
-                  <div className="text-white/70 text-xs flex items-center gap-1">
+                  <div className="text-white/85 text-xs flex items-center gap-1">
                     <Sparkles className="w-3 h-3" />
                     AI-Powered
                   </div>
@@ -204,14 +204,14 @@ export default function Chatbot() {
                     <p>{msg.content}</p>
                     {msg.source && msg.role === "assistant" && (
                       <div className="mt-2 pt-2 border-t border-gray-200/50">
-                        <span className="text-[10px] text-gray-400">
+                        <span className="text-[10px] text-gray-500">
                           Source: {msg.source}
                         </span>
                         <div className="flex items-center gap-2 mt-1">
-                          <button className="text-gray-400 hover:text-[#117F21] transition-colors" aria-label="Helpful">
+                          <button className="text-gray-500 hover:text-[#117F21] transition-colors" aria-label="Helpful">
                             <ThumbsUp className="w-3 h-3" />
                           </button>
-                          <button className="text-gray-400 hover:text-red-500 transition-colors" aria-label="Not helpful">
+                          <button className="text-gray-500 hover:text-red-500 transition-colors" aria-label="Not helpful">
                             <ThumbsDown className="w-3 h-3" />
                           </button>
                         </div>
@@ -243,7 +243,7 @@ export default function Chatbot() {
                   animate={{ opacity: 1 }}
                   className="pt-2"
                 >
-                  <p className="text-xs text-gray-400 mb-2">Suggested questions:</p>
+                  <p className="text-xs text-gray-500 mb-2">Suggested questions:</p>
                   <div className="flex flex-wrap gap-1.5">
                     {suggestedPrompts.map((prompt) => (
                       <button
@@ -284,7 +284,7 @@ export default function Chatbot() {
                   <Send className="w-4 h-4" />
                 </button>
               </div>
-              <p className="text-[10px] text-gray-400 mt-1.5 text-center">
+              <p className="text-[10px] text-gray-500 mt-1.5 text-center">
                 PenCom AI Assistant - Informational purposes only
               </p>
             </div>

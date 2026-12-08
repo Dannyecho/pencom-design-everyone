@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/motion";
 import {
-  ArrowDownWideNarrow, ArrowUpRight, Check, Download, FileText, MessageCircle, Search, SlidersHorizontal, X,
+  ArrowDownWideNarrow, ArrowUpRight, Check, ChevronDown, Download, FileText, MessageCircle, Search, SlidersHorizontal, X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ease } from "@/views/about/primitives";
@@ -78,7 +78,7 @@ function CheckRow({ label, count, checked, onChange, dot }: { label: string; cou
       </span>
       {dot && <span aria-hidden="true" className={cn("h-2 w-2 rounded-full", dot)} />}
       <span className="flex-1 text-gray-700">{label}</span>
-      <span className="font-mono text-xs text-gray-400">{count}</span>
+      <span className="font-mono text-xs text-gray-500">{count}</span>
     </label>
   );
 }
@@ -110,7 +110,8 @@ function Facets({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void }) 
 
       <FacetGroup title="Year issued">
         {/* Interactive histogram: each bar is a year; click to filter */}
-        <div className="flex h-24 items-end gap-[3px]" role="group" aria-label="Filter by year">
+        {/* Pointer shortcut only (bars are under 24 px wide); the year buttons below are the accessible equivalent (WCAG 2.5.8). */}
+        <div className="flex h-24 items-end gap-[3px]" aria-hidden="true">
           {years.map((y) => {
             const n = yearBase.filter((d) => d.year === y).length;
             const on = f.years.includes(y);
@@ -118,8 +119,7 @@ function Facets({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void }) 
               <button
                 key={y}
                 type="button"
-                aria-pressed={on}
-                aria-label={`${y}: ${n} documents`}
+                tabIndex={-1}
                 title={`${y} · ${n}`}
                 disabled={n === 0 && !on}
                 onClick={() => set({ years: toggle(f.years, y) })}
@@ -137,10 +137,38 @@ function Facets({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void }) 
             );
           })}
         </div>
-        <div className="mt-1.5 flex justify-between font-mono text-[10px] text-gray-400">
+        <div className="mt-1.5 flex justify-between font-mono text-[10px] text-gray-500">
           <span>{years[0]}</span>
           <span>{years[years.length - 1]}</span>
         </div>
+        <details className="group/yr mt-3">
+          <summary className="inline-flex min-h-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden items-center gap-1.5 rounded-lg text-sm font-semibold text-[#117F21] hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
+            Choose years from a list
+            <ChevronDown className="h-4 w-4 transition-transform group-open/yr:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Filter by year">
+            {years.map((y) => {
+              const n = yearBase.filter((d) => d.year === y).length;
+              const on = f.years.includes(y);
+              return (
+                <button
+                  key={y}
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={`${y}: ${n} documents`}
+                  disabled={n === 0 && !on}
+                  onClick={() => set({ years: toggle(f.years, y) })}
+                  className={cn(
+                    "min-h-8 rounded-lg px-2 font-mono text-xs font-semibold ring-1 transition disabled:opacity-40",
+                    on ? "bg-[#105D1D] text-white ring-[#105D1D]" : "bg-white text-[#164D20] ring-black/10 hover:ring-[#14892A]",
+                  )}
+                >
+                  {y} <span className={on ? "text-white/85" : "text-gray-600"}>({n})</span>
+                </button>
+              );
+            })}
+          </div>
+        </details>
         {f.years.length > 0 && (
           <p className="mt-2 text-xs text-gray-600">
             {f.years.slice().sort().join(", ")}{" "}
@@ -209,7 +237,7 @@ function ResultCard({ d, onOpen, i }: { d: RegDoc; onOpen: (id: string) => void;
             </button>
           </h3>
           {d.summary && <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-gray-600">{d.summary}</p>}
-          <p className="mt-3 flex flex-wrap gap-1.5 text-[11px] text-gray-500">
+          <p className="mt-3 flex flex-wrap gap-1.5 text-[11px] text-gray-600">
             {[...d.appliesTo, ...d.subjects.filter((s) => s !== "General")].slice(0, 4).map((t) => (
               <span key={t} className="rounded-md bg-gray-100 px-2 py-0.5">{t}</span>
             ))}
@@ -285,14 +313,14 @@ export default function Library({ f, set, onOpen }: { f: Filters; set: (p: Parti
                 className="min-h-12 w-full bg-transparent text-base placeholder:text-gray-400 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
               />
               {draft && (
-                <button type="button" onClick={() => setDraft("")} aria-label="Clear search" className="flex h-9 w-9 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700">
+                <button type="button" onClick={() => setDraft("")} aria-label="Clear search" className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-700">
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </label>
             <div className="flex gap-2">
               <label className="flex min-h-12 flex-1 items-center gap-2 rounded-xl border border-gray-200 px-3 text-sm text-gray-600 sm:flex-none">
-                <ArrowDownWideNarrow className="h-4 w-4 text-gray-400" aria-hidden="true" />
+                <ArrowDownWideNarrow className="h-4 w-4 text-gray-500" aria-hidden="true" />
                 <span className="sr-only">Sort by</span>
                 <select value={f.sort} onChange={(e) => set({ sort: e.target.value as Filters["sort"] })} className="min-h-10 flex-1 bg-transparent font-semibold text-gray-800 focus:outline-none">
                   <option value="new">Newest first</option>
@@ -362,7 +390,7 @@ export default function Library({ f, set, onOpen }: { f: Filters; set: (p: Parti
 
             {results.length === 0 ? (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 rounded-3xl border border-dashed border-gray-300 bg-white p-10 text-center">
-                <Search className="mx-auto h-10 w-10 text-gray-300" aria-hidden="true" />
+                <Search className="mx-auto h-10 w-10 text-gray-500" aria-hidden="true" />
                 <h3 className="mt-4 text-lg font-bold text-[#164D20]">No documents match</h3>
                 <p className="mx-auto mt-2 max-w-md text-sm text-gray-600">
                   Try fewer words, remove a filter, or search for a topic such as “transfer”, “investment” or “benefits”.

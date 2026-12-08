@@ -367,7 +367,7 @@ function Directory({ onOpen, tabHint }: { onOpen: (id: string) => void; tabHint:
                             </dl>
                             <div className="mt-auto flex items-center justify-between gap-2 border-t border-gray-100 pt-4">
                               <ContactActions o={o} compact />
-                              <ArrowRight className="h-5 w-5 text-gray-300 transition group-hover:translate-x-1 group-hover:text-[#117F21]" aria-hidden="true" />
+                              <ArrowRight className="h-5 w-5 text-gray-500 transition group-hover:translate-x-1 group-hover:text-[#117F21]" aria-hidden="true" />
                             </div>
                           </article>
                         ) : (
@@ -419,13 +419,13 @@ function Details({ id, onClose }: { id: string | null; onClose: () => void }) {
                   <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   Licensed
                 </span>
-                <p className="mt-1 text-xs text-white/70">{typeInfo[o.type].label}</p>
+                <p className="mt-1 text-xs text-white/85">{typeInfo[o.type].label}</p>
               </div>
             </div>
             <h2 id="op-name" className="relative mt-5 text-2xl font-bold leading-snug">
               {o.name}
             </h2>
-            <p className="relative mt-2 text-sm text-white/75">{typeInfo[o.type].role}</p>
+            <p className="relative mt-2 text-sm text-white/90">{typeInfo[o.type].role}</p>
           </div>
           <div className="space-y-6 px-6 py-7 sm:px-8">
             <dl className="space-y-4 text-sm">
@@ -503,7 +503,7 @@ function HowItWorks() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#117F21]">
                       <n.icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-sm font-bold text-[#CB9615]">0{i + 1}</span>
+                    <span className="font-mono text-sm font-bold text-[#8A6100]">0{i + 1}</span>
                   </span>
                   <h3 className="mt-4 font-bold">{n.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-gray-600">{n.body}</p>
@@ -511,7 +511,7 @@ function HowItWorks() {
               </li>
             ))}
           </ol>
-          <p className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1 text-center text-sm text-white/75">
+          <p className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1 text-center text-sm text-white/90">
             <span>Contributions flow to the custodian →</span>
             <span>← Investment instructions come from the PFA</span>
           </p>

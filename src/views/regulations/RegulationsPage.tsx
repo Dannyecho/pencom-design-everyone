@@ -208,9 +208,9 @@ function Hero({ onSearch, onType, onOpen }: { onSearch: (q: string) => void; onT
                   <span className={cn("mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider", typeStyle[d.type].chip)}>{d.type}</span>
                   <span className="min-w-0 flex-1">
                     <span className="line-clamp-2 font-semibold leading-snug">{d.title}</span>
-                    <span className="mt-0.5 block font-mono text-xs text-gray-500 transition group-hover:text-white/70">{fmtDate(d.date)}</span>
+                    <span className="mt-0.5 block font-mono text-xs text-gray-500 transition group-hover:text-white/85">{fmtDate(d.date)}</span>
                   </span>
-                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-gray-300 transition group-hover:translate-x-0.5 group-hover:text-[#F4D27A]" aria-hidden="true" />
+                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-gray-500 transition group-hover:translate-x-0.5 group-hover:text-[#F4D27A]" aria-hidden="true" />
                 </button>
               </motion.li>
             ))}
@@ -224,7 +224,7 @@ function Hero({ onSearch, onType, onOpen }: { onSearch: (q: string) => void; onT
             </span>
             <span className="min-w-0 flex-1">
               <span className="block font-bold">Pension Reform Act 2014</span>
-              <span className="block text-xs text-white/70">Read every section online, or download it</span>
+              <span className="block text-xs text-white/85">Read every section online, or download it</span>
             </span>
             <ArrowRight className="h-5 w-5 shrink-0 transition group-hover:translate-x-1" aria-hidden="true" />
           </Link>

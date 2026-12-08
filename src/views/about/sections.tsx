@@ -59,7 +59,7 @@ export function Overview() {
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#117F21] transition duration-500 group-hover:bg-[#105D1D] group-hover:text-white">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-sm font-semibold text-gray-300 transition group-hover:text-[#CB9615]">0{i + 1}</span>
+                    <span className="font-mono text-sm font-semibold text-gray-500 transition group-hover:text-[#8A6100]">0{i + 1}</span>
                   </div>
                   <h4 className="mt-5 text-lg font-bold leading-snug">{m.title}</h4>
                   <p className="mt-2 leading-relaxed text-gray-600">{m.body}</p>
@@ -153,7 +153,7 @@ export function History() {
               </span>
               <Rise className="grid grid-cols-1 gap-5 rounded-3xl bg-white p-6 ring-1 ring-black/10 sm:p-7 lg:grid-cols-12 lg:gap-8">
                 <div className="lg:col-span-3">
-                  <p className="font-mono text-4xl font-bold tracking-tight text-[#CB9615] sm:text-5xl">{c.year}</p>
+                  <p className="font-mono text-4xl font-bold tracking-tight text-[#8A6100] sm:text-5xl">{c.year}</p>
                   <p className="mt-1 text-sm font-semibold text-gray-500">{c.period}</p>
                   {c.figure && (
                     <p className="mt-4 inline-flex flex-col rounded-2xl bg-[#E8F5E9] px-4 py-3">
@@ -436,7 +436,7 @@ export function Charter() {
                 <Rise delay={i * 0.05} className="h-full rounded-3xl bg-white/10 p-5 ring-1 ring-white/15 transition hover:bg-white/15">
                   <Clock className="h-5 w-5 text-[#F4D27A]" aria-hidden="true" />
                   <p className="mt-3">
-                    <span className="font-mono text-3xl font-bold sm:text-4xl">{c.value}</span> <span className="text-sm text-white/75">{c.unit}</span>
+                    <span className="font-mono text-3xl font-bold sm:text-4xl">{c.value}</span> <span className="text-sm text-white/90">{c.unit}</span>
                   </p>
                   <p className="mt-1 text-sm text-white/85">{c.label}</p>
                 </Rise>

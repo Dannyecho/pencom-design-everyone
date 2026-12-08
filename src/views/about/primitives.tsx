@@ -183,7 +183,7 @@ export function SectionHeading({
       )}
 
       {intro && (
-        <p className={cn("mt-5 text-base leading-relaxed sm:text-lg", dark ? "text-white/70" : "text-gray-600")}>
+        <p className={cn("mt-5 text-base leading-relaxed sm:text-lg", dark ? "text-white/85" : "text-gray-600")}>
           {intro}
         </p>
       )}

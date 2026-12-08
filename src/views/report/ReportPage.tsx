@@ -56,7 +56,7 @@ function Paras({ blocks }: { blocks: Para[] }) {
       {blocks.map((p, i) =>
         p.insight ? (
           <aside key={i} className="relative overflow-hidden rounded-2xl border border-[#CB9615]/30 bg-gradient-to-br from-[#FFF8E1] to-white p-5">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#9A6F06]"><Lightbulb className="h-4 w-4" aria-hidden="true" /> Further insight</p>
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#8A6100]"><Lightbulb className="h-4 w-4" aria-hidden="true" /> Further insight</p>
             <p className="mt-2 font-serif leading-[1.75] text-gray-800">{p.x}</p>
           </aside>
         ) : p.b ? (
@@ -124,11 +124,11 @@ export default function ReportPage() {
                   <motion.li key={t.k} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 4) * 0.07, ease }}>
                     <Spotlight color="rgba(244,210,122,0.2)" className="h-full rounded-3xl bg-[#105D1D] p-5 text-white">
                       <div className="flex flex-col-reverse items-start gap-2">
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">{t.k}</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/85">{t.k}</p>
                         <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider", STATUS[t.s])}>{t.s}</span>
                       </div>
                       <CountUp value={t.v} className="mt-3 block font-display text-3xl font-bold text-[#F4D27A]" />
-                      <p className="mt-2 text-sm leading-snug text-white/70">{t.note}</p>
+                      <p className="mt-2 text-sm leading-snug text-white/85">{t.note}</p>
                     </Spotlight>
                   </motion.li>
                 ))}
@@ -189,7 +189,7 @@ export default function ReportPage() {
                   <motion.div key={c.n} role="tabpanel" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.3, ease }} className="mt-4 space-y-4">
                     {c.subs.map((s) => (
                       <article key={s.n} className="rounded-3xl bg-white ring-1 ring-black/5 p-6 sm:p-8">
-                        <h3 className="flex items-baseline gap-3 text-xl font-bold text-[#164D20]"><span className="font-display text-sm text-[#CB9615]">{s.n}</span>{label(s.title)}</h3>
+                        <h3 className="flex items-baseline gap-3 text-xl font-bold text-[#164D20]"><span className="font-display text-sm text-[#8A6100]">{s.n}</span>{label(s.title)}</h3>
                         <div className="mt-4"><Paras blocks={s.blocks} /></div>
                       </article>
                     ))}

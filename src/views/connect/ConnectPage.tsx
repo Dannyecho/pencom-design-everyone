@@ -103,9 +103,9 @@ function Hero({ go }: { go: (id: string, topic?: TopicId) => void }) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold leading-snug">{a.title}</span>
-                  <span className="mt-0.5 block text-sm text-gray-500 transition group-hover:text-white/70">{a.body}</span>
+                  <span className="mt-0.5 block text-sm text-gray-500 transition group-hover:text-white/85">{a.body}</span>
                 </span>
-                <ArrowRight className="hidden h-4 w-4 shrink-0 text-gray-300 transition group-hover:translate-x-1 group-hover:text-[#F4D27A] sm:block" aria-hidden="true" />
+                <ArrowRight className="hidden h-4 w-4 shrink-0 text-gray-500 transition group-hover:translate-x-1 group-hover:text-[#F4D27A] sm:block" aria-hidden="true" />
               </button>
             </motion.li>
           ))}
@@ -117,7 +117,7 @@ function Hero({ go }: { go: (id: string, topic?: TopicId) => void }) {
             <span aria-hidden="true" className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-[#F4D27A]/20 blur-2xl" />
             <p className="relative text-xs font-bold uppercase tracking-[0.18em] text-[#F4D27A]">National Pension Commission</p>
             <p className="relative mt-2 text-2xl font-bold leading-tight">Talk to us directly</p>
-            <p className="relative mt-1 text-sm text-white/75">Call, email or visit the head office in Abuja.</p>
+            <p className="relative mt-1 text-sm text-white/90">Call, email or visit the head office in Abuja.</p>
           </div>
           <ul className="space-y-1 p-3 sm:p-4">
             <li>

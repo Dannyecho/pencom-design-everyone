@@ -111,7 +111,7 @@ export function Circulars() {
                       </span>
                       <span className="mt-2 block font-semibold leading-snug text-[#1C4226] group-hover:text-[#117F21]">{d.title}</span>
                     </span>
-                    <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-gray-400 transition group-hover:translate-x-1 group-hover:text-[#117F21]" aria-hidden="true" />
+                    <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-gray-500 transition group-hover:translate-x-1 group-hover:text-[#117F21]" aria-hidden="true" />
                   </Link>
                 </Rise>
               </li>
@@ -188,7 +188,7 @@ export function OnlineServices() {
                       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF6EE] text-[#105D1D] transition group-hover:bg-[#105D1D] group-hover:text-[#F4D27A]">
                         <I className="h-6 w-6" aria-hidden="true" />
                       </span>
-                      <ArrowUpRight className="h-5 w-5 text-gray-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#117F21]" aria-hidden="true" />
+                      <ArrowUpRight className="h-5 w-5 text-gray-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#117F21]" aria-hidden="true" />
                     </span>
                     <span className="mt-5 text-xl font-bold text-[#1C4226]">{p.name}</span>
                     <span className="mt-1 text-gray-600">{t(p.description)}</span>
@@ -295,7 +295,7 @@ export function Figures() {
             </Rise>
           ))}
         </dl>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/70">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/85">
           <span>{t("Source: PenCom industry reports")}</span>
           <Link to="/resources/reports/q1-2026" className={cn("inline-flex items-center gap-1.5 font-semibold text-[#F4D27A] hover:underline", focus)}>
             {t("Read the Q1 2026 report")}
@@ -379,7 +379,7 @@ export function HelpContact() {
                 </span>
                 <span className="flex-1">
                   <span className="block font-bold">{t("Ask PenCom Assistant")}</span>
-                  <span className="block text-sm text-white/75">{t("Quick answers in plain language")}</span>
+                  <span className="block text-sm text-white/90">{t("Quick answers in plain language")}</span>
                 </span>
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </button>
@@ -394,7 +394,7 @@ export function HelpContact() {
                         <span className="block font-semibold text-[#1C4226]">{t(c.label)}</span>
                         <span className="block break-words text-sm text-gray-600">{t(c.value)}</span>
                       </span>
-                      <ArrowRight className="h-4 w-4 text-gray-400 transition group-hover:translate-x-1 group-hover:text-[#117F21]" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 text-gray-500 transition group-hover:translate-x-1 group-hover:text-[#117F21]" aria-hidden="true" />
                     </>
                   );
                   const cls = cn("group flex items-center gap-4 py-4", focus);

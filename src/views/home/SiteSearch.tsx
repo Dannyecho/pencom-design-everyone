@@ -161,14 +161,14 @@ export default function SiteSearch({ dark = false }: { dark?: boolean }) {
                     i === active ? "bg-[#E8F5E9]" : "hover:bg-gray-50",
                   )}
                 >
-                  <span className="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-gray-400">{r.group}</span>
+                  <span className="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-gray-500">{r.group}</span>
                   <span className="flex-1 font-medium">
                     <Mark text={r.label} q={q.trim().split(/\s+/)[0]} />
                   </span>
                   {i === active ? (
                     <CornerDownLeft className="h-4 w-4 text-[#117F21]" aria-hidden="true" />
                   ) : (
-                    <ArrowUpRight className="h-4 w-4 text-gray-300" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 text-gray-500" aria-hidden="true" />
                   )}
                 </li>
               ))}
