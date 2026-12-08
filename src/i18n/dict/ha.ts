@@ -1940,6 +1940,17 @@ const ha: Record<string, string> = {
   "Health workers check an older man at a community health outreach in Kaduna": "Ma'aikatan lafiya suna duba wani dattijo a wani shirin kiwon lafiya na al'umma a Kaduna",
   "Lagos from the air: office towers, a bridge and the lagoon": "Legas daga sama: dogayen gine-ginen ofis, gada da tafkin",
   "A young woman in Lagos smiling at her phone": "Wata budurwa a Legas tana murmushi ga wayarta",
+
+  /* Less scrolling: about, connect, operators, FAQ (E10) */
+  "Years in the history of the Commission": "Shekaru a tarihin Hukumar",
+  "Earlier": "Na baya",
+  "Later": "Na gaba",
+  "Choose your state and we’ll open the office that serves it, or pick a zone from the list.": "Zaɓi jiharka, za mu buɗe ofishin da ke yi mata hidima, ko ka zaɓi shiyya daga jerin.",
+  "Your office": "Ofishinka",
+  "Show all {n} {kind}": "Nuna duka {kind} {n}",
+  "Show fewer": "Nuna kaɗan",
+  "{n} questions": "Tambayoyi {n}",
+  "Show all {n} terms": "Nuna duka kalmomi {n}",
 };
 
 export default ha;

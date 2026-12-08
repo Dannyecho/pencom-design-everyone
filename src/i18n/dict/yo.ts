@@ -1940,6 +1940,17 @@ const yo: Record<string, string> = {
   "Health workers check an older man at a community health outreach in Kaduna": "Àwọn òṣìṣẹ́ ìlera ń yẹ àgbàlagbà ọkùnrin kan wò níbi ètò ìlera àwùjọ ní Kàdúná",
   "Lagos from the air: office towers, a bridge and the lagoon": "Èkó láti ojú òfuurufú: àwọn ilé gogoro ọ́fíìsì, afárá àti ọ̀sà",
   "A young woman in Lagos smiling at her phone": "Ọ̀dọ́bìnrin kan ní Èkó tó ń rẹ́rìn-ín sí fóònù rẹ̀",
+
+  /* Less scrolling: about, connect, operators, FAQ (E10) */
+  "Years in the history of the Commission": "Àwọn ọdún nínú ìtàn Àjọ náà",
+  "Earlier": "Èyí tó ṣáájú",
+  "Later": "Èyí tó tẹ̀lé e",
+  "Choose your state and we’ll open the office that serves it, or pick a zone from the list.": "Yan ìpínlẹ̀ rẹ, a ó sì ṣí ọ́fíìsì tó ń sìn ín, tàbí yan agbègbè kan nínú àkójọ.",
+  "Your office": "Ọ́fíìsì rẹ",
+  "Show all {n} {kind}": "Fi gbogbo {kind} {n} hàn",
+  "Show fewer": "Fi díẹ̀ hàn",
+  "{n} questions": "Ìbéèrè {n}",
+  "Show all {n} terms": "Fi gbogbo ọ̀rọ̀ {n} hàn",
 };
 
 export default yo;

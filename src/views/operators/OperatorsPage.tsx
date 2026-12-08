@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { MotionConfig, useReducedMotion } from "@/lib/motion";
 import {
-  ArrowRight, BadgeCheck, BarChart3, Building2, Globe, Landmark, LayoutGrid, List, Mail, MapPin, MessageSquareWarning, Phone, Search,
+  ArrowRight, BadgeCheck, BarChart3, Building2, ChevronDown, Globe, Landmark, LayoutGrid, List, Mail, MapPin, MessageSquareWarning, Phone, Search,
   ShieldAlert, ShieldCheck, UserRound, Vault, Wallet, X,
 } from "lucide-react";
 import { Link, useLocation, useNavigate, useSearchParams } from "@/lib/router";
@@ -227,10 +227,14 @@ function Directory({ onOpen, tabHint }: { onOpen: (id: string) => void; tabHint:
   const [q, setQ] = useState("");
   const [city, setCity] = useState<"All" | "Lagos" | "Abuja">("All");
   const [view, setView] = useState<"grid" | "list">("grid");
+  // Long lists start with the first rows; searching or filtering shows every match.
+  const [all, setAll] = useState(false);
 
   useEffect(() => {
     if (tabHint) setTab(tabHint);
   }, [tabHint]);
+
+  useEffect(() => setAll(false), [tab]);
 
   const tabs: { id: Tab; label: string; n: number }[] = [
     ...(["PFA", "PFC", "CPFA"] as const).map((t) => ({ id: t, label: typeInfo[t].short, n: operators.filter((o) => o.type === t).length })),
@@ -240,6 +244,9 @@ function Directory({ onOpen, tabHint }: { onOpen: (id: string) => void; tabHint:
     const term = norm(q);
     return operators.filter((o) => o.type === tab && (city === "All" || o.city === city) && (!term || norm(`${o.name} ${o.md} ${o.address}`).includes(term)));
   }, [tab, q, city]);
+  const cap = view === "grid" ? 6 : 8;
+  const filtered = !!q || city !== "All";
+  const shown = all || filtered ? list : list.slice(0, cap);
 
   return (
     <section id="directory" aria-labelledby="directory-title" className={sectionCls}>
@@ -335,7 +342,7 @@ function Directory({ onOpen, tabHint }: { onOpen: (id: string) => void; tabHint:
               ) : (
                 <motion.ul layout className={view === "grid" ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" : "flex flex-col gap-2.5"}>
                   <AnimatePresence mode="popLayout" initial={false}>
-                    {list.map((o) => (
+                    {shown.map((o) => (
                       <motion.li key={`${view}-${o.id}`} layout initial={{ opacity: 0, scale: reduce ? 1 : 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} transition={{ duration: 0.3, ease }}>
                         {view === "grid" ? (
                           <article className="group relative flex h-full flex-col rounded-3xl bg-white p-5 ring-1 ring-black/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(22,77,32,0.55)] hover:ring-[#14892A]/30">
@@ -392,6 +399,23 @@ function Directory({ onOpen, tabHint }: { onOpen: (id: string) => void; tabHint:
                     ))}
                   </AnimatePresence>
                 </motion.ul>
+              )}
+              {shown.length < list.length && (
+                <div className="relative mt-4 flex justify-center">
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-24 h-24 bg-gradient-to-b from-transparent to-[#FBFCF9]" />
+                  <button type="button" onClick={() => setAll(true)} className={cn("group relative inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#3D403D] px-6 font-semibold text-white shadow-[0_18px_36px_-20px_rgba(22,77,32,0.8)] transition hover:bg-[#14892A]", focus)}>
+                    {`Show all ${list.length} ${typeInfo[tab].plural}`}
+                    <ChevronDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+              {all && !filtered && list.length > cap && (
+                <div className="mt-4 flex justify-center">
+                  <button type="button" onClick={() => { setAll(false); document.getElementById("directory")?.scrollIntoView({ block: "start" }); }} className={cn("inline-flex min-h-11 items-center gap-2 rounded-xl px-5 font-semibold text-[#105D1D] ring-1 ring-black/10 transition hover:bg-[#E8F5E9]", focus)}>
+                    Show fewer
+                    <ChevronDown className="h-4 w-4 rotate-180" aria-hidden="true" />
+                  </button>
+                </div>
               )}
             </>
           )}

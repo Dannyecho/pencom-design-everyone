@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "@/lib/router";
+import { Link, useLocation } from "@/lib/router";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/motion";
-import { ArrowRight, Calendar, Check, Clock, Landmark, MapPin, Navigation, Phone, Search, Video, Mic, Newspaper, Image as ImageIcon, Megaphone } from "lucide-react";
+import { ArrowRight, Calendar, Check, ChevronDown, Clock, Landmark, MapPin, Navigation, Phone, Search, Video, Mic, Newspaper, Image as ImageIcon, Megaphone } from "lucide-react";
 import { latestNews } from "@/lib/data";
 import { newsPath } from "@/views/news/data";
 import { cn } from "@/lib/utils";
@@ -118,10 +118,22 @@ export function Tracker({ prefill }: { prefill: string | null }) {
 
 /* ─────────────────────────── Zonal offices ─────────────────────────── */
 
+type Place = { id: string; title: string; city: string; address: string; phone?: string; confirm?: boolean; states: string[]; hq: boolean };
+
+const places: Place[] = [
+  { id: "hq", title: "Head office", city: "Abuja", address: headOffice.address, phone: headOffice.phone, states: ["FCT (Abuja)", "and anywhere in Nigeria"], hq: true },
+  ...offices.map((o) => ({ id: o.id, title: `${o.zone} zonal office`, city: o.city, address: o.address, phone: o.phone, confirm: o.confirm, states: o.states, hq: false })),
+];
+
+/**
+ * Offices as an accordion by zone (one open at a time), with the schematic map beside it from md up.
+ * Choosing a state, a pin or a row opens that office; /connect#office-sw (or any office id) opens it from a link.
+ */
 export function Offices() {
   const [state, setState] = useState("");
-  const [sel, setSel] = useState<string>("hq");
+  const [sel, setSel] = useState<string | null>("hq");
   const reduce = useReducedMotion();
+  const { hash } = useLocation();
 
   useEffect(() => {
     if (!state) return;
@@ -129,10 +141,10 @@ export function Offices() {
     else setSel(offices.find((o) => o.states.includes(state))?.id ?? "hq");
   }, [state]);
 
-  const office = offices.find((o) => o.id === sel);
-  const card = office
-    ? { title: `${office.zone} zonal office`, city: office.city, address: office.address, phone: office.phone, confirm: office.confirm, states: office.states }
-    : { title: "Head office", city: "Abuja", address: headOffice.address, phone: headOffice.phone, confirm: false, states: ["FCT (Abuja)", "and anywhere in Nigeria"] };
+  useEffect(() => {
+    const m = hash.match(/^#office-(\w+)$/);
+    if (m && places.some((p) => p.id === m[1])) setSel(m[1]);
+  }, [hash]);
 
   const pins = useMemo(() => [{ id: "hq", city: "Abuja", x: abuja.x, y: abuja.y, hq: true }, ...offices.map((o) => ({ id: o.id, city: o.city, x: o.x, y: o.y, hq: false }))], []);
 
@@ -144,34 +156,34 @@ export function Offices() {
           eyebrow="Visit us"
           title="Find your nearest office"
           highlight="nearest office"
-          intro="Choose your state and we’ll show you the office that serves it, or pick a pin on the map."
+          intro="Choose your state and we’ll open the office that serves it, or pick a zone from the list."
           action={
             <label className="w-full max-w-xs">
-            <span className="text-sm font-semibold text-[#164D20]">I live in</span>
-            <select value={state} onChange={(e) => setState(e.target.value)} className="mt-1.5 min-h-12 w-full rounded-xl border border-gray-300 bg-white shadow-sm px-4 font-semibold focus:border-[#14892A] focus:outline-none focus:ring-4 focus:ring-[#14892A]/15">
-              <option value="">Choose your state</option>
-              {allStates.map((s) => <option key={s}>{s}</option>)}
-            </select>
-          </label>
+              <span className="text-sm font-semibold text-[#164D20]">I live in</span>
+              <select value={state} onChange={(e) => setState(e.target.value)} className="mt-1.5 min-h-12 w-full rounded-xl border border-gray-300 bg-white px-4 font-semibold shadow-sm focus:border-[#14892A] focus:outline-none focus:ring-4 focus:ring-[#14892A]/15">
+                <option value="">Choose your state</option>
+                {allStates.map((s) => <option key={s}>{s}</option>)}
+              </select>
+            </label>
           }
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Map */}
-          <motion.div {...reveal} className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#E8F5E9] via-[#F4F7F2] to-white p-6 ring-1 ring-gray-200 lg:col-span-7">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 lg:grid-cols-12">
+          {/* Map (a pointer shortcut; the list beside it holds the same choices) */}
+          <motion.div {...reveal} className="relative hidden overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#E8F5E9] via-[#F4F7F2] to-white p-6 ring-1 ring-gray-200 md:block lg:col-span-7">
             <div aria-hidden="true" className="absolute inset-0" style={{ backgroundImage: "radial-gradient(rgba(20,137,42,0.16) 1.2px, transparent 1.2px)", backgroundSize: "18px 18px" }} />
             <div aria-hidden="true" className="absolute left-[12%] top-[10%] h-[80%] w-[76%] rounded-[45%_55%_48%_52%/52%_45%_55%_48%] bg-[#14892A]/[0.07] ring-1 ring-[#14892A]/10" />
-            <ul className="relative mx-auto aspect-[0.95] w-full max-w-2xl sm:aspect-[1.25]" aria-label="Office locations">
+            <ul className="relative mx-auto aspect-[1.25] w-full max-w-2xl lg:aspect-[0.95] xl:aspect-[1.1]" aria-label="Office locations">
               {pins.map((p) => {
                 const on = sel === p.id;
                 return (
                   <li key={p.id} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${8 + p.x * 0.84}%`, top: `${6 + p.y * 0.86}%` }}>
                     <button type="button" onClick={() => setSel(p.id)} aria-pressed={on} className="group relative flex flex-col items-center focus-visible:outline-none">
-                      {on && !reduce && <span aria-hidden="true" className="absolute top-0 h-9 w-9 animate-ping sm:h-11 sm:w-11 rounded-full bg-[#14892A]/30 [animation-iteration-count:3]" />}
-                      <motion.span animate={{ scale: on ? 1.15 : 1 }} className={cn("relative flex h-9 w-9 items-center justify-center rounded-full shadow-lg ring-[3px] sm:h-11 sm:w-11 sm:ring-4 transition group-focus-visible:outline group-focus-visible:outline-[3px] group-focus-visible:outline-[#FFD84D]", on ? "bg-[#14892A] text-white ring-white" : p.hq ? "bg-[#CA8D32] text-white ring-white/80" : "bg-white text-[#117F21] ring-[#14892A]/20 group-hover:bg-[#E8F5E9]")}>
-                        {p.hq ? <Landmark className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" /> : <MapPin className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />}
+                      {on && !reduce && <span aria-hidden="true" className="absolute top-0 h-11 w-11 animate-ping rounded-full bg-[#14892A]/30 [animation-iteration-count:3]" />}
+                      <motion.span animate={{ scale: on ? 1.15 : 1 }} className={cn("relative flex h-11 w-11 items-center justify-center rounded-full shadow-lg ring-4 transition group-focus-visible:outline group-focus-visible:outline-[3px] group-focus-visible:outline-[#FFD84D]", on ? "bg-[#14892A] text-white ring-white" : p.hq ? "bg-[#CA8D32] text-white ring-white/80" : "bg-white text-[#117F21] ring-[#14892A]/20 group-hover:bg-[#E8F5E9]")}>
+                        {p.hq ? <Landmark className="h-5 w-5" aria-hidden="true" /> : <MapPin className="h-5 w-5" aria-hidden="true" />}
                       </motion.span>
-                      <span className={cn("mt-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold shadow-sm sm:mt-1.5 sm:px-2.5 sm:text-xs", on ? "bg-[#3D403D] text-[#F0C88A]" : "bg-white text-[#164D20]")}>
+                      <span className={cn("mt-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold shadow-sm", on ? "bg-[#3D403D] text-[#F0C88A]" : "bg-white text-[#164D20]")}>
                         {p.city}{p.hq && " (HQ)"}
                       </span>
                     </button>
@@ -180,46 +192,77 @@ export function Offices() {
               })}
             </ul>
             <p className="relative mt-2 text-center text-xs text-gray-500">Schematic map. Pins show approximate locations.</p>
-            <div className="relative mt-4 flex flex-wrap justify-center gap-2 sm:hidden">
-              {pins.map((p) => (
-                <button key={p.id} type="button" onClick={() => setSel(p.id)} aria-pressed={sel === p.id} className={cn("min-h-10 rounded-full px-3.5 text-sm font-semibold transition", sel === p.id ? "bg-[#14892A] text-white" : "bg-white text-[#164D20] ring-1 ring-gray-200")}>
-                  {p.city}
-                </button>
-              ))}
-            </div>
           </motion.div>
 
-          {/* Office card */}
-          <div className="lg:col-span-5" aria-live="polite">
-            <AnimatePresence mode="wait">
-              <motion.article key={sel} initial={{ opacity: 0, y: reduce ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : -16 }} transition={{ duration: 0.3, ease }} className="relative h-full overflow-hidden rounded-[2rem] bg-[#3D403D] p-7 text-white sm:p-9">
-                <p className="relative text-xs font-bold uppercase tracking-[0.18em] text-[#F0C88A]">{card.title}</p>
-                <h3 className="relative mt-2 text-4xl font-black">{card.city}</h3>
-                <ul className="relative mt-6 space-y-4">
-                  <li className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#B9F0C2]" aria-hidden="true" /><span>{card.address}</span></li>
-                  {card.phone && (
-                    <li className="flex gap-3">
-                      <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#B9F0C2]" aria-hidden="true" />
-                      <span>
-                        <a href={`tel:${card.phone.replace(/\s/g, "")}`} className="font-semibold underline-offset-2 hover:underline">{card.phone}</a>
-                        {card.confirm && <span className="ml-2 rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">To be confirmed</span>}
+          {/* Accordion by zone */}
+          <ul className="space-y-2.5 lg:col-span-5">
+            {places.map((p) => {
+              const open = sel === p.id;
+              const served = p.states.includes(state);
+              return (
+                <li key={p.id} id={`office-${p.id}`} className={cn("scroll-mt-[180px] overflow-hidden rounded-3xl transition-colors duration-300", open ? "bg-[#3D403D] text-white shadow-[0_30px_60px_-34px_rgba(22,77,32,0.8)]" : "bg-white ring-1 ring-black/10 hover:ring-[#14892A]/35")}>
+                  <h3>
+                    <button
+                      id={`office-${p.id}-btn`}
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={`office-${p.id}-panel`}
+                      onClick={() => setSel(open ? null : p.id)}
+                      className={cn("flex min-h-16 w-full items-center gap-4 px-4 py-3 text-left sm:px-5 focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#FFD84D]")}
+                    >
+                      <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition", open ? "bg-[#F0C88A] text-[#1A1206]" : p.hq ? "bg-[#FFF2CC] text-[#7A5200]" : "bg-[#E8F5E9] text-[#117F21]")}>
+                        {p.hq ? <Landmark className="h-5 w-5" aria-hidden="true" /> : <MapPin className="h-5 w-5" aria-hidden="true" />}
                       </span>
-                    </li>
-                  )}
-                </ul>
-                <p className="relative mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-white/85">Serves</p>
-                <ul className="relative mt-2 flex flex-wrap gap-1.5">
-                  {card.states.map((s) => (
-                    <li key={s} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", s === state ? "bg-[#F0C88A] text-[#105D1D]" : "bg-white/10 text-white/85")}>{s}</li>
-                  ))}
-                </ul>
-                <a href={mapsUrl(card.address)} target="_blank" rel="noopener noreferrer" className="relative mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CA8D32] px-5 font-semibold text-[#1A1206] transition hover:bg-[#D69B45] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
-                  <Navigation className="h-4 w-4" aria-hidden="true" /> Get directions
-                  <span className="sr-only">(opens Google Maps in a new tab)</span>
-                </a>
-              </motion.article>
-            </AnimatePresence>
-          </div>
+                      <span className="min-w-0 flex-1">
+                        <span className={cn("block text-xs font-bold uppercase tracking-[0.14em]", open ? "text-[#F0C88A]" : "text-[#117F21]")}>{p.title}</span>
+                        <span className="block text-lg font-bold leading-snug">{p.city}</span>
+                      </span>
+                      {served && !open && <span className="rounded-full bg-[#FFF2CC] px-2.5 py-1 text-xs font-bold text-[#7A5200]">Your office</span>}
+                      <ChevronDown className={cn("h-5 w-5 shrink-0 transition-transform duration-300", open ? "rotate-180 text-[#F0C88A]" : "text-gray-500")} aria-hidden="true" />
+                    </button>
+                  </h3>
+                  <AnimatePresence initial={false}>
+                    {open && (
+                      <motion.div
+                        id={`office-${p.id}-panel`}
+                        role="region"
+                        aria-labelledby={`office-${p.id}-btn`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: reduce ? 0 : 0.3, ease }}
+                      >
+                        <div className="px-4 pb-5 sm:px-5 sm:pb-6">
+                          <ul className="space-y-3 border-t border-white/10 pt-4">
+                            <li className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#B9F0C2]" aria-hidden="true" /><span>{p.address}</span></li>
+                            {p.phone && (
+                              <li className="flex gap-3">
+                                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#B9F0C2]" aria-hidden="true" />
+                                <span>
+                                  <a href={`tel:${p.phone.replace(/\s/g, "")}`} className="font-semibold underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">{p.phone}</a>
+                                  {p.confirm && <span className="ml-2 rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">To be confirmed</span>}
+                                </span>
+                              </li>
+                            )}
+                          </ul>
+                          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-white/85">Serves</p>
+                          <ul className="mt-2 flex flex-wrap gap-1.5">
+                            {p.states.map((s) => (
+                              <li key={s} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", s === state ? "bg-[#F0C88A] text-[#105D1D]" : "bg-white/10 text-white/85")}>{s}</li>
+                            ))}
+                          </ul>
+                          <a href={mapsUrl(p.address)} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#CA8D32] px-5 font-semibold text-[#1A1206] transition hover:bg-[#D69B45] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#FFD84D]">
+                            <Navigation className="h-4 w-4" aria-hidden="true" /> Get directions
+                            <span className="sr-only">(opens Google Maps in a new tab)</span>
+                          </a>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>
