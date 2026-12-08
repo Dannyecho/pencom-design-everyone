@@ -1776,6 +1776,10 @@ const ha: Record<string, string> = {
   "Go to online services": "Je zuwa ayyukan yanar gizo",
   "Read the circular": "Karanta circular ɗin",
   "Deadlines and changes that may affect you. The updates strip at the top of every page keeps these too.": "Wa'adi da canje-canje da ka iya shafar ka. Layin sabbin bayanai a saman kowane shafi ma yana ɗauke da su.",
+  "Stay safe": "Ku kiyaye",
+  "Deadlines and changes that may affect you.": "Wa'adi da canje-canje da ka iya shafar ka.",
+  "Latest circulars": "Sabbin sanarwoyin hukuma",
+  "All circulars": "Duk sanarwoyin hukuma",
 
   /* Accessibility panel (top bar, every page) */
   "Accessibility": "Sauƙin amfani",

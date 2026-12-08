@@ -1776,6 +1776,10 @@ const yo: Record<string, string> = {
   "Go to online services": "Lọ sí àwọn iṣẹ́ orí ayélujára",
   "Read the circular": "Ka circular náà",
   "Deadlines and changes that may affect you. The updates strip at the top of every page keeps these too.": "Àwọn ọjọ́ ìparí àti àyípadà tó lè kàn ọ́. Ìlà ìròyìn tuntun ní òkè gbogbo ojú ìwé náà ní wọn.",
+  "Stay safe": "Ṣọ́ra",
+  "Deadlines and changes that may affect you.": "Àwọn ọjọ́ ìparí àti àyípadà tó lè kàn ọ́.",
+  "Latest circulars": "Àwọn ìkéde ìjọba tuntun",
+  "All circulars": "Gbogbo ìkéde ìjọba",
 
   /* Accessibility panel (top bar, every page) */
   "Accessibility": "Ìrọ̀rùn lílò",

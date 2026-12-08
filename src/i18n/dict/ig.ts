@@ -1776,6 +1776,10 @@ const ig: Record<string, string> = {
   "Go to online services": "Gaa na ọrụ ntanetị",
   "Read the circular": "Gụọ circular ahụ",
   "Deadlines and changes that may affect you. The updates strip at the top of every page keeps these too.": "Ụbọchị njedebe na mgbanwe nwere ike imetụta gị. Eriri ozi ọhụrụ dị n'elu ibe ọ bụla nwekwara ha.",
+  "Stay safe": "Nọrọ na nchekwa",
+  "Deadlines and changes that may affect you.": "Ụbọchị njedebe na mgbanwe nwere ike imetụta gị.",
+  "Latest circulars": "Ọkwa gọọmentị kacha ọhụrụ",
+  "All circulars": "Ọkwa gọọmentị niile",
 
   /* Accessibility panel (top bar, every page) */
   "Accessibility": "Ịdị mfe iji",

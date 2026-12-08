@@ -189,29 +189,6 @@ export const assetGrowth = [
   { label: "Aug 2026", sub: "Latest", value: 31.8 },
 ];
 
-/* ─────────────────────────── Notices ─────────────────────────── */
-
-export const notices = [
-  {
-    level: "Critical",
-    title: "Employers: remit contributions on time",
-    body: "All employers must remit pension contributions by the 7th of every month. Non-compliance attracts penalties under the Pension Reform Act 2014.",
-    href: "/services#pcc",
-  },
-  {
-    level: "Warning",
-    title: "Update your KYC before 31 December 2026",
-    body: "All RSA holders are advised to update their KYC information with their PFA.",
-    href: "/operators#pfas",
-  },
-  {
-    level: "Information",
-    title: "New verification portal for retirees",
-    body: "PenCom has launched an online verification portal for retirees.",
-    href: "/services",
-  },
-] as const;
-
 export const latestRegulations = regulations.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
 
 export { externalPortals, faqs, services };

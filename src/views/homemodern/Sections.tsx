@@ -9,7 +9,7 @@ import {
   Heart, Info, Mail, MessageCircle, MessageSquareWarning, Phone, RefreshCw, Scale, ShieldAlert, type LucideIcon,
 } from "lucide-react";
 import { useI18n } from "@/i18n/context";
-import { siteNotices, type NoticeLevel } from "@/lib/alerts";
+import { levelName, openUpdates, siteNotices, type NoticeLevel } from "@/lib/alerts";
 import { cn } from "@/lib/utils";
 import { CountUp } from "@/views/about/primitives";
 import { headOffice } from "@/views/connect/data";
@@ -34,117 +34,141 @@ function Rise({ children, delay = 0, className }: { children: ReactNode; delay?:
 
 const linkBtn = cn("group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#3D403D] px-5 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus);
 
-/* ─────────────────────────── 01 Important alerts ─────────────────────────── */
+/* ─────────────────────────── 01 Alerts and latest circulars ─────────────────────────── */
 
-const alertLook: Record<NoticeLevel, { icon: LucideIcon; chip: string; glow: string }> = {
-  urgent: { icon: ShieldAlert, chip: "bg-[#FCEBEB] text-[#8E1A1E]", glow: "from-[#E53935]/15" },
-  important: { icon: AlertTriangle, chip: "bg-[#FAEEDA] text-[#7A4300]", glow: "from-[#F59E0B]/15" },
-  notice: { icon: Info, chip: "bg-[#E8F5E9] text-[#105D1D]", glow: "from-[#36A045]/15" },
+const alertIcon: Record<NoticeLevel, LucideIcon> = { urgent: ShieldAlert, important: AlertTriangle, notice: Info };
+/** Level is written as text and set apart by the chip's fill, never by colour alone. */
+const alertChip: Record<NoticeLevel, string> = {
+  urgent: "bg-white text-[#9D2B1F]",
+  important: "bg-white/15 text-white ring-1 ring-white/40",
+  notice: "text-white ring-1 ring-white/40",
 };
 
-export function Alerts() {
+/**
+ * One split row right after the hero (pencom-design2 model): a red "Important alerts" card beside "Latest circulars".
+ * Alerts come from `siteNotices` (the same list as the updates strip and drawer); circulars from the regulations
+ * library, newest first. Stacks on phones with alerts first. Keeps both old anchors, #alerts and #circulars.
+ */
+export function AlertsCirculars() {
   const { t } = useI18n();
+  const reduce = useReducedMotion();
+  const alerts = siteNotices.filter((n) => n.level !== "notice").slice(0, 4);
+  const latest = library.filter((d) => d.type === "Circular").sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
   return (
-    <section id="alerts" aria-labelledby="alerts-title" className="scroll-mt-32 px-4 py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl">
-        <Headline id="alerts-title" n="01" kicker="Alerts" title="Important alerts" mark="alerts" intro="Deadlines and changes that may affect you. The updates strip at the top of every page keeps these too." />
-        <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {siteNotices.map((n, i) => {
-            const s = alertLook[n.level];
-            return (
-              <li key={n.id}>
-                <Rise delay={i * 0.07} className={cn("relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-black/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(0,0,0,0.45)]")}>
-                  <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 bg-gradient-to-br to-transparent", s.glow)} />
-                  <span className={cn("relative inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.12em]", s.chip)}>
-                    <s.icon className="h-4 w-4" aria-hidden="true" />
-                    {t(n.label)}
-                  </span>
-                  <h3 className="relative mt-4 text-lg font-bold text-[#1C4226]">{t(n.text)}</h3>
-                  <p className="relative mt-1.5 flex-1 leading-relaxed text-gray-700">{n.detail && t(n.detail)}</p>
-                  <Link to={n.href} className={cn("relative mt-4 inline-flex w-fit items-center gap-1.5 font-semibold text-[#117F21] hover:underline", focus)}>
-                    {t(n.linkLabel)}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </Rise>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
-}
+    <div className="px-4 pb-16 pt-24 sm:pb-20 sm:pt-28">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-12">
+        <section id="alerts" aria-labelledby="alerts-title" className="scroll-mt-32 lg:col-span-5">
+          <Rise className="relative isolate flex h-full flex-col overflow-hidden rounded-3xl bg-[#9D2B1F] p-6 text-white shadow-[0_40px_80px_-45px_rgba(157,43,31,0.9)] sm:p-8">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+              <motion.div
+                className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#E0574A]/40 blur-3xl"
+                animate={reduce ? undefined : { scale: [1, 1.12, 1], opacity: [0.7, 1, 0.7] }}
+                transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <div className="absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-black/20 blur-3xl" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.08)_1px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+            </div>
+            <p className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] text-white/90">
+              <span className="relative inline-flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inset-0 rounded-full bg-white opacity-75 motion-safe:animate-ping" />
+                <span className="relative h-2 w-2 rounded-full bg-white" />
+              </span>
+              {t("Stay safe")}
+            </p>
+            <h2 id="alerts-title" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{t("Important alerts")}</h2>
+            <p className="mt-2 text-white/85">{t("Deadlines and changes that may affect you.")}</p>
+            <ul className="mt-5 flex-1 divide-y divide-white/15 border-y border-white/15">
+              {alerts.map((n) => {
+                const I = alertIcon[n.level];
+                return (
+                  <li key={n.id}>
+                    <Link to={n.href} className={cn("group -mx-3 flex gap-4 rounded-2xl px-3 py-4 transition hover:bg-white/10", focus)}>
+                      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20">
+                        <I className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold uppercase tracking-[0.12em]">
+                          <span className={cn("rounded-full px-2 py-0.5", alertChip[n.level])}>{t(levelName[n.level])}</span>
+                          <span className="text-white/90">
+                            {t(n.label)}
+                            {n.date && <> · <time dateTime={n.date}>{fmt(n.date, { day: "numeric", month: "short", year: "numeric" })}</time></>}
+                          </span>
+                        </span>
+                        <span className="mt-1.5 block font-semibold leading-snug underline-offset-4 group-hover:underline">{t(n.text)}</span>
+                        {n.detail && <span className="mt-1 hidden text-sm leading-relaxed text-white/85 sm:block">{t(n.detail)}</span>}
+                      </span>
+                      <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-white/85 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <button
+              type="button"
+              onClick={openUpdates}
+              className={cn("mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-[#9D2B1F] transition hover:bg-[#FFE7E3]", focus)}
+            >
+              {t("All updates")} ({siteNotices.length})
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </Rise>
+        </section>
 
-/* ─────────────────────────── 02 Latest circulars ─────────────────────────── */
-
-export function Circulars() {
-  const { t } = useI18n();
-  const latest = [...library].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
-  return (
-    <section id="circulars" aria-labelledby="circulars-title" className="scroll-mt-32 bg-white px-4 py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl">
-        <Headline
-          id="circulars-title"
-          n="01"
-          kicker="Regulatory updates"
-          title="Latest circulars and guidelines"
-          mark="circulars"
-          intro="Read each one online or download the signed PDF. Every item shows its date, type and who it applies to."
-        />
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <ol className="divide-y divide-gray-100 overflow-hidden rounded-3xl ring-1 ring-black/10 lg:col-span-8">
-            {latest.map((d, i) => (
-              <li key={d.id}>
-                <Rise delay={i * 0.05}>
-                  <Link to={`/regulations/doc/${d.id}`} className={cn("group flex items-start gap-4 bg-white p-5 transition hover:bg-[#F6F8F3] sm:gap-5 sm:p-6", focus)}>
-                    <span className="flex w-14 shrink-0 flex-col items-center rounded-2xl bg-[#3D403D] py-2 text-white" aria-hidden="true">
+        <section id="circulars" aria-labelledby="circulars-title" className="scroll-mt-32 lg:col-span-7">
+          <Rise delay={0.08} className="flex h-full flex-col rounded-3xl bg-white p-6 ring-1 ring-black/10 sm:p-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-[#105D1D]">
+                  <span className="font-mono text-sm tracking-normal text-[#8A6100]">01</span>
+                  <span aria-hidden="true" className="h-[2px] w-10 rounded-full bg-[#14892A]/50" />
+                  {t("Regulatory updates")}
+                </p>
+                <h2 id="circulars-title" className="mt-3 text-3xl font-bold tracking-tight text-[#1C4226] sm:text-4xl">
+                  {t("Latest circulars")}
+                </h2>
+              </div>
+              <Link to="/regulations?type=Circular#library" className={cn("inline-flex min-h-11 items-center gap-1.5 font-semibold text-[#117F21] hover:underline", focus)}>
+                {t("All circulars")}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <ol className="mt-5 flex-1 divide-y divide-gray-100 border-y border-gray-100">
+              {latest.map((d) => (
+                <li key={d.id}>
+                  <Link to={`/regulations/doc/${d.id}`} className={cn("group -mx-3 flex items-start gap-4 rounded-2xl px-3 py-4 transition hover:bg-[#F6F8F3] sm:gap-5", focus)}>
+                    <span className="flex w-14 shrink-0 flex-col items-center rounded-2xl bg-[#3D403D] py-2 text-white transition group-hover:bg-[#105D1D]" aria-hidden="true">
                       <span className="text-xl font-bold leading-none">{new Date(d.date).getDate()}</span>
                       <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#F0C88A]">{fmt(d.date, { month: "short" })}</span>
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                        <span className="rounded-full bg-[#EEF6EE] px-2.5 py-0.5 text-[#105D1D]">{d.type}</span>
-                        <span className="text-gray-500">{fmt(d.date)}</span>
+                        <span className="text-gray-600"><time dateTime={d.date}>{fmt(d.date)}</time></span>
                         {d.appliesTo.slice(0, 2).map((x) => (
-                          <span key={x} className="rounded-full bg-gray-100 px-2.5 py-0.5 text-gray-700">{x}</span>
+                          <span key={x} className="rounded-full bg-gray-100 px-2.5 py-0.5 text-gray-600">{x}</span>
                         ))}
                       </span>
-                      <span className="mt-2 block font-semibold leading-snug text-[#1C4226] group-hover:text-[#117F21]">{d.title}</span>
+                      <span className="mt-1.5 block font-semibold leading-snug text-[#1C4226] group-hover:text-[#117F21]">{d.title}</span>
                     </span>
                     <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-gray-500 transition group-hover:translate-x-1 group-hover:text-[#117F21]" aria-hidden="true" />
                   </Link>
-                </Rise>
-              </li>
-            ))}
-          </ol>
-
-          <div className="flex flex-col gap-4 lg:col-span-4">
-            <Rise className="relative flex-1 overflow-hidden rounded-3xl bg-[#3D403D] p-7 text-white">
-              <div aria-hidden="true" className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#CA8D32]/30 blur-2xl" />
-              <BookOpen className="relative h-9 w-9 text-[#F0C88A]" aria-hidden="true" />
-              <h3 className="relative mt-4 text-xl font-bold">{t("Regulatory library")}</h3>
-              <p className="relative mt-2 text-white/80">{t("Search every regulation, guideline, circular and code by type, year or subject.")}</p>
-              <Link to="/regulations#library" className={cn("relative mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F0C88A] px-5 text-sm font-bold text-[#1A1206] transition hover:bg-[#FFE08F]", focus)}>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link to="/regulations#library" className={cn("inline-flex min-h-11 items-center gap-2 rounded-full bg-[#3D403D] px-5 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}>
+                <BookOpen className="h-4 w-4 text-[#F0C88A]" aria-hidden="true" />
                 {t("Open the library")}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-            </Rise>
-            <Rise delay={0.08}>
-              <Link to="/regulations/pension-reform-act" className={cn("group flex items-center gap-4 rounded-3xl bg-[#F6F8F3] p-6 ring-1 ring-black/10 transition hover:ring-[#14892A]", focus)}>
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#105D1D] ring-1 ring-black/10">
-                  <Scale className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <span className="flex-1">
-                  <span className="block font-bold text-[#1C4226]">Pension Reform Act 2014</span>
-                  <span className="block text-sm text-gray-600">{t("Read the full Act online")}</span>
-                </span>
-                <ArrowRight className="h-5 w-5 text-[#117F21] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <Link to="/regulations/pension-reform-act" className={cn("group inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-[#1C4226] ring-1 ring-black/10 transition hover:ring-[#14892A]", focus)}>
+                <Scale className="h-4 w-4 text-[#105D1D]" aria-hidden="true" />
+                Pension Reform Act 2014
+                <span className="sr-only">: {t("Read the full Act online")}</span>
               </Link>
-            </Rise>
-          </div>
-        </div>
+            </div>
+          </Rise>
+        </section>
       </div>
-    </section>
+    </div>
   );
 }
 
