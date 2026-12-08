@@ -186,7 +186,7 @@ export default function FormsPage() {
                       <div className="min-w-0">
                         <h3 id="cl-cur" className="text-xl font-bold leading-snug">{cur.title}</h3>
                         <p className="mt-1 text-sm text-white/85">{cur.std.dept}</p>
-                        {cur.std.time && <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold"><Clock className="h-3.5 w-3.5 text-[#F0C88A]" aria-hidden="true" />PenCom’s service standard: {cur.std.time}</p>}
+                        {cur.std.time && <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold"><Clock className="h-3.5 w-3.5 text-[#F0C88A]" aria-hidden="true" />PenCom’s service standard: <span>{cur.std.time}</span></p>}
                       </div>
                     </div>
                     <ul className="divide-y divide-gray-100">

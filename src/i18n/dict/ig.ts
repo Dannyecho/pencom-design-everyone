@@ -1971,6 +1971,12 @@ const ig: Record<string, string> = {
   "Show fewer": "Gosi ole na ole",
   "{n} questions": "Ajụjụ {n}",
   "Show all {n} terms": "Gosi okwu {n} niile",
+
+  /* Round 2 close (E11): Connect zone accordion, Media topic filters */
+  "North-Central zonal office": "Ọfịs mpaghara Ugwu-Etiti",
+  "South-South zonal office": "Ọfịs mpaghara Ndịda-Ndịda",
+  "Informal sector": "Ngalaba na-abụghị nke gọọmentị",
+  "Reforms and governance": "Mgbanwe na nchịkwa",
 };
 
 export default ig;

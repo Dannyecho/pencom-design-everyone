@@ -162,7 +162,8 @@ export function AlertsCirculars() {
               </Link>
               <Link to="/regulations/pension-reform-act" className={cn("group inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-[#1C4226] ring-1 ring-black/10 transition hover:ring-[#14892A]", focus)}>
                 <Scale className="h-4 w-4 text-[#105D1D]" aria-hidden="true" />
-                Pension Reform Act 2014
+                {/* Own span: the Act's title stays English (marked lang="en" by the translator), the suffix does not. */}
+                <span>Pension Reform Act 2014</span>
                 <span className="sr-only">: {t("Read the full Act online")}</span>
               </Link>
             </div>

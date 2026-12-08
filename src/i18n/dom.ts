@@ -57,6 +57,8 @@ export class DomTranslator {
   private patterns: Pattern[] = [];
   /** Translations rendered directly by components with t() also count as translated. */
   private values = new Set<string>();
+  /** The same for t() output with numbers or names filled in ("Fi gbogbo ọ̀rọ̀ {n} hàn" → "… 20 hàn"). */
+  private valuePatterns: RegExp[] = [];
   private src = new WeakMap<Text, string>();
   private out = new WeakMap<Text, string>();
   private nodes = new Set<Text>();
@@ -81,6 +83,9 @@ export class DomTranslator {
       return;
     }
     this.values = new Set([...dict.values()].map(norm));
+    this.valuePatterns = [...this.values]
+      .filter((v) => /\{\w+\}/.test(v) && /\p{L}{2,}/u.test(v.replace(/\{\w+\}/g, "")))
+      .map((v) => new RegExp(`^${v.split(/\{\w+\}/).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".+?")}$`, "u"));
     this.patterns = [];
     dict.forEach((out, key) => {
       if (!key.includes("{")) return;
@@ -235,7 +240,7 @@ export class DomTranslator {
       if (!p || !wordy(s) || p.closest(SKIP) || p.closest("[data-i18n-notice]")) continue;
       const len = norm(s).length;
       total += len;
-      if (p.closest("[data-i18n-done]") || this.values.has(norm(s)) || (this.nodes.has(n) && this.out.get(n) === s)) done += len;
+      if (p.closest("[data-i18n-done]") || this.values.has(norm(s)) || this.valuePatterns.some((re) => re.test(norm(s))) || (this.nodes.has(n) && this.out.get(n) === s)) done += len;
       else english.add(p);
     }
     for (const el of this.enMarked) if (!english.has(el)) el.removeAttribute("lang");

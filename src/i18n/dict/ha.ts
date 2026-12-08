@@ -877,7 +877,7 @@ const ha: Record<string, string> = {
   "performed": "tafiyar da",
   "What you pay": "Abin da kake biya",
   "Q1 2026 at a glance": "Q1 2026 a taƙaice",
-  "Five outcome domains": "Fannoni biyar na sakamako",
+  "Five outcome domains": "Fannoni na sakamako guda biyar",
   "perspective": "ma'auni",
   "outcome domains": "fannoni na sakamako",
   "pictures and video": "hotuna da bidiyo",
@@ -1971,6 +1971,12 @@ const ha: Record<string, string> = {
   "Show fewer": "Nuna kaɗan",
   "{n} questions": "Tambayoyi {n}",
   "Show all {n} terms": "Nuna duka kalmomi {n}",
+
+  /* Round 2 close (E11): Connect zone accordion, Media topic filters */
+  "North-Central zonal office": "Ofishin shiyyar Arewa ta Tsakiya",
+  "South-South zonal office": "Ofishin shiyyar Kudu maso Kudu",
+  "Informal sector": "Ɓangaren da ba na hukuma ba",
+  "Reforms and governance": "Gyare-gyare da gudanarwa",
 };
 
 export default ha;

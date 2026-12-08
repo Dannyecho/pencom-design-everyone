@@ -206,12 +206,13 @@ export default function Header() {
                 aria-expanded={searchOpen}
                 aria-controls="header-search"
                 aria-label={searchOpen ? "Close search" : undefined}
-                className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2.5 text-sm font-semibold transition-colors sm:px-3.5 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#FFD84D] ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2.5 text-sm font-semibold transition-colors sm:px-3.5 lg:px-2.5 xl:px-3.5 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#FFD84D] ${
                   searchOpen ? "bg-[#3D403D] text-white" : "border border-[#14892A]/25 text-[#117F21] hover:border-[#14892A] hover:bg-[#E8F5E9]"
                 }`}
               >
                 {searchOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
-                <span className="sr-only sm:not-sr-only">{searchOpen ? "Close" : "Search"}</span>
+                {/* Icon only from lg to xl, where the full menu leaves no room for the word (the e-Services button was cut off at 1024 px). */}
+                <span className="sr-only sm:not-sr-only lg:sr-only xl:not-sr-only">{searchOpen ? "Close" : "Search"}</span>
               </button>
               <Link
                 to="/services"

@@ -1971,6 +1971,12 @@ const yo: Record<string, string> = {
   "Show fewer": "Fi díẹ̀ hàn",
   "{n} questions": "Ìbéèrè {n}",
   "Show all {n} terms": "Fi gbogbo ọ̀rọ̀ {n} hàn",
+
+  /* Round 2 close (E11): Connect zone accordion, Media topic filters */
+  "North-Central zonal office": "Ọ́fíìsì ẹkùn Àríwá-Àárín",
+  "South-South zonal office": "Ọ́fíìsì ẹkùn Gúúsù-Gúúsù",
+  "Informal sector": "Ẹ̀ka àìjẹ́-ìjọba",
+  "Reforms and governance": "Àtúnṣe àti ìṣàkóso",
 };
 
 export default yo;
