@@ -1942,9 +1942,6 @@ const ig: Record<string, string> = {
   "A young woman in Lagos smiling at her phone": "Nwa agbọghọ nọ na Legọs na-amụmụ ọnụ ọchị na ekwentị ya",
 
   /* Less scrolling: about, connect, operators, FAQ (E10) */
-  "Years in the history of the Commission": "Afọ n'akụkọ ihe mere eme nke Ọgbakọ ahụ",
-  "Earlier": "Nke gara aga",
-  "Later": "Nke na-esote",
   "Choose your state and we’ll open the office that serves it, or pick a zone from the list.": "Họrọ steeti gị, anyị ga-emepe ọfịs na-ejere ya ozi, ma ọ bụ họrọ mpaghara site na ndepụta.",
   "Your office": "Ọfịs gị",
   "Show all {n} {kind}": "Gosi {kind} {n} niile",

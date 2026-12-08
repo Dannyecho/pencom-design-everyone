@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { useReducedMotion } from "@/lib/motion";
-import { ArrowLeft, ArrowRight, Building2, ChevronDown, Clock, Compass, MapPin, MessageSquareWarning, Quote, Target, X } from "lucide-react";
-import { Link, useLocation } from "@/lib/router";
+import { ArrowRight, Building2, ChevronDown, Clock, Compass, MapPin, MessageSquareWarning, Quote, Target, X } from "lucide-react";
+import { Link } from "@/lib/router";
 import { cn } from "@/lib/utils";
-import { icons, sectionAliases } from "@/views/about/primitives";
+import { icons } from "@/views/about/primitives";
 import Headline from "@/views/homemodern/Headline";
 import { allExecs, arms, chapters, charter, commissioners, dg, dgOffices, mandate, mission, overview, secretary, values, vision, zonalOffices, type Exec } from "./data";
 
@@ -153,45 +153,11 @@ export function MissionValues() {
 
 /* ─────────────────────────── 03 History ─────────────────────────── */
 
-/**
- * The history as a year timeline with tabs: one chapter at a time instead of eight stacked cards.
- * Each tab carries its chapter's id (#history-2004 …, and #signing via sectionAliases), so deep links still
- * scroll here, and the hash opens that chapter. Arrow keys, Home and End move between years.
- */
 export function History() {
   const reduce = useReducedMotion();
-  const { hash } = useLocation();
-  const [active, setActive] = useState(0);
-  const [dir, setDir] = useState(1);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const n = chapters.length;
-  const c = chapters[active];
-
-  const pick = (i: number, moveFocus = false) => {
-    const next = (i + n) % n;
-    setDir(next >= active ? 1 : -1);
-    setActive(next);
-    if (moveFocus) tabs.current[next]?.focus();
-    // Keep the chosen year in view inside the scrolling rail on phones.
-    tabs.current[next]?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest", inline: "center" });
-  };
-
-  // /about#history-2014 or #signing opens that chapter (the page scrolls to its tab).
-  useEffect(() => {
-    const raw = hash.replace(/^#/, "");
-    const id = sectionAliases[raw] ?? raw;
-    const i = chapters.findIndex((ch) => ch.id === id);
-    if (i >= 0) setActive(i);
-  }, [hash]);
-
-  const onKey = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
-    const keys: Record<string, number> = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: n - 1 };
-    if (!(e.key in keys)) return;
-    e.preventDefault();
-    pick(keys[e.key], true);
-  };
-
-  const inset = `${50 / n}%`;
+  const list = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: list, offset: ["start 70%", "end 60%"] });
+  const grow = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
     <section id="history" aria-labelledby="history-title" className={sectionCls}>
@@ -204,122 +170,44 @@ export function History() {
           mark="₦31.8 trillion"
           intro="How Nigeria moved from budget-funded pensions to the Contributory Pension Scheme, and what has changed since."
         />
-
-        {/* Year rail: a drawn line that fills up to the chosen year */}
-        <div className="relative mt-10 -mx-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <div role="tablist" aria-label="Years in the history of the Commission" className="relative flex min-w-[44rem]">
-            <span aria-hidden="true" className="absolute top-[21px] h-[3px] rounded-full bg-[#1C4226]/10" style={{ left: inset, right: inset }} />
-            <motion.span
-              aria-hidden="true"
-              className="absolute top-[21px] h-[3px] origin-left rounded-full bg-gradient-to-r from-[#14892A] to-[#CA8D32]"
-              style={{ left: inset, right: inset }}
-              initial={false}
-              animate={{ scaleX: active / (n - 1) }}
-              transition={{ duration: reduce ? 0 : 0.6, ease }}
-            />
-            {chapters.map((ch, i) => {
-              const on = i === active;
-              const past = i < active;
-              return (
-                <button
-                  key={ch.id}
-                  ref={(el) => {
-                    tabs.current[i] = el;
-                  }}
-                  id={ch.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={on}
-                  aria-controls="history-panel"
-                  tabIndex={on ? 0 : -1}
-                  onClick={() => pick(i)}
-                  onKeyDown={onKey}
-                  className={cn("group relative flex min-h-[4.5rem] flex-1 scroll-mt-[170px] flex-col items-center gap-2 rounded-2xl px-1 pt-2 text-center", focus)}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "relative z-10 flex h-[30px] w-[30px] items-center justify-center rounded-full ring-[3px] transition duration-300",
-                      on ? "scale-110 bg-[#3D403D] ring-[#CA8D32]" : past ? "bg-white ring-[#14892A]" : "bg-white ring-[#1C4226]/15 group-hover:ring-[#14892A]/60",
-                    )}
-                  >
-                    <span className={cn("h-2.5 w-2.5 rounded-full transition", on ? "bg-[#F0C88A]" : past ? "bg-[#14892A]" : "bg-[#1C4226]/20 group-hover:bg-[#14892A]/60")} />
-                  </span>
-                  <span className={cn("font-mono text-sm font-bold tracking-tight transition", on ? "text-[#105D1D]" : "text-gray-600 group-hover:text-[#105D1D]")}>{ch.rail}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div id="history-panel" role="tabpanel" aria-labelledby={c.id} className="mt-6">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.article
-              key={c.id}
-              initial={{ opacity: 0, y: reduce ? 0 : dir * 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: reduce ? 0 : dir * -12 }}
-              transition={{ duration: 0.35, ease }}
-              className="relative grid grid-cols-1 gap-6 overflow-hidden rounded-[2rem] bg-white p-6 ring-1 ring-black/10 sm:p-9 lg:grid-cols-12 lg:gap-10"
-            >
-              <span aria-hidden="true" className="pointer-events-none absolute -right-4 -top-10 select-none font-mono text-[9rem] font-bold leading-none text-[#117F21]/[0.05] sm:text-[12rem]">
-                {c.year}
+        <ol ref={list} className="relative mt-12 space-y-6 pl-10 sm:pl-14">
+          {/* track + progress line that fills as you scroll */}
+          <span aria-hidden="true" className="absolute bottom-2 left-[15px] top-2 w-[3px] rounded-full bg-[#1C4226]/10 sm:left-[23px]" />
+          <motion.span aria-hidden="true" style={{ scaleY: reduce ? 1 : grow }} className="absolute bottom-2 left-[15px] top-2 w-[3px] origin-top rounded-full bg-gradient-to-b from-[#14892A] to-[#CA8D32] sm:left-[23px]" />
+          {chapters.map((c) => (
+            <li key={c.id} id={c.id} className="relative scroll-mt-[170px]">
+              <span aria-hidden="true" className="absolute -left-10 top-6 flex h-[33px] w-[33px] items-center justify-center rounded-full bg-white ring-[3px] ring-[#14892A] sm:-left-14 sm:h-[49px] sm:w-[49px]">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#CA8D32] sm:h-3 sm:w-3" />
               </span>
-              <div className="relative lg:col-span-4">
-                <p className="font-mono text-5xl font-bold tracking-tight text-[#8A6100] sm:text-6xl">{c.year}</p>
-                <p className="mt-1 text-sm font-semibold text-gray-500">{c.period}</p>
-                {c.figure && (
-                  <p className="mt-5 inline-flex flex-col rounded-2xl bg-[#E8F5E9] px-4 py-3">
-                    <span className="font-mono text-2xl font-bold text-[#105D1D]">{c.figure.value}</span>
-                    <span className="text-xs text-[#105D1D]/80">{c.figure.label}</span>
-                  </p>
-                )}
-              </div>
-              <div className="relative lg:col-span-8">
-                <h3 className="text-xl font-bold leading-snug sm:text-2xl">{c.title}</h3>
-                <p className="mt-3 leading-relaxed text-gray-700">{c.body}</p>
-                {c.points && (
-                  <ul className="mt-4 space-y-2">
-                    {c.points.map((p) => (
-                      <li key={p} className="flex gap-3 text-gray-700">
-                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#14892A]" />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </motion.article>
-          </AnimatePresence>
-        </div>
-
-        <div className="mt-5 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => pick(active - 1)}
-            disabled={active === 0}
-            className={cn("group inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 font-semibold text-[#105D1D] ring-1 ring-black/10 transition hover:bg-[#E8F5E9] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white", focus)}
-          >
-            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
-            <span>
-              Earlier<span className="hidden sm:inline">: {chapters[Math.max(active - 1, 0)].rail}</span>
-            </span>
-          </button>
-          <p className="text-sm font-semibold text-gray-500" aria-live="polite">
-            {active + 1} / {n}
-          </p>
-          <button
-            type="button"
-            onClick={() => pick(active + 1)}
-            disabled={active === n - 1}
-            className={cn("group inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#3D403D] px-4 font-semibold text-white transition hover:bg-[#14892A] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#3D403D]", focus)}
-          >
-            <span>
-              Later<span className="hidden sm:inline">: {chapters[Math.min(active + 1, n - 1)].rail}</span>
-            </span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
-          </button>
-        </div>
+              <Rise className="grid grid-cols-1 gap-5 rounded-3xl bg-white p-6 ring-1 ring-black/10 sm:p-7 lg:grid-cols-12 lg:gap-8">
+                <div className="lg:col-span-3">
+                  <p className="font-mono text-4xl font-bold tracking-tight text-[#8A6100] sm:text-5xl">{c.year}</p>
+                  <p className="mt-1 text-sm font-semibold text-gray-500">{c.period}</p>
+                  {c.figure && (
+                    <p className="mt-4 inline-flex flex-col rounded-2xl bg-[#E8F5E9] px-4 py-3">
+                      <span className="font-mono text-2xl font-bold text-[#105D1D]">{c.figure.value}</span>
+                      <span className="text-xs text-[#105D1D]/80">{c.figure.label}</span>
+                    </p>
+                  )}
+                </div>
+                <div className="lg:col-span-9">
+                  <h3 className="text-xl font-bold leading-snug sm:text-2xl">{c.title}</h3>
+                  <p className="mt-2 leading-relaxed text-gray-700">{c.body}</p>
+                  {c.points && (
+                    <ul className="mt-4 space-y-2">
+                      {c.points.map((p) => (
+                        <li key={p} className="flex gap-3 text-gray-700">
+                          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#14892A]" />
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </Rise>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

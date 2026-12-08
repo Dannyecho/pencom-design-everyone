@@ -1942,9 +1942,6 @@ const ha: Record<string, string> = {
   "A young woman in Lagos smiling at her phone": "Wata budurwa a Legas tana murmushi ga wayarta",
 
   /* Less scrolling: about, connect, operators, FAQ (E10) */
-  "Years in the history of the Commission": "Shekaru a tarihin Hukumar",
-  "Earlier": "Na baya",
-  "Later": "Na gaba",
   "Choose your state and we’ll open the office that serves it, or pick a zone from the list.": "Zaɓi jiharka, za mu buɗe ofishin da ke yi mata hidima, ko ka zaɓi shiyya daga jerin.",
   "Your office": "Ofishinka",
   "Show all {n} {kind}": "Nuna duka {kind} {n}",
