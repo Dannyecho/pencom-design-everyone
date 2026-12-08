@@ -58,7 +58,7 @@ export default function FormsPage() {
     setReady(true);
   }, []);
   const [q, setQ] = useState("");
-  // ?who=Retirees (links from /services tabs) preselects the group; E8 also writes it back to the URL.
+  // ?who=Retirees (links from /services tabs) preselects the group; choosing a group writes it back (shareable).
   const { search } = useLocation();
   useEffect(() => {
     const w = new URLSearchParams(search).get("who");
@@ -92,6 +92,16 @@ export default function FormsPage() {
     if (!w) return;
     w.document.write(`<!doctype html><title>${cur.title}</title><style>body{font:16px/1.6 Arial;margin:40px}h1{font:bold 22px Verdana;color:#105D1D;margin:0}p{color:#444}ul{list-style:none;padding:0}li{display:flex;gap:12px;margin-bottom:12px}.b{flex:none;width:18px;height:18px;border:2px solid #14892A;border-radius:4px;margin-top:3px;text-align:center;line-height:14px;font-weight:bold;color:#117F21}footer{margin-top:30px;font-size:12px;color:#666;border-top:1px solid #ddd;padding-top:8px}</style><h1>${cur.title}</h1><p>${cur.std.dept}${cur.std.time ? ` · Service standard: ${cur.std.time}` : ""}</p><ul>${cur.items.map((t, i) => `<li><span class="b">${done.includes(i) ? "✓" : ""}</span>${t.replace(/</g, "&lt;")}</li>`).join("")}</ul><footer>National Pension Commission · From the Service Charter (revised May 2026) · pencom.gov.ng</footer>`);
     w.document.close(); w.focus(); w.print();
+  };
+
+  const pickWho = (w: "All" | Who) => {
+    setWho(w);
+    const first = lists.find((l) => w === "All" || l.who.includes(w as Who));
+    if (first) setSel(first.id);
+    const url = new URL(window.location.href);
+    if (w === "All") url.searchParams.delete("who");
+    else url.searchParams.set("who", w);
+    window.history.replaceState(window.history.state, "", url);
   };
 
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
@@ -131,7 +141,7 @@ export default function FormsPage() {
               <LayoutGroup id="who">
               <div role="radiogroup" aria-label="Who is this for" className="flex flex-wrap gap-2">
                 {WHO.map((w) => (
-                  <button key={w} type="button" role="radio" aria-checked={who === w} onClick={() => { setWho(w); const first = lists.find((l) => w === "All" || l.who.includes(w as Who)); if (first) setSel(first.id); }} className={cn("relative min-h-10 rounded-full px-4 text-sm font-semibold transition", ring, who === w ? "text-white" : "bg-white text-gray-600 ring-1 ring-gray-200 hover:text-[#117F21]")}>
+                  <button key={w} type="button" role="radio" aria-checked={who === w} onClick={() => pickWho(w)} className={cn("relative min-h-10 rounded-full px-4 text-sm font-semibold transition", ring, who === w ? "text-white" : "bg-white text-gray-600 ring-1 ring-gray-200 hover:text-[#117F21]")}>
                     {who === w && <motion.span layoutId="who-pill" className="absolute inset-0 rounded-full bg-gradient-to-r from-[#105D1D] to-[#14892A]" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
                     <span className="relative">{w}</span>
                   </button>
@@ -148,7 +158,7 @@ export default function FormsPage() {
                   const on = l.id === cur.id;
                   const n = (ticks[l.id] ?? []).length;
                   return (
-                    <motion.li key={l.id} layout={!reduce} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}>
+                    <motion.li key={l.id} layout={!reduce} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}>
                       <button type="button" onClick={() => setSel(l.id)} aria-pressed={on} className={cn("group flex w-full items-center gap-3 rounded-2xl p-3 text-left transition", ring, on ? "bg-[#3D403D] text-white shadow-lg" : "bg-white ring-1 ring-gray-200 hover:ring-[#14892A]/40")}>
                         <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold", on ? "bg-[#F0C88A] text-[#105D1D]" : "bg-[#E8F5E9] text-[#117F21]")}>{n === l.items.length ? <Check className="h-5 w-5" aria-hidden="true" /> : l.items.length}</span>
                         <span className="min-w-0 flex-1">

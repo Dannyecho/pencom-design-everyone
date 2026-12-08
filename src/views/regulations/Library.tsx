@@ -97,7 +97,7 @@ function TypeTabs({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void }
 
 /* ─────────────────────────── Facets ─────────────────────────── */
 
-function FacetGroup({ title, children }: { title: string; children: React.ReactNode }) {
+export function FacetGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset className="border-t border-gray-100 px-4 py-5 first:border-0 sm:px-5">
       <legend className="float-left mb-2 w-full px-1 text-xs font-bold uppercase tracking-[0.16em] text-gray-600">{title}</legend>
@@ -106,7 +106,7 @@ function FacetGroup({ title, children }: { title: string; children: React.ReactN
   );
 }
 
-function CheckRow({ label, count, checked, onChange, dot }: { label: string; count: number; checked: boolean; onChange: () => void; dot?: string }) {
+export function CheckRow({ label, count, checked, onChange, dot }: { label: string; count: number; checked: boolean; onChange: () => void; dot?: string }) {
   return (
     <label
       className={cn(

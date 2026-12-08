@@ -162,7 +162,7 @@ function GuideDialog({ guide, onClose }: { guide: Guide | null; onClose: () => v
                 </ol>
                 <div className="relative mt-3 min-h-[11rem]">
                   <AnimatePresence mode="wait" initial={false}>
-                    <motion.div key={step} initial={{ opacity: 0, x: reduce ? 0 : 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: reduce ? 0 : -24 }} transition={{ duration: 0.25, ease }}>
+                    <motion.div key={step} initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : -12 }} transition={{ duration: 0.25, ease }}>
                       <p className="font-mono text-sm text-[#8A6100]">Step {step + 1} of {guide.steps.length}</p>
                       <p className="mt-1 text-[1.35em] font-bold leading-snug text-[#164D20]">{s?.title}</p>
                       <p className="mt-2 leading-relaxed text-gray-700">{s?.body}</p>

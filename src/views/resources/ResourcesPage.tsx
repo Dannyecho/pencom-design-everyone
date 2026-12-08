@@ -37,7 +37,6 @@ export default function ResourcesPage() {
   const reduce = useReducedMotion();
   const [openQ, setOpenQ] = useState<string | null>(null);
   const [focusTerm, setFocusTerm] = useState<string | null>(null);
-  const [pubHint, setPubHint] = useState<string | null>(null);
 
   const go = useCallback((id: string) => window.setTimeout(() => scrollToId(id, !reduce), 60), [reduce]);
 
@@ -54,11 +53,13 @@ export default function ResourcesPage() {
       navigate("/regulations?type=Circular#library", { replace: true });
       return;
     }
-    const pubTab: Record<string, string> = { "annual-reports": "annual report", "monthly-reports": "monthly", "quarterly-reports": "quarterly", general: "other" };
-    if (id in pubTab) {
-      setPubHint(pubTab[id]);
-      const t = go("publications");
-      return () => window.clearTimeout(t);
+    // Old publication anchors become a type filter on the library (?kind=), then scroll to it.
+    const pubKind: Record<string, string> = { "annual-reports": "annual", "monthly-reports": "monthly", "quarterly-reports": "quarterly", general: "other", "annual-accounts": "accounts" };
+    if (id in pubKind) {
+      const next = new URLSearchParams(window.location.search);
+      next.set("kind", pubKind[id]);
+      navigate(`${pathname}?${next}#pub-library`, { replace: true, preventScrollReset: true });
+      return;
     }
     if (id === "presentations" || id === "seminars") {
       const t = go("learning");
@@ -93,8 +94,11 @@ export default function ResourcesPage() {
             go("glossary");
           }}
           findPublication={(t) => {
-            setPubHint(t);
-            go("publications");
+            const next = new URLSearchParams(params);
+            ["kind", "year", "language", "sort"].forEach((k) => next.delete(k));
+            next.set("q", t);
+            setParams(next, { replace: true, preventScrollReset: true });
+            go("pub-library");
           }}
           jump={(id) => go(id)}
         />
@@ -102,7 +106,7 @@ export default function ResourcesPage() {
         <Guides openId={params.get("guide")} setOpenId={setGuide} />
         <FaqSection openQ={openQ} setOpenQ={setOpenQ} />
         <Glossary focusTerm={focusTerm} />
-        <Publications key={pubHint ?? "pubs"} highlight={pubHint} />
+        <Publications />
         <Downloads />
         <Learning openGuides={() => go("guides")} />
       </div>
@@ -236,7 +240,7 @@ function Hero({
           <p className="px-1 text-xs font-bold uppercase tracking-[0.18em] text-[#105D1D]">What’s here</p>
           <ul className="mt-3 space-y-2">
             {tiles.map((t, i) => (
-              <motion.li key={t.id} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: 0.3 + i * 0.05, ease }}>
+              <motion.li key={t.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.3 + i * 0.05, ease }}>
                 <button
                   type="button"
                   onClick={() => jump(t.id)}
