@@ -1977,6 +1977,26 @@ const ha: Record<string, string> = {
   "South-South zonal office": "Ofishin shiyyar Kudu maso Kudu",
   "Informal sector": "Ɓangaren da ba na hukuma ba",
   "Reforms and governance": "Gyare-gyare da gudanarwa",
+
+  /* Menu labels renamed to match their sections */
+  "Ask the PenCom Assistant": "Tambayi Mataimakin PenCom",
+  "Closed Pension Fund Administrators": "Rufaffun Kamfanonin Kula da Fansho",
+  "Executive management": "Manyan Jami'an Gudanarwa",
+  "How your savings are protected": "Yadda ake kare ajiyarka",
+  "Online portals": "Shafukan intanet",
+  "Our offices": "Ofisoshinmu",
+  "Our service standards": "Ka'idojin hidimarmu",
+  "PENOP and PTAD": "PENOP da PTAD",
+  "Pension Fund Administrators (PFAs)": "Kamfanonin Kula da Asusun Fansho (PFA)",
+  "Pension Fund Custodians (PFCs)": "Kamfanonin Adana Kadarorin Fansho (PFC)",
+  "Pension industry statistics": "Ƙididdigar masana'antar fansho",
+  "Pension words explained": "Kalmomin fansho, an fayyace su",
+  "Read the Service Charter": "Karanta Kundin Ka'idojin Hidima",
+  "Related bodies and data": "Hukumomi masu alaƙa da bayanai",
+  "Remit contributions (PCRS)": "Biyan gudunmawa (PCRS)",
+  "Videos and learning": "Bidiyo da koyo",
+  "What PenCom does": "Abin da PenCom ke yi",
+  "Which RSA fund you are in": "Asusun RSA da kake ciki",
 };
 
 export default ha;

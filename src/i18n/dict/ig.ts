@@ -1977,6 +1977,26 @@ const ig: Record<string, string> = {
   "South-South zonal office": "Ọfịs mpaghara Ndịda-Ndịda",
   "Informal sector": "Ngalaba na-abụghị nke gọọmentị",
   "Reforms and governance": "Mgbanwe na nchịkwa",
+
+  /* Menu labels renamed to match their sections */
+  "Ask the PenCom Assistant": "Jụọ Onye Enyemaka PenCom",
+  "Closed Pension Fund Administrators": "Ndị Na-achịkwa Ego Ezumike Nka Mechiri Emechi",
+  "Executive management": "Ndị Isi Nchịkwa",
+  "How your savings are protected": "Otú e si echekwa ego nchekwa gị",
+  "Online portals": "Ọnụ ụzọ ịntanetị",
+  "Our offices": "Ọfịs anyị",
+  "Our service standards": "Ụkpụrụ ọrụ anyị",
+  "PENOP and PTAD": "PENOP na PTAD",
+  "Pension Fund Administrators (PFAs)": "Ndị Na-achịkwa Ego Ezumike Nka (PFA)",
+  "Pension Fund Custodians (PFCs)": "Ndị Na-echekwa Ego Ezumike Nka (PFC)",
+  "Pension industry statistics": "Ọnụ ọgụgụ ụlọ ọrụ ezumike nka",
+  "Pension words explained": "Okwu ezumike nka, akọwapụtara",
+  "Read the Service Charter": "Gụọ Akwụkwọ Nkwa Ọrụ",
+  "Related bodies and data": "Òtù ndị metụtara ya na data",
+  "Remit contributions (PCRS)": "Zipu ntinye ego (PCRS)",
+  "Videos and learning": "Vidiyo na mmụta",
+  "What PenCom does": "Ihe PenCom na-eme",
+  "Which RSA fund you are in": "Ego RSA ị nọ n'ime ya",
 };
 
 export default ig;

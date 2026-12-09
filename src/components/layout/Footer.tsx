@@ -23,7 +23,7 @@ const columns = [
     title: "About PenCom",
     links: [
       { label: "About the Commission", href: "/about" },
-      { label: "Mission & Vision", href: "/about#mission" },
+      { label: "Mission and values", href: "/about#mission" },
       { label: "Leadership", href: "/about#executive" },
       { label: "Service Charter", href: "/about/service-charter" },
     ],
@@ -32,9 +32,9 @@ const columns = [
     title: "Services",
     links: [
       { label: "Pension Services", href: "/services" },
-      { label: "RSA Transfer", href: "/services#rsa-transfer" },
+      { label: "Transfer your RSA", href: "/services#rsa-transfer" },
       { label: "Personal Pension Plan", href: "/services#ppp" },
-      { label: "Pension Clearance", href: "/services#pcc" },
+      { label: "Pension Clearance Certificate", href: "/services#pcc" },
     ],
   },
   {
@@ -44,7 +44,7 @@ const columns = [
       { label: "PenCom Chronicles", href: "/chronicles" },
       { label: "Photos and videos", href: "/media" },
       { label: "Circulars", href: "/regulations?type=Circular#library" },
-      { label: "Downloads", href: "/resources#downloads" },
+      { label: "Forms and downloads", href: "/resources#downloads" },
       { label: "Forms and checklists", href: "/resources/forms-and-checklists" },
       { label: "FAQs", href: "/resources/faq" },
       { label: "Admin Dashboard", href: "/admin" },

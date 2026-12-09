@@ -1977,6 +1977,26 @@ const yo: Record<string, string> = {
   "South-South zonal office": "Ọ́fíìsì ẹkùn Gúúsù-Gúúsù",
   "Informal sector": "Ẹ̀ka àìjẹ́-ìjọba",
   "Reforms and governance": "Àtúnṣe àti ìṣàkóso",
+
+  /* Menu labels renamed to match their sections */
+  "Ask the PenCom Assistant": "Bi Olùrànlọ́wọ́ PenCom léèrè",
+  "Closed Pension Fund Administrators": "Àwọn Alákòóso Owó Ìfẹ̀yìntì Àdáni",
+  "Executive management": "Ìgbìmọ̀ Alákòóso",
+  "How your savings are protected": "Bí a ṣe ń dáàbò bo ìfipamọ́ rẹ",
+  "Online portals": "Àwọn ojú-òpó orí ayélujára",
+  "Our offices": "Àwọn ọ́fíìsì wa",
+  "Our service standards": "Ìlànà iṣẹ́ wa",
+  "PENOP and PTAD": "PENOP àti PTAD",
+  "Pension Fund Administrators (PFAs)": "Àwọn Alákòóso Owó Ìfẹ̀yìntì (PFA)",
+  "Pension Fund Custodians (PFCs)": "Àwọn Olùtọ́jú Owó Ìfẹ̀yìntì (PFC)",
+  "Pension industry statistics": "Ìṣirò ilé-iṣẹ́ owó ìfẹ̀yìntì",
+  "Pension words explained": "Ọ̀rọ̀ owó ìfẹ̀yìntì, ní àlàyé",
+  "Read the Service Charter": "Ka Ìwé Àdéhùn Iṣẹ́",
+  "Related bodies and data": "Àwọn àjọ tó jọmọ́ àti dátà",
+  "Remit contributions (PCRS)": "San ìdáwó (PCRS)",
+  "Videos and learning": "Fídíò àti ẹ̀kọ́",
+  "What PenCom does": "Ohun tí PenCom ń ṣe",
+  "Which RSA fund you are in": "Owó RSA tí o wà nínú rẹ̀",
 };
 
 export default yo;
