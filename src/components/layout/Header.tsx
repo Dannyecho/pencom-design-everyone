@@ -137,7 +137,7 @@ export default function Header() {
               <img
                 src="/pencom-logo.png"
                 alt="PenCom Logo"
-                className="h-11 w-auto object-contain"
+                className="h-[3.75rem] w-auto object-contain"
                 onError={(e) => {
                   // Fallback to icon if image fails
                   const target = e.currentTarget;
@@ -153,13 +153,13 @@ export default function Header() {
                 <Shield className="w-6 h-6 text-white" />
               </div>
               <div className="hidden sm:block">
-                <div className="text-sm font-bold text-[#565455] leading-tight">PenCom</div>
-                <div className="text-[10px] text-gray-500 leading-tight">National Pension Commission</div>
+                <div className="text-lg font-bold text-gray-900 leading-tight">PenCom</div>
+                <div className="max-w-[13rem] text-[14px] text-gray-900 leading-tight">National Pension Commission</div>
               </div>
             </Link>
 
             {/* Desktop nav */}
-            <div className="hidden self-stretch lg:flex items-stretch gap-1">
+            <div className="hidden self-stretch lg:flex items-stretch xl:gap-1">
               {navItems.map((item) => {
                 const mega = hasMega(item.label);
                 const openNow = activeMega === item.label;
@@ -177,7 +177,7 @@ export default function Header() {
                       to={item.href}
                       aria-current={location.pathname === item.href ? "page" : undefined}
                       aria-expanded={mega ? openNow : undefined}
-                      className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                      className={`flex items-center gap-1 whitespace-nowrap px-1.5 xl:px-3 py-2 rounded-lg text-sm lg:text-[13px] xl:text-sm font-medium transition-all ${
                         on || openNow
                           ? "text-[#117F21] bg-[#E8F5E9]"
                           : "text-gray-700 hover:text-[#117F21] hover:bg-[#F5F5F5]"
@@ -216,9 +216,9 @@ export default function Header() {
               </button>
               <Link
                 to="/services"
-                className="hidden md:inline-flex items-center gap-2 whitespace-nowrap px-4 py-2 bg-[#14892A] text-white text-sm font-semibold rounded-lg hover:bg-[#3D403D] transition-colors"
+                className="hidden md:inline-flex items-center gap-2 whitespace-nowrap px-4 lg:px-2.5 xl:px-4 py-2 bg-[#14892A] text-white text-sm font-semibold rounded-lg hover:bg-[#3D403D] transition-colors"
               >
-                <Shield className="w-4 h-4" />
+                <Shield className="w-4 h-4 lg:hidden xl:block" aria-hidden="true" />
                 e-Services
               </Link>
               <button
