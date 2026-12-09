@@ -49,17 +49,17 @@ export default function Hero() {
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-24 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-28">
         <div className="lg:col-span-6">
-          <motion.p initial={{ opacity: 0, y: reduce ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-[#105D1D] shadow-sm ring-1 ring-black/5 backdrop-blur">
+          {/* <motion.p initial={{ opacity: 0, y: reduce ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-[#105D1D] shadow-sm ring-1 ring-black/5 backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-[#14892A]" aria-hidden="true" />
             National Pension Commission
-          </motion.p>
+          </motion.p> */}
           <motion.h1
             id="hero-title"
             initial={{ opacity: 0, y: reduce ? 0 : 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.05, ease }}
             data-i18n-done={lang !== "en" ? "" : undefined}
-            className="mt-5 text-[2.4rem] font-bold leading-[1.05] tracking-tight text-[#1C4226] sm:text-5xl"
+            className="mt-0 text-[2.4rem] font-bold leading-[1.05] tracking-tight text-[#1C4226] sm:text-5xl"
           >
             {b1}
             {has && <span className="relative whitespace-nowrap text-[#117F21]">

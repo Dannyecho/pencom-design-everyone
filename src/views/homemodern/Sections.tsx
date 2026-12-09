@@ -58,6 +58,61 @@ export function AlertsCirculars() {
   return (
     <div className="px-4 pb-14 sm:pb-16">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-12">
+        <section id="circulars" aria-labelledby="circulars-title" className="scroll-mt-32 lg:col-span-7">
+          <Rise delay={0.08} className="flex h-full flex-col rounded-3xl bg-white p-6 ring-1 ring-black/10 sm:p-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-[#105D1D]">
+                  <span className="font-mono text-sm tracking-normal text-[#8A6100]">02</span>
+                  <span aria-hidden="true" className="h-[2px] w-10 rounded-full bg-[#14892A]/50" />
+                  {t("Regulatory updates")}
+                </p>
+                <h2 id="circulars-title" className="mt-3 text-3xl font-bold tracking-tight text-[#1C4226] sm:text-4xl">
+                  {t("Latest circulars")}
+                </h2>
+              </div>
+              <Link to="/regulations?type=Circular#library" className={cn("inline-flex min-h-11 items-center gap-1.5 font-semibold text-[#117F21] hover:underline", focus)}>
+                {t("All circulars")}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <ol className="mt-5 flex-1 divide-y divide-gray-100 border-y border-gray-100">
+              {latest.map((d) => (
+                <li key={d.id}>
+                  <Link to={`/regulations/doc/${d.id}`} className={cn("group -mx-3 flex items-start gap-4 rounded-2xl px-3 py-4 transition hover:bg-[#F6F8F3] sm:gap-5", focus)}>
+                    <span className="flex w-14 shrink-0 flex-col items-center rounded-2xl bg-[#3D403D] py-2 text-white transition group-hover:bg-[#105D1D]" aria-hidden="true">
+                      <span className="text-xl font-bold leading-none">{new Date(d.date).getDate()}</span>
+                      <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#F0C88A]">{fmt(d.date, { month: "short" })}</span>
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                        <span className="text-gray-600"><time dateTime={d.date}>{fmt(d.date)}</time></span>
+                        {d.appliesTo.slice(0, 2).map((x) => (
+                          <span key={x} className="rounded-full bg-gray-100 px-2.5 py-0.5 text-gray-600">{x}</span>
+                        ))}
+                      </span>
+                      <span className="mt-1.5 block font-semibold leading-snug text-[#1C4226] group-hover:text-[#117F21]">{d.title}</span>
+                    </span>
+                    <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-gray-500 transition group-hover:translate-x-1 group-hover:text-[#117F21]" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link to="/regulations#library" className={cn("inline-flex min-h-11 items-center gap-2 rounded-full bg-[#3D403D] px-5 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}>
+                <BookOpen className="h-4 w-4 text-[#F0C88A]" aria-hidden="true" />
+                {t("Open the library")}
+              </Link>
+              <Link to="/regulations/pension-reform-act" className={cn("group inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-[#1C4226] ring-1 ring-black/10 transition hover:ring-[#14892A]", focus)}>
+                <Scale className="h-4 w-4 text-[#105D1D]" aria-hidden="true" />
+                {/* Own span: the Act's title stays English (marked lang="en" by the translator), the suffix does not. */}
+                <span>Pension Reform Act 2014</span>
+                <span className="sr-only">: {t("Read the full Act online")}</span>
+              </Link>
+            </div>
+          </Rise>
+        </section>
+        
         <section id="alerts" aria-labelledby="alerts-title" className="scroll-mt-32 lg:col-span-5">
           <Rise className="relative isolate flex h-full flex-col overflow-hidden rounded-3xl bg-[#9D2B1F] p-6 text-white shadow-[0_40px_80px_-45px_rgba(157,43,31,0.9)] sm:p-8">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -114,61 +169,6 @@ export function AlertsCirculars() {
             </button>
           </Rise>
         </section>
-
-        <section id="circulars" aria-labelledby="circulars-title" className="scroll-mt-32 lg:col-span-7">
-          <Rise delay={0.08} className="flex h-full flex-col rounded-3xl bg-white p-6 ring-1 ring-black/10 sm:p-8">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-[#105D1D]">
-                  <span className="font-mono text-sm tracking-normal text-[#8A6100]">02</span>
-                  <span aria-hidden="true" className="h-[2px] w-10 rounded-full bg-[#14892A]/50" />
-                  {t("Regulatory updates")}
-                </p>
-                <h2 id="circulars-title" className="mt-3 text-3xl font-bold tracking-tight text-[#1C4226] sm:text-4xl">
-                  {t("Latest circulars")}
-                </h2>
-              </div>
-              <Link to="/regulations?type=Circular#library" className={cn("inline-flex min-h-11 items-center gap-1.5 font-semibold text-[#117F21] hover:underline", focus)}>
-                {t("All circulars")}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <ol className="mt-5 flex-1 divide-y divide-gray-100 border-y border-gray-100">
-              {latest.map((d) => (
-                <li key={d.id}>
-                  <Link to={`/regulations/doc/${d.id}`} className={cn("group -mx-3 flex items-start gap-4 rounded-2xl px-3 py-4 transition hover:bg-[#F6F8F3] sm:gap-5", focus)}>
-                    <span className="flex w-14 shrink-0 flex-col items-center rounded-2xl bg-[#3D403D] py-2 text-white transition group-hover:bg-[#105D1D]" aria-hidden="true">
-                      <span className="text-xl font-bold leading-none">{new Date(d.date).getDate()}</span>
-                      <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#F0C88A]">{fmt(d.date, { month: "short" })}</span>
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                        <span className="text-gray-600"><time dateTime={d.date}>{fmt(d.date)}</time></span>
-                        {d.appliesTo.slice(0, 2).map((x) => (
-                          <span key={x} className="rounded-full bg-gray-100 px-2.5 py-0.5 text-gray-600">{x}</span>
-                        ))}
-                      </span>
-                      <span className="mt-1.5 block font-semibold leading-snug text-[#1C4226] group-hover:text-[#117F21]">{d.title}</span>
-                    </span>
-                    <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-gray-500 transition group-hover:translate-x-1 group-hover:text-[#117F21]" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link to="/regulations#library" className={cn("inline-flex min-h-11 items-center gap-2 rounded-full bg-[#3D403D] px-5 text-sm font-semibold text-white transition hover:bg-[#14892A]", focus)}>
-                <BookOpen className="h-4 w-4 text-[#F0C88A]" aria-hidden="true" />
-                {t("Open the library")}
-              </Link>
-              <Link to="/regulations/pension-reform-act" className={cn("group inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-[#1C4226] ring-1 ring-black/10 transition hover:ring-[#14892A]", focus)}>
-                <Scale className="h-4 w-4 text-[#105D1D]" aria-hidden="true" />
-                {/* Own span: the Act's title stays English (marked lang="en" by the translator), the suffix does not. */}
-                <span>Pension Reform Act 2014</span>
-                <span className="sr-only">: {t("Read the full Act online")}</span>
-              </Link>
-            </div>
-          </Rise>
-        </section>
       </div>
     </div>
   );
@@ -178,13 +178,12 @@ export function AlertsCirculars() {
 
 const portalIcons: Record<string, LucideIcon> = { ExternalLink, Heart, RefreshCw, Banknote };
 
-/** `photo`: free-licence photo of Nigerians (Pexels), shown on the two wide tiles from `lg`; replace before launch (CREDITS.md). */
-type Tile = { icon: LucideIcon; title: string; body: string; tag: string; links: { label: string; to: string }[]; photo?: { base: string; alt: string; position?: string } };
+type Tile = { icon: LucideIcon; title: string; body: string; tag: string; links: { label: string; to: string }[] };
 
 /** The core e-services PenCom review asked to see first. Each goes to the page that does the job; none invents a portal. */
 const tiles: Tile[] = [
-  { icon: MessageSquareWarning, title: "Make a complaint", body: "About your PFA, your employer or PenCom. We aim to resolve within 14 working days.", tag: "Online form", links: [{ label: "Start a complaint", to: "/connect#complaint" }], photo: { base: "/images/site/tailor-workshop", alt: "A smiling tailor at his sewing machine, with Ankara fabrics behind him", position: "50% 35%" } },
-  { icon: UserSearch, title: "RSA enquiries", body: "Ask about your Retirement Savings Account, or find the PFA that holds it.", tag: "Ask or look up", links: [{ label: "Ask a question", to: "/connect#contact" }, { label: "Find your PFA", to: "/operators#pfas" }], photo: { base: "/images/site/family-portrait", alt: "A Nigerian family in matching attire: a father holding a newborn, a mother and a little girl", position: "50% 30%" } },
+  { icon: MessageSquareWarning, title: "Make a complaint", body: "About your PFA, your employer or PenCom. We aim to resolve within 14 working days.", tag: "Online form", links: [{ label: "Start a complaint", to: "/connect#complaint" }] },
+  { icon: UserSearch, title: "RSA enquiries", body: "Ask about your Retirement Savings Account, or find the PFA that holds it.", tag: "Ask or look up", links: [{ label: "Ask a question", to: "/connect#contact" }, { label: "Find your PFA", to: "/operators#pfas" }] },
   { icon: BadgeCheck, title: "Pension Clearance Certificate", body: "What employers need, how to apply and how long it takes.", tag: "For employers", links: [{ label: "Get a PCC", to: "/services#pcc" }] },
   { icon: Building2, title: "Operator directory", body: "Every licensed PFA and PFC, with addresses, phone numbers and websites.", tag: "Directory", links: [{ label: "Open the directory", to: "/operators#pfas" }] },
   { icon: Calculator, title: "Pension calculator", body: "See roughly what your savings could grow to by the time you retire.", tag: "Estimate", links: [{ label: "Try the calculator", to: "/services#calculator" }] },
@@ -216,22 +215,7 @@ export function OnlineTasks() {
             return (
               <li key={tile.title} className={i < 2 ? "lg:col-span-3" : i === tiles.length - 1 ? "sm:col-span-2 lg:col-span-2" : "lg:col-span-2"}>
                 <Rise delay={i * 0.05} className="h-full">
-                  <div className={cn("group relative flex h-full gap-4 overflow-hidden rounded-3xl bg-white p-5 ring-1 ring-black/10 transition duration-300 focus-within:ring-[#14892A] hover:-translate-y-1 hover:shadow-[0_28px_50px_-30px_rgba(16,93,29,0.6)] hover:ring-[#14892A]/40 sm:flex-col sm:gap-0 sm:p-6", tile.photo && "lg:pr-[44%]")}>
-                    {tile.photo && (
-                      <span className="absolute inset-y-0 right-0 hidden w-[40%] overflow-hidden lg:block">
-                        <img
-                          src={`${tile.photo.base}-480.webp`}
-                          srcSet={`${tile.photo.base}-480.webp 480w, ${tile.photo.base}-960.webp 960w`}
-                          sizes="(min-width: 1024px) 260px, 1px"
-                          alt={t(tile.photo.alt)}
-                          loading="lazy"
-                          decoding="async"
-                          style={tile.photo.position ? { objectPosition: tile.photo.position } : undefined}
-                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        />
-                        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent" />
-                      </span>
-                    )}
+                  <div className={cn("group relative flex h-full gap-4 overflow-hidden rounded-3xl bg-white p-5 ring-1 ring-black/10 transition duration-300 focus-within:ring-[#14892A] hover:-translate-y-1 hover:shadow-[0_28px_50px_-30px_rgba(16,93,29,0.6)] hover:ring-[#14892A]/40 sm:flex-col sm:gap-0 sm:p-6")}>
                     <span aria-hidden="true" className="absolute inset-x-0 bottom-0 z-10 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#14892A] to-[#CA8D32] transition-transform duration-500 group-hover:scale-x-100" />
                     <span className="flex shrink-0 items-start justify-between gap-3">
                       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF6EE] text-[#105D1D] transition group-hover:bg-[#3D403D] group-hover:text-[#F0C88A] sm:h-14 sm:w-14">
@@ -314,15 +298,16 @@ export function OnlineTasks() {
 
 /* ─────────────────────────── 04 News and events ─────────────────────────── */
 
-type NewsTab = "news" | "events";
+type NewsTab = "news" | "events" | "videos";
+const newsTabs: NewsTab[] = ["news", "events", "videos"];
 
-/** News and events in two tabs (less scrolling). A #events link opens the Events tab. */
+/** News, events and the featured video in three tabs (less scrolling). A #events link opens the Events tab. */
 export function NewsEvents() {
   const { t } = useI18n();
   const reduce = useReducedMotion();
   const { hash } = useLocation();
   const [tab, setTab] = useState<NewsTab>("news");
-  const refs = useRef<Record<NewsTab, HTMLButtonElement | null>>({ news: null, events: null });
+  const refs = useRef<Record<NewsTab, HTMLButtonElement | null>>({ news: null, events: null, videos: null });
   useEffect(() => {
     if (hash === "#events") setTab("events");
   }, [hash]);
@@ -330,14 +315,16 @@ export function NewsEvents() {
   const stories = news.filter((a) => a.category !== "Event");
   const events = news.filter((a) => a.category === "Event");
   const [lead, ...rest] = stories.slice(0, 3);
-  const tabs: { id: NewsTab; label: string; count: number }[] = [
-    { id: "news", label: "Latest news", count: stories.length },
-    { id: "events", label: "Events", count: events.length },
+  const tabs: { id: NewsTab; label: string }[] = [
+    { id: "news", label: "Latest news" },
+    { id: "events", label: "Events" },
+    { id: "videos", label: "Videos" },
   ];
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();
-    const next: NewsTab = tab === "news" ? "events" : "news";
+    const i = newsTabs.indexOf(tab);
+    const next = newsTabs[(i + (e.key === "ArrowRight" ? 1 : newsTabs.length - 1)) % newsTabs.length];
     setTab(next);
     refs.current[next]?.focus();
   };
@@ -377,8 +364,8 @@ export function NewsEvents() {
               >
                 {on && <motion.span layoutId="news-pill" className="absolute inset-0 -z-10 rounded-full bg-[#3D403D]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                 {x.id === "events" && <CalendarDays className="h-4 w-4" aria-hidden="true" />}
+                {x.id === "videos" && <Play className="h-4 w-4" aria-hidden="true" />}
                 {t(x.label)}
-                <span className={cn("rounded-full px-2 text-xs", on ? "bg-white/15" : "bg-white text-gray-600 ring-1 ring-black/10")}>{x.count}</span>
               </button>
             );
           })}
@@ -429,7 +416,7 @@ export function NewsEvents() {
                 ))}
               </ul>
             </motion.div>
-          ) : (
+          ) : tab === "events" ? (
             <motion.div
               key="events"
               id="news-panel-events"
@@ -468,16 +455,29 @@ export function NewsEvents() {
                 </div>
               )}
             </motion.div>
+          ) : (
+            <motion.div
+              key="videos"
+              id="news-panel-videos"
+              role="tabpanel"
+              aria-labelledby="news-tab-videos"
+              initial={{ opacity: 0, y: reduce ? 0 : 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: reduce ? 0 : -6 }}
+              transition={{ duration: 0.25 }}
+              className="mt-6"
+            >
+              <VideoFeature />
+            </motion.div>
           )}
         </AnimatePresence>
-        <VideoFeature />
       </div>
     </section>
   );
 }
 
 /**
- * "PenCom at Work" (pencom-design2 model), closing section 03: one large player beside a short intro. The video is
+ * "PenCom at Work" (pencom-design2 model), the Videos tab of the news section: one large player beside a short intro. The video is
  * PenCom's own explainer from pencom.gov.ng/category/news-events/videos/. The YouTube player loads only after a click
  * (light on the network, no third-party cookies until then); the poster is YouTube's own thumbnail.
  */
@@ -492,7 +492,7 @@ function VideoFeature() {
   const [before, hl, after] = at >= 0 ? [T.slice(0, at), T.slice(at, at + M.length), T.slice(at + M.length)] : [T, "", ""];
 
   return (
-    <Rise className="mt-12 grid grid-cols-1 overflow-hidden rounded-3xl bg-[#F6F8F3] ring-1 ring-black/5 lg:grid-cols-12">
+    <div className="grid grid-cols-1 overflow-hidden rounded-3xl bg-[#F6F8F3] ring-1 ring-black/5 lg:grid-cols-12">
       <div className="relative aspect-video bg-black lg:col-span-7 lg:aspect-auto lg:min-h-[24rem]">
         {playing ? (
           <iframe
@@ -545,7 +545,7 @@ function VideoFeature() {
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </Link>
       </div>
-    </Rise>
+    </div>
   );
 }
 
