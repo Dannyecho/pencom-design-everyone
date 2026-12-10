@@ -6,7 +6,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { useReducedMotion } from "@/lib/motion";
 import { Check, Copy, Download, FileText, Info, Minus, Plus, Printer } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ease } from "@/views/about/primitives";
+import { currentSection, ease, onSectionChange, scrollToId } from "@/views/about/primitives";
 
 /** Shared building blocks for web versions of official documents (DES-22). */
 
@@ -160,24 +160,12 @@ export const sizes = ["1rem", "1.125rem", "1.25rem"];
 
 /** Contents list with a scroll-spy that works in both directions. */
 export function Toc({ items, title = "Contents", className }: { items: { id: string; label: string; level?: number }[]; title?: string; className?: string }) {
+  const reduce = useReducedMotion();
   const [active, setActive] = useState(items[0]?.id);
   const listRef = useRef<HTMLOListElement>(null);
   useEffect(() => {
-    let raf = 0;
-    const run = () => {
-      raf = 0;
-      const line = window.innerHeight * 0.3;
-      let cur = items[0]?.id;
-      for (const i of items) {
-        const el = document.getElementById(i.id);
-        if (el && el.getBoundingClientRect().top <= line) cur = i.id;
-      }
-      setActive(cur);
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(run); };
-    run();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => { window.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
+    const ids = items.map((i) => i.id);
+    return onSectionChange(() => setActive(currentSection(ids, window.innerHeight * 0.3) ?? ""));
   }, [items]);
   useEffect(() => {
     listRef.current?.querySelector<HTMLElement>(`[data-id="${active}"]`)?.scrollIntoView({ block: "nearest" });
@@ -190,7 +178,7 @@ export function Toc({ items, title = "Contents", className }: { items: { id: str
           <li key={i.id} data-id={i.id}>
             <a
               href={`#${i.id}`}
-              onClick={(e) => { e.preventDefault(); document.getElementById(i.id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+              onClick={(e) => { e.preventDefault(); setActive(i.id); scrollToId(i.id, !reduce); }}
               aria-current={active === i.id ? "location" : undefined}
               className={cn("-ml-0.5 block border-l-2 py-1.5 pr-2 text-sm leading-snug transition", (i.level ?? 1) > 1 ? "pl-7 text-[13px]" : "pl-4", active === i.id ? "border-[#14892A] font-semibold text-[#117F21]" : "border-transparent text-gray-500 hover:text-gray-800")}
             >

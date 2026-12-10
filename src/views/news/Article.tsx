@@ -9,7 +9,7 @@ import {
   Linkedin, Megaphone, MessageCircle, Mic, Minus, Pause, Plus, Printer, Quote, Scale, Share2, ThumbsDown, ThumbsUp, Twitter, Volume2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CountUp, Spotlight, Tilt, ease, reveal } from "@/views/about/primitives";
+import { CountUp, Spotlight, Tilt, currentSection, ease, onSectionChange, reveal, scrollToId } from "@/views/about/primitives";
 import { social } from "@/views/connect/data";
 import { findArticle, news, newsPath, type Article as A, type Block, type Category } from "./data";
 
@@ -172,29 +172,12 @@ function BlockView({ b, first }: { b: Block; first: boolean }) {
 /* ─────────────────────────── Contents with scroll-spy ─────────────────────────── */
 
 function Contents({ items, progress }: { items: { id: string; text: string }[]; progress: number }) {
+  const reduce = useReducedMotion();
   const [active, setActive] = useState(items[0]?.id);
-  // The current section is the last heading that has passed 40% of the viewport, in either scroll direction.
+  // The current section is the clicked one during a jump, otherwise the last heading that has passed 40% of the viewport.
   useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const line = window.innerHeight * 0.4;
-      let cur = items[0]?.id;
-      for (const i of items) {
-        const el = document.getElementById(i.id);
-        if (el && el.getBoundingClientRect().top <= line) cur = i.id;
-      }
-      setActive(cur);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
+    const ids = items.map((i) => i.id);
+    return onSectionChange(() => setActive(currentSection(ids, window.innerHeight * 0.4) ?? ""));
   }, [items]);
   const r = 22;
   const c = 2 * Math.PI * r;
@@ -219,7 +202,7 @@ function Contents({ items, progress }: { items: { id: string; text: string }[]; 
             <li key={i.id}>
               <a
                 href={`#${i.id}`}
-                onClick={(e) => { e.preventDefault(); document.getElementById(i.id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                onClick={(e) => { e.preventDefault(); setActive(i.id); scrollToId(i.id, !reduce); }}
                 aria-current={active === i.id ? "location" : undefined}
                 className={cn("relative -ml-0.5 block border-l-2 py-1.5 pl-4 text-sm transition", active === i.id ? "border-[#14892A] font-semibold text-[#117F21]" : "border-transparent text-gray-500 hover:text-gray-800")}
               >

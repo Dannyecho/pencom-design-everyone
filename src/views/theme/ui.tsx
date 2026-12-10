@@ -7,7 +7,7 @@ import { X, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import { Link } from "@/lib/router";
 import { cn } from "@/lib/utils";
-import { scrollToId } from "@/views/about/primitives";
+import { currentSection, onSectionChange, scrollToId } from "@/views/about/primitives";
 
 /**
  * Building blocks shared by every inner page of the "for everyone" theme, so pages stay consistent with
@@ -155,29 +155,10 @@ export function SectionNav({ sections, pillId }: { sections: { id: string; label
   const reduce = useReducedMotion();
   const [active, setActive] = useState(sections[0].id);
 
-  // Current section: the last one whose top has passed just under the header and this bar.
+  // Current section: the clicked one during a jump, otherwise the last one that has reached the header and this bar.
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      let current = sections[0].id;
-      for (const s of sections) {
-        const el = document.getElementById(s.id);
-        if (el && el.getBoundingClientRect().top <= 200) current = s.id;
-      }
-      setActive(current);
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      window.cancelAnimationFrame(frame);
-    };
+    const ids = sections.map((s) => s.id);
+    return onSectionChange(() => setActive(currentSection(ids) ?? ids[0]));
   }, [sections]);
 
   return (

@@ -39,10 +39,126 @@ export const sectionAliases: Record<string, string> = {
   signing: "history-2004",
 };
 
+/*
+ * Jumps to sections. A smooth scroll aims at where the section was when it started; images and lazy
+ * content above the target can move it on the way, so when the scroll comes to rest the target is
+ * checked and snapped into place. While that runs (and until the reader scrolls again), the "On this
+ * page" bars keep the clicked tab selected instead of following the sections the scroll passes.
+ */
+const SETTLED = "pencom:scroll-settled";
+let jump: { id: string; done: boolean; y: number; until: number } | null = null;
+let stopJump: (() => void) | null = null;
+
+/** Where a section's top lands after a jump: html scroll-padding plus the section's scroll-margin. */
+function landing(el: Element) {
+  const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  return pad + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+}
+
+function atBottom() {
+  return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+}
+
+/** The section a jump is heading to (or has just reached, while the reader has not scrolled since). */
+export function jumpTarget(): string | null {
+  if (!jump) return null;
+  if (!jump.done) return performance.now() < jump.until ? jump.id : null;
+  return Math.abs(window.scrollY - jump.y) < 4 ? jump.id : null;
+}
+
 export function scrollToId(id: string, smooth = true) {
-  const el = document.getElementById(sectionAliases[id] ?? id);
+  const target = sectionAliases[id] ?? id;
+  const el = document.getElementById(target);
   if (!el) return;
+  stopJump?.();
   el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  jump = { id: target, done: false, y: 0, until: performance.now() + 2500 };
+
+  let idle = 0;
+  let fixes = 0;
+  const finish = () => {
+    window.clearTimeout(idle);
+    const off = el.getBoundingClientRect().top - landing(el);
+    // Snap if the page moved under the scroll (not when the page simply cannot scroll any further).
+    if (Math.abs(off) > 2 && !(off > 0 && atBottom()) && fixes++ < 3) {
+      el.scrollIntoView({ behavior: "auto", block: "start" });
+      idle = window.setTimeout(finish, 120);
+      return;
+    }
+    cleanup();
+    if (jump) jump = { ...jump, done: true, y: window.scrollY };
+    window.dispatchEvent(new Event(SETTLED));
+  };
+  const onScroll = () => {
+    window.clearTimeout(idle);
+    idle = window.setTimeout(finish, 120);
+  };
+  // The reader takes over: stop steering and let the bars follow the scroll again.
+  const onUser = () => {
+    cleanup();
+    jump = null;
+  };
+  const cleanup = () => {
+    window.clearTimeout(idle);
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("wheel", onUser);
+    window.removeEventListener("touchstart", onUser);
+    window.removeEventListener("keydown", onUser);
+    stopJump = null;
+  };
+  stopJump = () => {
+    cleanup();
+    jump = null;
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onUser, { passive: true });
+  window.addEventListener("touchstart", onUser, { passive: true });
+  window.addEventListener("keydown", onUser);
+  idle = window.setTimeout(finish, smooth ? 400 : 60);
+}
+
+/**
+ * The current section for an "On this page" bar: the clicked one during a jump; otherwise the last
+ * section whose top has reached where jumps land (or `line`, px from the top, if given). At the very
+ * bottom of the page, short closing sections that can never reach that line still get their turn.
+ */
+export function currentSection(ids: string[], line?: number): string | undefined {
+  const locked = jumpTarget();
+  if (locked && ids.includes(locked)) return locked;
+  let cur = ids[0];
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= (line ?? landing(el)) + 24) cur = id;
+  }
+  if (atBottom()) {
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < window.innerHeight * 0.5) cur = id;
+    }
+  }
+  return cur;
+}
+
+/** Calls `update` on scroll (once a frame), resize and when a jump settles; returns the cleanup. */
+export function onSectionChange(update: () => void) {
+  let frame = 0;
+  const run = () => {
+    frame = 0;
+    update();
+  };
+  const schedule = () => {
+    if (!frame) frame = window.requestAnimationFrame(run);
+  };
+  update();
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener(SETTLED, schedule);
+  return () => {
+    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("resize", schedule);
+    window.removeEventListener(SETTLED, schedule);
+    window.cancelAnimationFrame(frame);
+  };
 }
 
 /* ─────────────────────────── Eyebrow + heading ─────────────────────────── */

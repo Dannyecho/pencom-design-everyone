@@ -16,7 +16,8 @@ export const viewport: Viewport = { themeColor: "#105D1D" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // The language switcher and first-visit popup set attributes on <html> after load.
-    <html lang="en" suppressHydrationWarning>
+    // data-scroll-behavior: Next turns the smooth scrolling off while it changes pages, so a new page opens at the very top.
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         {/* Before paint: hide the updates strip if the reader closed it this visit, so the page does not jump. */}
         <script dangerouslySetInnerHTML={{ __html: `try{sessionStorage.getItem("pencom:updates-hidden")==="1"&&document.documentElement.classList.add("strip-off")}catch(e){}` }} />
