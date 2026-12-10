@@ -40,6 +40,7 @@ Pexels page before crediting in print.
 | kaduna-health-outreach-* | https://www.pexels.com/photo/33127835/ ("Community Medical Outreach in Kaduna, Nigeria") | see page | Home slider: Pencare |
 | lagos-woman-phone-* | https://www.pexels.com/photo/30675544/ ("Smiling Woman Using Smartphone on Couch", Lagos) | see page | Home slider: PenCom Assistant |
 | lagos-skyline-* | https://www.pexels.com/photo/41353479/ ("Aerial View of Lagos Cityscape and Landmark Skyline") | Taiwo Samson | Home slider: Q1 2026 report |
+| abuja-skyline-* | https://www.pexels.com/photo/16237804/ ("Aerial View of Abuja in Fog, Nigeria"; cropped to a 16:9 strip) | Stuffedbox NG | Home "Industry figures" backdrop |
 
 The earlier Unsplash photos above are kept: `board-meeting`, `signing-document` and `market-street` are no longer used
 on the home slider, About or Services (`retiree-health-check`, `abuja-dusk` and `woman-phone` are spare now; board-meeting and signing-document still illustrate news stories; market-street is spare).

@@ -555,7 +555,18 @@ export function Figures() {
   const { t } = useI18n();
   return (
     <section id="figures" aria-labelledby="figures-title" className="relative isolate scroll-mt-32 overflow-hidden bg-[#164D20] px-4 py-14 text-white sm:py-20">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(202,141,50,0.25),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(54,160,69,0.35),transparent_55%)]" />
+      <img
+        src="/images/site/abuja-skyline-960.webp"
+        srcSet="/images/site/abuja-skyline-480.webp 480w, /images/site/abuja-skyline-960.webp 960w, /images/site/abuja-skyline-1920.webp 1920w"
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-center grayscale-[30%] contrast-150 brightness-90"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#164D20]/[0.72] bg-[radial-gradient(ellipse_at_top_right,rgba(202,141,50,0.25),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(54,160,69,0.35),transparent_55%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#164D20]/40 via-transparent to-[#164D20]/60" />
       <div className="mx-auto max-w-7xl">
         <Headline
           id="figures-title"
