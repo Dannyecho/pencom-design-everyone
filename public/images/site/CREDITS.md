@@ -15,7 +15,7 @@ them with PenCom's own cleared photography (design brief §8).
 | elder-woman-call-* | https://images.unsplash.com/photo-1702648156997-eaa417d98b9e | News: 48-hour benefit approvals |
 | laptop-phone-* | https://images.unsplash.com/photo-1573164574230-db1d5e960238 | News: pension assets |
 | ../pencom-retiree.jpg, ../opt/pencom-retiree-*.webp | Pexels, Deen Docs, "Elderly Nigerian Man in Traditional Attire": https://www.pexels.com/photo/31655938/ (Pexels Licence, added 23 November 2026) | Retiree card and slide |
-| market-street-* | https://images.unsplash.com/photo-1552709586-d1aefe5d04b4 | Spare |
+| market-street-* | https://images.unsplash.com/photo-1552709586-d1aefe5d04b4 | Home slider: PPP campaign (slide 1) |
 
 Video posters (video-poster-team.webp, video-poster-elders.webp) are frames taken from
 PenCom's own highlight videos. Photos named pencom-*.webp in public/images/opt are PenCom's, except pencom-retiree-* (Pexels, listed above).
@@ -36,11 +36,11 @@ Pexels page before crediting in print.
 | lagos-adviser-* | https://www.pexels.com/photo/30688591/ ("Professional Interview in Modern Lagos Office") | see page | Services: Operators tab; Home "I am a… Pension operator" |
 | kano-artisan-* | https://www.pexels.com/photo/33428732/ ("Young Artisan Crafting Traditional Shoes in Kano, Nigeria") | see page | Home "I am a… Self-employed" |
 | tailor-workshop-* | https://www.pexels.com/photo/38632982/ ("Joyful Tailor in a Vibrant Textile Workshop") | see page | Home "Do it online": Make a complaint tile |
-| family-portrait-* | https://www.pexels.com/photo/33900360/ ("Beautiful Nigerian Family Portrait Indoors") | Ab Pixels | Home "Do it online": RSA enquiries tile; About vision portraits |
+| family-portrait-* | https://www.pexels.com/photo/33900360/ ("Beautiful Nigerian Family Portrait Indoors") | Ab Pixels | Home "Do it online": RSA enquiries tile; About vision portraits; home slider: secure retirement (slide 2) |
 | kaduna-health-outreach-* | https://www.pexels.com/photo/33127835/ ("Community Medical Outreach in Kaduna, Nigeria") | see page | Home slider: Pencare |
 | lagos-woman-phone-* | https://www.pexels.com/photo/30675544/ ("Smiling Woman Using Smartphone on Couch", Lagos) | see page | Home slider: PenCom Assistant |
 | lagos-skyline-* | https://www.pexels.com/photo/41353479/ ("Aerial View of Lagos Cityscape and Landmark Skyline") | Taiwo Samson | Home slider: Q1 2026 report |
 | abuja-skyline-* | https://www.pexels.com/photo/16237804/ ("Aerial View of Abuja in Fog, Nigeria"; cropped to a 16:9 strip) | Stuffedbox NG | Home "Industry figures" backdrop |
 
-The earlier Unsplash photos above are kept: `board-meeting`, `signing-document` and `market-street` are no longer used
-on the home slider, About or Services (`retiree-health-check`, `abuja-dusk` and `woman-phone` are spare now; board-meeting and signing-document still illustrate news stories; market-street is spare).
+The earlier Unsplash photos above are kept: `board-meeting` and `signing-document` are no longer used
+on the home slider, About or Services (`retiree-health-check`, `abuja-dusk` and `woman-phone` are spare now; board-meeting and signing-document still illustrate news stories; market-street is now slide 1 of the home slider).

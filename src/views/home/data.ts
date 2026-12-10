@@ -43,9 +43,9 @@ const allSlides: Slide[] = [
     summary:
       "Traders, artisans and small business owners can join the Personal Pension Plan and save as much, and as often, as suits them.",
     cta: { label: "Join the Personal Pension Plan", href: "/services#ppp" },
-    ...own("pencom-trader"),
-    alt: "A trader at her pepper stall in a busy market",
-    position: "50% 35%",
+    ...stock("market-street"),
+    alt: "Shoppers and traders on a busy market street lined with stalls and umbrellas",
+    position: "20% 50%",
     starts: "2026-10-01",
     ends: "2027-03-31",
   },
@@ -57,9 +57,9 @@ const allSlides: Slide[] = [
     summary:
       "Under the Contributory Pension Scheme, at least 18% of your monthly pay is saved for your retirement in an account that is yours, regulated by PenCom.",
     cta: { label: "Explore pension services", href: "/services" },
-    ...own("pencom-contributor"),
-    alt: "A smiling young woman outside her workplace",
-    position: "62% 30%",
+    ...stock("family-portrait"),
+    alt: "A smiling young family: a mother holding a toddler and a father holding a newborn",
+    position: "50% 25%",
   },
   {
     id: "pencare-campaign",
