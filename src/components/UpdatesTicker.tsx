@@ -52,6 +52,13 @@ export default function UpdatesTicker() {
     }
   }, []);
 
+  // Keep the space under the header in step with the strip. The head script sets "strip-off" before paint, but if
+  // React has to rebuild the page on load (a hydration mismatch, e.g. iOS turning the phone number into a link)
+  // it clears every attribute on <html>: the strip stays gone and its empty band would stay behind.
+  useEffect(() => {
+    document.documentElement.classList.toggle("strip-off", hidden);
+  }, [hidden]);
+
   const go = (d: number) => {
     setAnnounce(true);
     setIndex((i) => (i + d + count) % count);
@@ -80,7 +87,6 @@ export default function UpdatesTicker() {
 
   const close = () => {
     setHidden(true);
-    document.documentElement.classList.add("strip-off");
     try {
       window.sessionStorage.setItem(STRIP_HIDDEN, "1");
     } catch {

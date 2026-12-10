@@ -46,6 +46,9 @@ export function setA11y(patch: Partial<A11ySettings>) {
 
 export const resetA11y = () => setA11y(A11Y_DEFAULTS);
 
+/** Puts the saved classes back on <html> after mount, in case React rebuilt it on load and cleared them. */
+export const restoreA11y = () => apply(load());
+
 function subscribe(l: () => void) {
   listeners.add(l);
   return () => listeners.delete(l);

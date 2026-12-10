@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: { default: "PenCom Nigeria | National Pension Commission", template: "%s | PenCom" },
   description: "Pensions made clear for every Nigerian: services, regulations, news and help from the National Pension Commission.",
   icons: { icon: "/favicon.png", apple: "/favicon.png" },
+  // Stop iOS Safari turning numbers into phone links: it changes the page before React loads (a hydration mismatch).
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = { themeColor: "#105D1D" };

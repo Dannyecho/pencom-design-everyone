@@ -9,11 +9,15 @@ import QuickLinks from "@/components/QuickLinks";
 import LanguageNotice from "@/components/LanguageNotice";
 import UpdatesDrawer from "@/components/UpdatesDrawer";
 import FocusGuard from "@/components/FocusGuard";
+import { restoreA11y } from "@/lib/a11y";
 
 /** Page frame shared by every route: skip link, header, language notice, footer, assistant, quick links, focus guard. */
 export default function Layout({ children }: { children: ReactNode }) {
   const { pathname, hash, search } = useLocation();
   const navigate = useNavigate();
+
+  // The head scripts set the reader's classes on <html> before paint; a page rebuilt on load clears them.
+  useEffect(restoreA11y, []);
 
   // Any link ending in #chat (menus, slides, quick links) opens the PenCom Assistant.
   useEffect(() => {
